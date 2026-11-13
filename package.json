@@ -11,7 +11,9 @@
 	},
 	"workspaces": [
 		"packages/primitives",
-		"packages/test-utils"
+		"packages/test-utils",
+		"packages/opentui",
+		"packages/opentui-tools"
 	],
 	"engines": {
 		"node": ">=22.19.0"

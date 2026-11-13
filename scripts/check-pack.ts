@@ -7,13 +7,20 @@
  * package (`{ id, name, version, filename, files: [{ path, size, mode }], … }`). Arrival order
  * follows the root `workspaces` array. Only `name`, `version` and `files[].path` are read here.
  *
+ * Three things are proved per package: every file the manifest promises is in the tarball (the
+ * docs, each export's three targets, each `bin` target, every source module and its compiled
+ * twin), nothing forbidden is, and no shipped module imports a package the manifest does not
+ * declare.
+ *
  * Run from anywhere: the repo root is resolved from this module's URL, never from the cwd.
  */
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
+import { isBuiltin } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import ts from "typescript";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 
@@ -48,6 +55,10 @@ interface WorkspacePackage {
 	version: string;
 	/** Export keys in `package.json` order, e.g. `./contracts`. */
 	exportSubpaths: string[];
+	/** `bin` targets, package-relative with no leading `./`. Empty for a package with no command. */
+	binTargets: string[];
+	/** What an import may name: the package itself, its `dependencies` and its `peerDependencies`. */
+	declared: Set<string>;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -56,6 +67,15 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function readJson(text: string): unknown {
 	return JSON.parse(text);
+}
+
+/** A manifest's `bin` is one path (a command named after the package) or a map of them. */
+function readBinTargets(bin: unknown): string[] {
+	const targets =
+		typeof bin === "string" ? [bin] : isRecord(bin) ? Object.values(bin) : [];
+	return targets.flatMap((target) =>
+		typeof target === "string" ? [target.replace(/^\.\//, "")] : [],
+	);
 }
 
 function readPackOutput(): PackedPackage[] {
@@ -136,6 +156,16 @@ async function readWorkspacePackages(): Promise<WorkspacePackage[]> {
 			exportSubpaths: isRecord(manifest.exports)
 				? Object.keys(manifest.exports)
 				: [],
+			binTargets: readBinTargets(manifest.bin),
+			declared: new Set([
+				manifest.name,
+				...(isRecord(manifest.dependencies)
+					? Object.keys(manifest.dependencies)
+					: []),
+				...(isRecord(manifest.peerDependencies)
+					? Object.keys(manifest.peerDependencies)
+					: []),
+			]),
 		});
 	}
 	return packages;
@@ -165,15 +195,64 @@ async function expectedFiles(pkg: WorkspacePackage): Promise<string[]> {
 		expected.add(`dist/${sub}/index.d.ts`);
 		expected.add(`src/${sub}/index.ts`);
 	}
+	// A command's launcher. npm packs a `bin` target even when `files` forgets it, so this
+	// fails only if the file itself is gone; that `files` lists it is package-shape's rule.
+	for (const target of pkg.binTargets) expected.add(target);
 	// Pack paths are package-relative; the on-disk walk below has to be trimmed to match.
 	const sourceDir = join(root, pkg.dir, "src");
 	if (existsSync(sourceDir)) {
 		for (const file of await listSourceFiles(sourceDir)) {
-			const rel = `src/${file.slice(sourceDir.length + 1)}`;
-			if (!rel.endsWith(".test.ts")) expected.add(rel);
+			const rel = file.slice(sourceDir.length + 1);
+			if (rel.endsWith(".test.ts")) continue;
+			expected.add(`src/${rel}`);
+			// The compiled half comes from this walk as well as from the export keys. A launcher
+			// imports `dist/cli/index.js` and a command spawns `dist/parity/child.js`; no export
+			// names either, and an installed package can run nothing else, because Node does not
+			// strip types under `node_modules`.
+			if (rel.endsWith(".d.ts")) continue;
+			const stem = rel.slice(0, -".ts".length);
+			expected.add(`dist/${stem}.js`);
+			expected.add(`dist/${stem}.d.ts`);
 		}
 	}
 	return [...expected].sort();
+}
+
+/** `@scope/name/sub/path` is `@scope/name`; `name/sub` is `name`. */
+function packageNameOf(specifier: string): string {
+	const segments = specifier.split("/");
+	return segments.slice(0, specifier.startsWith("@") ? 2 : 1).join("/");
+}
+
+/**
+ * Imports the tarball cannot satisfy: a bare specifier in a shipped module or launcher that is
+ * not a Node built-in, the package itself, or one of its `dependencies` or `peerDependencies`.
+ *
+ * Such an import resolves in this workspace all the same, through a sibling's dependency or a
+ * root devDependency that npm hoisted, and then fails in a consumer, where only what the
+ * manifest declares gets installed. Type-only imports count: they survive into the shipped
+ * declarations. A specifier computed at runtime is invisible here, by design.
+ */
+async function undeclaredImports(
+	pkg: WorkspacePackage,
+	packedFiles: readonly string[],
+): Promise<string[]> {
+	const undeclared: string[] = [];
+	for (const path of packedFiles) {
+		const isSource = path.startsWith("src/") && path.endsWith(".ts");
+		if (!isSource && !pkg.binTargets.includes(path)) continue;
+		const text = await readFile(join(root, pkg.dir, path), "utf8");
+		// TypeScript's own pre-parser: it reads `import`, `export … from` and `import(…)` off
+		// the token stream, so a specifier inside a string or a comment is not an import.
+		for (const { fileName } of ts.preProcessFile(text, true, true)
+			.importedFiles) {
+			if (fileName.startsWith(".") || fileName.startsWith("/")) continue;
+			if (isBuiltin(fileName)) continue;
+			if (pkg.declared.has(packageNameOf(fileName))) continue;
+			undeclared.push(`${path} imports "${fileName}"`);
+		}
+	}
+	return undeclared;
 }
 
 function forbiddenReason(path: string): string | undefined {
@@ -221,7 +300,14 @@ async function main(): Promise<void> {
 			const reason = forbiddenReason(path);
 			return reason === undefined ? [] : [`${path} (${reason})`];
 		});
-		if (missing.length === 0 && forbidden.length === 0) continue;
+		const undeclared = await undeclaredImports(pkg, entry.files);
+		if (
+			missing.length === 0 &&
+			forbidden.length === 0 &&
+			undeclared.length === 0
+		) {
+			continue;
+		}
 
 		const lines = [header];
 		if (missing.length > 0) {
@@ -234,6 +320,12 @@ async function main(): Promise<void> {
 			lines.push(
 				`  must not ship (${forbidden.length}):`,
 				...forbidden.map((path) => `    - ${path}`),
+			);
+		}
+		if (undeclared.length > 0) {
+			lines.push(
+				`  imports a package that is in neither dependencies nor peerDependencies (${undeclared.length}):`,
+				...undeclared.map((line) => `    - ${line}`),
 			);
 		}
 		problems.push(lines.join("\n"));
@@ -267,7 +359,7 @@ async function main(): Promise<void> {
 		encoding: "utf8",
 	}).trim();
 	console.log(
-		`check-pack: ${workspacePackages.length} packages OK, ${fileCount} files packed, every expected file present, nothing forbidden, no dist/ committed (npm ${npmVersion}).`,
+		`check-pack: ${workspacePackages.length} packages OK, ${fileCount} files packed, every expected file present, nothing forbidden, no undeclared import, no dist/ committed (npm ${npmVersion}).`,
 	);
 }
 

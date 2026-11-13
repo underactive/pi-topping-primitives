@@ -1,0 +1,199 @@
+// Theme resolution against pi's real `Theme` class, not a double. What a token paints as is
+// read from the escape sequences pi itself opens it with, and those are pi's to format, so
+// this file is where a pi release that changes them shows up.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import { Theme, type ThemeToken } from "@earendil-works/pi-coding-agent";
+import {
+	colorToHex,
+	type TerminalColorMode,
+	visibleWidth,
+} from "@earendil-works/pi-tui";
+import { createElement as h } from "react";
+import { THEME_MAP } from "../src/theme/map.js";
+import { PALETTE_KEYS, theme as palette } from "../src/theme/palette.js";
+import {
+	resolveTheme,
+	TERMINAL_DEFAULT,
+	TERMINAL_INVERSE,
+} from "../src/theme/resolve.js";
+import { mount } from "./host-harness.js";
+
+/** pi's built-in dark theme, as shipped: the full token list and concrete colours. */
+const dark = JSON.parse(
+	readFileSync(
+		new URL(
+			"./modes/interactive/theme/dark.json",
+			import.meta.resolve("@earendil-works/pi-coding-agent"),
+		),
+		"utf8",
+	),
+) as { vars: Record<string, string>; colors: Record<string, string> };
+
+/** A real pi theme: the dark theme with some tokens replaced. `""` is the terminal default. */
+function piTheme(
+	overrides: Partial<Record<ThemeToken, string | number>> = {},
+	mode: TerminalColorMode = "truecolor",
+	dim: readonly ThemeToken[] = [],
+): Theme {
+	const fg: Record<string, string | number> = {};
+	const bg: Record<string, string | number> = {};
+	for (const [token, value] of Object.entries(dark.colors)) {
+		(token.endsWith("Bg") ? bg : fg)[token] = dark.vars[value] ?? value;
+	}
+	for (const [token, value] of Object.entries(overrides)) {
+		(token.endsWith("Bg") ? bg : fg)[token] = value;
+	}
+	return new Theme(fg as never, bg as never, mode, {
+		appearance: "dark",
+		dim: dim as never,
+	});
+}
+
+test("pi's Theme is accepted as it is and every key resolves", () => {
+	const resolved = resolveTheme(piTheme());
+	assert.equal(resolved.colorMode, "truecolor");
+	assert.equal(resolved.defaultForeground, TERMINAL_DEFAULT);
+	for (const key of PALETTE_KEYS) assert.equal(typeof resolved[key], "string");
+});
+
+test("a theme of concrete colours resolves to the hex pi computes for each token", () => {
+	const source = piTheme();
+	const resolved = resolveTheme(source);
+	for (const key of PALETTE_KEYS) {
+		const rule = THEME_MAP[key];
+		if (rule.kind !== "token") continue;
+		assert.equal(
+			resolved[key],
+			colorToHex(source.colors[rule.token]),
+			`${key} -> ${rule.token}`,
+		);
+	}
+	assert.equal(resolved.panel, TERMINAL_DEFAULT);
+	assert.equal(resolved.backdrop, TERMINAL_DEFAULT);
+	assert.equal(resolved.ink, TERMINAL_INVERSE);
+});
+
+test("what pi leaves to the terminal is left to the terminal", () => {
+	// The shape of pi's default theme on a terminal that reports no colours: neutral text in
+	// the terminal's own foreground, the quieter tones faint, no panel backgrounds, and
+	// palette indexes for the hues.
+	const source = piTheme(
+		{
+			text: "",
+			muted: "",
+			dim: "",
+			border: "",
+			accent: 5,
+			borderAccent: 5,
+			success: 2,
+			warning: 3,
+			error: 1,
+			mdLink: 4,
+			mdCode: 5,
+			selectedBg: "",
+			toolPendingBg: "",
+		},
+		"truecolor",
+		["muted", "dim", "border"],
+	);
+	const resolved = resolveTheme(source);
+
+	assert.deepEqual(
+		{ ...resolved },
+		{
+			backdrop: TERMINAL_DEFAULT,
+			panel: TERMINAL_DEFAULT,
+			button: TERMINAL_DEFAULT,
+			selection: TERMINAL_DEFAULT,
+			selectionDim: TERMINAL_DEFAULT,
+			border: `${TERMINAL_DEFAULT}+faint`,
+			borderFocus: "ansi:5",
+			text: TERMINAL_DEFAULT,
+			textDim: `${TERMINAL_DEFAULT}+faint`,
+			muted: `${TERMINAL_DEFAULT}+faint`,
+			offChip: `${TERMINAL_DEFAULT}+faint`,
+			accent: "ansi:5",
+			cyan: "ansi:4",
+			green: "ansi:2",
+			yellow: "ansi:3",
+			red: "ansi:1",
+			magenta: "ansi:5",
+			ink: TERMINAL_INVERSE,
+			colorMode: "truecolor",
+			defaultForeground: TERMINAL_DEFAULT,
+		},
+	);
+	// `theme.colors` has a guess where the terminal decides. Painting it would be wrong
+	// wherever the guess is: this is the black bar the resolver must not produce.
+	assert.equal(colorToHex(source.colors.selectedBg), "#000000");
+});
+
+test("a faint coloured token keeps its colour and is faint", () => {
+	const resolved = resolveTheme(
+		piTheme({ muted: "#102030", dim: 8 }, "truecolor", ["muted", "dim"]),
+	);
+	assert.equal(resolved.textDim, "#102030+faint");
+	assert.equal(resolved.muted, "ansi:8+faint");
+});
+
+test("on a 256-colour terminal a token resolves to the index pi itself would write", () => {
+	const source = piTheme({ success: 2 }, "256color");
+	const resolved = resolveTheme(source);
+	assert.equal(resolved.colorMode, "256color");
+	for (const key of PALETTE_KEYS) {
+		const rule = THEME_MAP[key];
+		if (rule.kind !== "token") continue;
+		const sequence = rule.token.endsWith("Bg")
+			? source.getBgAnsi(rule.token as never)
+			: source.getFgAnsi(rule.token as never);
+		const index = /;5;(\d+)m/.exec(sequence)?.[1];
+		assert.equal(resolved[key], `ansi:${index}`, `${key} -> ${rule.token}`);
+	}
+});
+
+test("a dialog under a pi theme writes the sequences pi writes for the same tokens", () => {
+	for (const mode of ["truecolor", "256color"] as const) {
+		const source = piTheme(
+			{ text: "", muted: "", success: 2, selectedBg: "" },
+			mode,
+			["muted"],
+		);
+		const node = h(
+			"box",
+			{ flexDirection: "row", height: 1, backgroundColor: palette.selection },
+			h("text", { fg: palette.accent }, "a"),
+			h("text", { fg: palette.text }, "t"),
+			h("text", { fg: palette.textDim }, "m"),
+			h("text", { fg: palette.ink, bg: palette.green }, "k"),
+			h("text", { fg: palette.red }, "e"),
+		);
+		const { mounted } = mount(node, {
+			width: 5,
+			height: 1,
+			theme: resolveTheme(source),
+		});
+		const reset = "\x1b[0m";
+		assert.equal(
+			mounted.lines()[0],
+			[
+				// accent: pi's own sequence for the token, in this colour mode.
+				`${reset}${source.getFgAnsi("accent")}a`,
+				// text is the terminal's foreground: nothing but the reset.
+				`${reset}t`,
+				// muted is the terminal's foreground, faint.
+				"\x1b[0;2mm",
+				// ink on a success chip: reverse video with the chip's colour as foreground.
+				`\x1b[0;7m${source.getFgAnsi("success")}k`,
+				`${reset}${source.getFgAnsi("error")}e`,
+				reset,
+			].join(""),
+			mode,
+		);
+		// No background anywhere: selectedBg is the terminal's own here.
+		assert.equal((mounted.lines()[0] ?? "").includes("[48;"), false);
+		assert.equal(visibleWidth(mounted.lines()[0] ?? ""), 5);
+		mounted.unmount();
+	}
+});

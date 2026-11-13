@@ -1,20 +1,40 @@
 // Package-shape guard: section 3 (packaging recipe) and the "library, not an
-// extension" rule from section 1 of HANDOFF_PRIMITIVES.md, asserted against both
-// manifests. Each assertion names the file and the field so a future edit that
+// extension" rule from section 1 of HANDOFF_PRIMITIVES.md, asserted against every
+// workspace manifest. The assertions are the same for every package; what a
+// package is allowed to differ in (exports, dependencies, peers, files, scripts,
+// bin, the README's first line) is written out per package in the contract table
+// below, so a new package gets a row of its own instead of an exception inside a
+// shared rule. Each assertion names the file and the field so a future edit that
 // breaks the recipe reads as a fix list rather than a diff.
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
 const REPO_ROOT = fileURLToPath(new URL("..", import.meta.url));
 
-interface PackageCase {
+interface PackageContract {
 	/** Package directory relative to the repo root; also the `repository.directory` value. */
 	readonly directory: string;
 	/** Every subpath this package may export, in the order it must appear. */
 	readonly planned: readonly string[];
+	/**
+	 * Exactly the runtime `dependencies`, each pinned to one exact version. An empty table
+	 * means the field must be absent or `{}`. `LOCKSTEP` stands for the workspace's own
+	 * release version.
+	 */
+	readonly dependencies: Readonly<Record<string, string>>;
+	/** Exactly the `peerDependencies`; each must be `"*"`. */
+	readonly peers: readonly string[];
+	/** Exactly the `files` array, in order. */
+	readonly files: readonly string[];
+	/** Scripts that must exist. Their shape is checked the same way for every package. */
+	readonly scripts: readonly string[];
+	/** Exactly the `bin` map, or `undefined` for a package that must not have one. */
+	readonly bin: Readonly<Record<string, string>> | undefined;
+	/** The README's first content line. */
+	readonly readme: string;
 }
 
 interface Manifest {
@@ -30,48 +50,10 @@ interface Manifest {
 	peerDependencies?: Record<string, string>;
 	devDependencies?: Record<string, string>;
 	files?: readonly string[];
+	bin?: Record<string, string>;
 	exports?: Record<string, Record<string, string>>;
 	scripts?: Record<string, string>;
 }
-
-const PRIMITIVES: PackageCase = {
-	directory: "packages/primitives",
-	planned: [
-		"./contracts",
-		"./settings",
-		"./activity",
-		"./activity-tui",
-		"./menu",
-		"./models",
-		"./classifier",
-		"./color",
-		"./text",
-		"./glyphs",
-		"./process",
-		"./env",
-		"./abort",
-	],
-};
-
-const TEST_UTILS: PackageCase = {
-	directory: "packages/test-utils",
-	planned: [
-		"./theme",
-		"./keys",
-		"./ansi",
-		"./fake-pi",
-		"./fake-ctx",
-		"./fake-tui",
-		"./sandbox",
-		"./fixtures/messages",
-		"./fixtures/models",
-		"./git",
-		"./wait",
-		"./ship-manifest",
-	],
-};
-
-const PACKAGES = [PRIMITIVES, TEST_UTILS];
 
 /** Peers as `"*"`: the recipe's floor is the consumer's pi, not a pinned copy. */
 const PI_PEERS = [
@@ -106,11 +88,117 @@ const SCRIPTS = [
 	"prepublishOnly",
 ];
 
-function packageRoot(pkg: PackageCase): string {
+/** Section 1's rule, as the first thing a reader of a package README meets. */
+const LIBRARY_CLAIM = "A library, not an extension.";
+
+/**
+ * In a `dependencies` contract: a sibling package, pinned to the version this workspace is
+ * released at. The value moves with every release and `npm version --workspaces` does not
+ * rewrite it, so it has a test of its own at the end of this file.
+ */
+const LOCKSTEP = "<the lockstep version>";
+
+const PRIMITIVES: PackageContract = {
+	directory: "packages/primitives",
+	planned: [
+		"./contracts",
+		"./settings",
+		"./activity",
+		"./activity-tui",
+		"./menu",
+		"./models",
+		"./classifier",
+		"./color",
+		"./text",
+		"./glyphs",
+		"./process",
+		"./env",
+		"./abort",
+	],
+	dependencies: {},
+	peers: PI_PEERS,
+	files: FILES,
+	scripts: SCRIPTS,
+	bin: undefined,
+	readme: LIBRARY_CLAIM,
+};
+
+const TEST_UTILS: PackageContract = {
+	directory: "packages/test-utils",
+	planned: [
+		"./theme",
+		"./keys",
+		"./ansi",
+		"./fake-pi",
+		"./fake-ctx",
+		"./fake-tui",
+		"./sandbox",
+		"./fixtures/messages",
+		"./fixtures/models",
+		"./git",
+		"./wait",
+		"./ship-manifest",
+	],
+	dependencies: {},
+	peers: PI_PEERS,
+	files: FILES,
+	scripts: SCRIPTS,
+	bin: undefined,
+	readme: LIBRARY_CLAIM,
+};
+
+const OPENTUI: PackageContract = {
+	directory: "packages/opentui",
+	planned: ["./react", "./core", "./host", "./theme"],
+	// The one package that ships third-party code to users. Exact pins: converted components
+	// import `react` themselves and must get the copy this package renders with, and the
+	// renderer's golden frames were matched with these three versions.
+	dependencies: {
+		react: "19.3.1",
+		"react-reconciler": "0.33.0",
+		"yoga-layout": "3.2.1",
+	},
+	peers: PI_PEERS,
+	files: FILES,
+	scripts: SCRIPTS,
+	bin: undefined,
+	readme: LIBRARY_CLAIM,
+};
+
+const OPENTUI_TOOLS: PackageContract = {
+	directory: "packages/opentui-tools",
+	planned: ["./port", "./parity"],
+	// `typescript` is a dependency and not a devDependency: its printer writes every generated
+	// file, so its version is part of the converter's output.
+	dependencies: {
+		"@underactive/pi-topping-opentui": LOCKSTEP,
+		typescript: "5.9.3",
+	},
+	peers: PI_PEERS,
+	// The shared list plus the launcher, which is committed JavaScript and not build output.
+	files: [
+		"src/**/*.ts",
+		"!src/**/*.test.ts",
+		"dist/**",
+		"bin/pi-topping-opentui.js",
+		"README.md",
+		"LICENSE",
+		"CHANGELOG.md",
+		"THIRD_PARTY_NOTICES.md",
+	],
+	scripts: SCRIPTS,
+	bin: { "pi-topping-opentui": "./bin/pi-topping-opentui.js" },
+	readme: LIBRARY_CLAIM,
+};
+
+/** In root `workspaces` order, which is the order `--workspaces` builds and tests in. */
+const PACKAGES = [PRIMITIVES, TEST_UTILS, OPENTUI, OPENTUI_TOOLS];
+
+function packageRoot(pkg: PackageContract): string {
 	return join(REPO_ROOT, pkg.directory);
 }
 
-function readManifest(pkg: PackageCase): Manifest {
+function readManifest(pkg: PackageContract): Manifest {
 	return JSON.parse(
 		readFileSync(join(packageRoot(pkg), "package.json"), "utf8"),
 	) as Manifest;
@@ -151,6 +239,22 @@ function assertPlannedOrder(
 	}
 }
 
+test("the contract table covers the root workspaces, in build order", () => {
+	const root = JSON.parse(
+		readFileSync(join(REPO_ROOT, "package.json"), "utf8"),
+	) as { workspaces?: readonly string[] };
+	const directories = PACKAGES.map((pkg) => pkg.directory);
+
+	// A workspace without a row here is checked by nothing in this file. The order matters
+	// too: `--workspaces` runs in it, and packages/opentui-tools tests against the built
+	// packages/opentui.
+	assert.deepEqual(
+		root.workspaces,
+		directories,
+		`package.json: "workspaces" must be exactly ${JSON.stringify(directories)}, in that order; a new package needs a row in the contract table of tests/package-shape.test.ts`,
+	);
+});
+
 for (const pkg of PACKAGES) {
 	const where = `${pkg.directory}/package.json`;
 
@@ -189,13 +293,38 @@ for (const pkg of PACKAGES) {
 				`${where}: the keyword "${banned}" would make pi load this library as an extension`,
 			);
 		}
+	});
 
-		// Zero runtime dependencies. The pi packages are peers, not dependencies.
-		if (Object.hasOwn(manifest, "dependencies")) {
-			assert.deepEqual(
-				manifest.dependencies,
-				{},
-				`${where}: "dependencies" must be absent or empty`,
+	test(`${where}: dependencies`, () => {
+		const manifest = readManifest(pkg);
+		const expected = Object.keys(pkg.dependencies);
+
+		if (expected.length === 0) {
+			// Zero runtime dependencies. The pi packages are peers, not dependencies.
+			if (Object.hasOwn(manifest, "dependencies")) {
+				assert.deepEqual(
+					manifest.dependencies,
+					{},
+					`${where}: "dependencies" must be absent or empty`,
+				);
+			}
+			return;
+		}
+
+		const actual = manifest.dependencies ?? {};
+		assert.deepEqual(
+			Object.keys(actual).sort(),
+			[...expected].sort(),
+			`${where}: "dependencies" must name exactly ${expected.join(", ")}; anything else ships to every user of this package, and the pi packages are peers`,
+		);
+		for (const name of expected) {
+			const pin = pkg.dependencies[name];
+			// Checked against the sibling's real version by the lockstep test below.
+			if (pin === LOCKSTEP) continue;
+			assert.equal(
+				actual[name],
+				pin,
+				`${where}: "dependencies.${name}" must be exactly "${pin}", one exact version and not a range`,
 			);
 		}
 	});
@@ -206,10 +335,10 @@ for (const pkg of PACKAGES) {
 
 		assert.deepEqual(
 			Object.keys(peers).sort(),
-			[...PI_PEERS].sort(),
-			`${where}: "peerDependencies" must name exactly ${PI_PEERS.join(", ")}`,
+			[...pkg.peers].sort(),
+			`${where}: "peerDependencies" must name exactly ${pkg.peers.join(", ")}`,
 		);
-		for (const name of PI_PEERS) {
+		for (const name of pkg.peers) {
 			assert.equal(
 				peers[name],
 				"*",
@@ -278,12 +407,12 @@ for (const pkg of PACKAGES) {
 
 		assert.deepEqual(
 			manifest.files,
-			FILES,
-			`${where}: "files" must be exactly ${JSON.stringify(FILES)}`,
+			pkg.files,
+			`${where}: "files" must be exactly ${JSON.stringify(pkg.files)}`,
 		);
 
 		const scripts = manifest.scripts ?? {};
-		for (const name of SCRIPTS) {
+		for (const name of pkg.scripts) {
 			assert.equal(
 				typeof scripts[name],
 				"string",
@@ -310,6 +439,76 @@ for (const pkg of PACKAGES) {
 			/\.\.\/\.\.\/tools\/ts-resolve\.ts/,
 			`${where}: "test:src" must point at "../../tools/ts-resolve.ts"`,
 		);
+		// The release guard is wired per package; a package that drops it publishes unchecked.
+		assert.match(
+			scripts.prepublishOnly ?? "",
+			/node \.\.\/\.\.\/scripts\/check-release\.ts \./,
+			`${where}: "prepublishOnly" must run "node ../../scripts/check-release.ts ."`,
+		);
+	});
+
+	test(`${where}: bin`, () => {
+		const manifest = readManifest(pkg);
+
+		if (pkg.bin === undefined) {
+			assert.equal(
+				Object.hasOwn(manifest, "bin"),
+				false,
+				`${where}: this package has no "bin" in its contract; give it one in tests/package-shape.test.ts before adding the field`,
+			);
+			return;
+		}
+
+		assert.deepEqual(
+			manifest.bin,
+			pkg.bin,
+			`${where}: "bin" must be exactly ${JSON.stringify(pkg.bin)}`,
+		);
+
+		for (const [command, target] of Object.entries(pkg.bin)) {
+			const path = target.replace(/^\.\//, "");
+			const launcher = `${pkg.directory}/${path}`;
+
+			// Node refuses to strip types from a file under node_modules, so a TypeScript
+			// bin works through a workspace symlink and fails once the package is installed.
+			assert.match(
+				path,
+				/\.js$/,
+				`${where}: "bin.${command}" must be a .js file; Node cannot run TypeScript from node_modules`,
+			);
+			// npm links a bin only if its file exists when the package is installed, and
+			// dist/ does not exist on a fresh clone.
+			assert.equal(
+				path.startsWith("dist/"),
+				false,
+				`${where}: "bin.${command}" must be a committed file, not build output under dist/`,
+			);
+			assert.equal(
+				pkg.files.includes(path),
+				true,
+				`${where}: "files" must list "${path}", the target of "bin.${command}"`,
+			);
+
+			const file = join(packageRoot(pkg), path);
+			assert.equal(
+				existsSync(file),
+				true,
+				`${where}: "bin.${command}" points at a missing file: ${file}`,
+			);
+			assert.equal(
+				readFileSync(file, "utf8").startsWith("#!/usr/bin/env node\n"),
+				true,
+				`${launcher}: the first line must be "#!/usr/bin/env node"`,
+			);
+			// Windows has no executable bit to lose.
+			if (process.platform !== "win32") {
+				assert.notEqual(
+					statSync(file).mode & 0o111,
+					0,
+					`${launcher}: the executable bit is gone; run "chmod +x ${launcher}" and commit the mode change`,
+				);
+			}
+		}
 	});
 
 	test(`${where}: shipped docs and the library claim`, () => {
@@ -326,43 +525,73 @@ for (const pkg of PACKAGES) {
 		const readme = readFileSync(join(root, "README.md"), "utf8");
 		assert.equal(
 			firstContentLine(readme),
-			"A library, not an extension.",
-			`${where}: the README's first content line must read "A library, not an extension."`,
+			pkg.readme,
+			`${where}: the README's first content line must read "${pkg.readme}"`,
 		);
 	});
 }
 
-test("both packages are released in lockstep", () => {
-	const primitives = readManifest(PRIMITIVES);
-	const testUtils = readManifest(TEST_UTILS);
+test("every package is released in lockstep", () => {
+	const version = readManifest(PRIMITIVES).version;
 
-	assert.equal(
-		primitives.version,
-		testUtils.version,
-		"packages/primitives/package.json and packages/test-utils/package.json must carry the same version",
-	);
+	for (const pkg of PACKAGES) {
+		if (pkg === PRIMITIVES) continue;
+		assert.equal(
+			readManifest(pkg).version,
+			version,
+			`${PRIMITIVES.directory}/package.json and ${pkg.directory}/package.json must carry the same version`,
+		);
+	}
 });
 
-test("both packages pin the same pi devDependency versions", () => {
+test("a dependency on a sibling package is the exact lockstep version", () => {
+	const siblings = new Map(
+		PACKAGES.map((pkg) => {
+			const manifest = readManifest(pkg);
+			return [manifest.name ?? "", { pkg, version: manifest.version }];
+		}),
+	);
+
+	for (const pkg of PACKAGES) {
+		const where = `${pkg.directory}/package.json`;
+		const dependencies = readManifest(pkg).dependencies ?? {};
+
+		for (const [name, pin] of Object.entries(pkg.dependencies)) {
+			if (pin !== LOCKSTEP) continue;
+			const sibling = siblings.get(name);
+			assert.ok(
+				sibling,
+				`${where}: the contract pins "${name}" to the lockstep version, but no workspace package has that name`,
+			);
+			// A range, or the previous release's version, would pair this package with a
+			// sibling it was never tested against. `npm version --workspaces` leaves this
+			// field alone, so it is edited by hand on every release.
+			assert.equal(
+				dependencies[name],
+				sibling.version,
+				`${where}: "dependencies.${name}" must be exactly "${sibling.version}", the version in ${sibling.pkg.directory}/package.json, with no range`,
+			);
+		}
+	}
+});
+
+test("every package pins the same pi devDependency versions", () => {
 	const primitives = readManifest(PRIMITIVES).devDependencies ?? {};
-	const testUtils = readManifest(TEST_UTILS).devDependencies ?? {};
 
 	for (const name of PI_PEERS) {
-		assert.equal(
-			typeof primitives[name],
-			"string",
-			`packages/primitives/package.json: "devDependencies.${name}" is required so the peer is exercised`,
-		);
-		assert.equal(
-			typeof testUtils[name],
-			"string",
-			`packages/test-utils/package.json: "devDependencies.${name}" is required so the peer is exercised`,
-		);
-		assert.equal(
-			primitives[name],
-			testUtils[name],
-			`"devDependencies.${name}" must be the same exact version in both packages`,
-		);
+		for (const pkg of PACKAGES) {
+			const pins = readManifest(pkg).devDependencies ?? {};
+			assert.equal(
+				typeof pins[name],
+				"string",
+				`${pkg.directory}/package.json: "devDependencies.${name}" is required so the peer is exercised`,
+			);
+			assert.equal(
+				pins[name],
+				primitives[name],
+				`"devDependencies.${name}" must be the same exact version in every package; ${pkg.directory}/package.json differs from ${PRIMITIVES.directory}/package.json`,
+			);
+		}
 		assert.equal(
 			primitives[name],
 			PI_PIN,

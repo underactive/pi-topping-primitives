@@ -1,0 +1,3160 @@
+{
+	"opentui": "0.8.3",
+	"cases": [
+		{
+			"text": "not active ",
+			"width": 10,
+			"lines": ["not active"]
+		},
+		{
+			"text": "not active  ",
+			"width": 10,
+			"lines": ["not active"]
+		},
+		{
+			"text": "not active",
+			"width": 10,
+			"lines": ["not active"]
+		},
+		{
+			"text": "not active ",
+			"width": 9,
+			"lines": ["not ", "active "]
+		},
+		{
+			"text": "aa bb cc ",
+			"width": 5,
+			"lines": ["aa bb", "cc "]
+		},
+		{
+			"text": "aa bb cc ",
+			"width": 6,
+			"lines": ["aa bb ", "cc "]
+		},
+		{
+			"text": "aa  bb",
+			"width": 3,
+			"lines": ["aa ", "bb"]
+		},
+		{
+			"text": "aa bb ",
+			"width": 2,
+			"lines": ["aa", "bb"]
+		},
+		{
+			"text": "missing    ",
+			"width": 10,
+			"lines": ["missing   "]
+		},
+		{
+			"text": "a b c d e f ",
+			"width": 3,
+			"lines": ["a b", "c d", "e f"]
+		},
+		{
+			"text": "abcdefghij",
+			"width": 4,
+			"lines": ["abcd", "efgh", "ij"]
+		},
+		{
+			"text": "ab abcdefghij",
+			"width": 4,
+			"lines": ["ab ", "abcd", "efgh", "ij"]
+		},
+		{
+			"text": "ab abcdefghij cd",
+			"width": 4,
+			"lines": ["ab ", "abcd", "efgh", "ij ", "cd"]
+		},
+		{
+			"text": "abcdefghij kl",
+			"width": 4,
+			"lines": ["abcd", "efgh", "ij ", "kl"]
+		},
+		{
+			"text": "abc abcdefghij",
+			"width": 6,
+			"lines": ["abc ", "abcdef", "ghij"]
+		},
+		{
+			"text": "aa    bb",
+			"width": 3,
+			"lines": ["aa ", "bb"]
+		},
+		{
+			"text": "aa    bb",
+			"width": 4,
+			"lines": ["aa  ", "bb"]
+		},
+		{
+			"text": "aa     bb cc",
+			"width": 4,
+			"lines": ["aa  ", "bb ", "cc"]
+		},
+		{
+			"text": "  aa bb",
+			"width": 4,
+			"lines": ["  aa", "bb"]
+		},
+		{
+			"text": "   aa bb",
+			"width": 2,
+			"lines": ["  ", " ", "aa", "bb"]
+		},
+		{
+			"text": "aa bb   ",
+			"width": 5,
+			"lines": ["aa bb"]
+		},
+		{
+			"text": "one\ntwo three four",
+			"width": 9,
+			"lines": ["one", "two three", "four"]
+		},
+		{
+			"text": "aa bb\n\ncc dd ee",
+			"width": 5,
+			"lines": ["aa bb", "", "cc dd", "ee"]
+		},
+		{
+			"text": "aa bb \ncc",
+			"width": 5,
+			"lines": ["aa bb", "cc"]
+		},
+		{
+			"text": "aa bb\n",
+			"width": 3,
+			"lines": ["aa ", "bb", ""]
+		},
+		{
+			"text": "",
+			"width": 5,
+			"lines": [""]
+		},
+		{
+			"text": " ",
+			"width": 5,
+			"lines": [" "]
+		},
+		{
+			"text": "      ",
+			"width": 3,
+			"lines": ["   ", "   "]
+		},
+		{
+			"text": "a",
+			"width": 1,
+			"lines": ["a"]
+		},
+		{
+			"text": "ab",
+			"width": 1,
+			"lines": ["a", "b"]
+		},
+		{
+			"text": "a b",
+			"width": 1,
+			"lines": ["a", "b"]
+		},
+		{
+			"text": "alpha beta gamma",
+			"width": 9,
+			"lines": ["alpha ", "beta ", "gamma"]
+		},
+		{
+			"text": "alpha beta gamma",
+			"width": 5,
+			"lines": ["alpha", "beta ", "gamma"]
+		},
+		{
+			"text": "alpha beta gamma",
+			"width": 6,
+			"lines": ["alpha ", "beta ", "gamma"]
+		},
+		{
+			"text": "alpha beta gamma",
+			"width": 10,
+			"lines": ["alpha beta", "gamma"]
+		},
+		{
+			"text": "alpha beta gamma",
+			"width": 11,
+			"lines": ["alpha beta ", "gamma"]
+		},
+		{
+			"text": "a-b-c-d-e-f",
+			"width": 4,
+			"lines": ["a-b-", "c-d-", "e-f"]
+		},
+		{
+			"text": "foo/bar/baz",
+			"width": 5,
+			"lines": ["foo/", "bar/", "baz"]
+		},
+		{
+			"text": "hello, world",
+			"width": 6,
+			"lines": ["hello,", "world"]
+		},
+		{
+			"text": "x\ty z",
+			"width": 3,
+			"lines": ["x  ", "y z"]
+		},
+		{
+			"text": "日本語 テキスト",
+			"width": 6,
+			"lines": ["日本語", "テキス", "ト"]
+		},
+		{
+			"text": "日本語テキスト",
+			"width": 5,
+			"lines": ["日本", "語テ", "キス", "ト"]
+		},
+		{
+			"text": "ab日本語",
+			"width": 3,
+			"lines": ["ab", "日", "本", "語"]
+		},
+		{
+			"text": "aa 日本 bb",
+			"width": 4,
+			"lines": ["aa ", "日本", "bb"]
+		},
+		{
+			"text": "aaa!bbb",
+			"width": 5,
+			"lines": ["aaa!", "bbb"]
+		},
+		{
+			"text": "aaa\"bbb",
+			"width": 5,
+			"lines": ["aaa\"b", "bb"]
+		},
+		{
+			"text": "aaa#bbb",
+			"width": 5,
+			"lines": ["aaa#b", "bb"]
+		},
+		{
+			"text": "aaa$bbb",
+			"width": 5,
+			"lines": ["aaa$b", "bb"]
+		},
+		{
+			"text": "aaa%bbb",
+			"width": 5,
+			"lines": ["aaa%b", "bb"]
+		},
+		{
+			"text": "aaa&bbb",
+			"width": 5,
+			"lines": ["aaa&b", "bb"]
+		},
+		{
+			"text": "aaa'bbb",
+			"width": 5,
+			"lines": ["aaa'b", "bb"]
+		},
+		{
+			"text": "aaa(bbb",
+			"width": 5,
+			"lines": ["aaa(", "bbb"]
+		},
+		{
+			"text": "aaa)bbb",
+			"width": 5,
+			"lines": ["aaa)", "bbb"]
+		},
+		{
+			"text": "aaa*bbb",
+			"width": 5,
+			"lines": ["aaa*b", "bb"]
+		},
+		{
+			"text": "aaa+bbb",
+			"width": 5,
+			"lines": ["aaa+b", "bb"]
+		},
+		{
+			"text": "aaa,bbb",
+			"width": 5,
+			"lines": ["aaa,", "bbb"]
+		},
+		{
+			"text": "aaa-bbb",
+			"width": 5,
+			"lines": ["aaa-", "bbb"]
+		},
+		{
+			"text": "aaa.bbb",
+			"width": 5,
+			"lines": ["aaa.", "bbb"]
+		},
+		{
+			"text": "aaa/bbb",
+			"width": 5,
+			"lines": ["aaa/", "bbb"]
+		},
+		{
+			"text": "aaa:bbb",
+			"width": 5,
+			"lines": ["aaa:", "bbb"]
+		},
+		{
+			"text": "aaa;bbb",
+			"width": 5,
+			"lines": ["aaa;", "bbb"]
+		},
+		{
+			"text": "aaa<bbb",
+			"width": 5,
+			"lines": ["aaa<b", "bb"]
+		},
+		{
+			"text": "aaa=bbb",
+			"width": 5,
+			"lines": ["aaa=b", "bb"]
+		},
+		{
+			"text": "aaa>bbb",
+			"width": 5,
+			"lines": ["aaa>b", "bb"]
+		},
+		{
+			"text": "aaa?bbb",
+			"width": 5,
+			"lines": ["aaa?", "bbb"]
+		},
+		{
+			"text": "aaa@bbb",
+			"width": 5,
+			"lines": ["aaa@b", "bb"]
+		},
+		{
+			"text": "aaa[bbb",
+			"width": 5,
+			"lines": ["aaa[", "bbb"]
+		},
+		{
+			"text": "aaa\\bbb",
+			"width": 5,
+			"lines": ["aaa\\", "bbb"]
+		},
+		{
+			"text": "aaa]bbb",
+			"width": 5,
+			"lines": ["aaa]", "bbb"]
+		},
+		{
+			"text": "aaa^bbb",
+			"width": 5,
+			"lines": ["aaa^b", "bb"]
+		},
+		{
+			"text": "aaa_bbb",
+			"width": 5,
+			"lines": ["aaa_b", "bb"]
+		},
+		{
+			"text": "aaa`bbb",
+			"width": 5,
+			"lines": ["aaa`b", "bb"]
+		},
+		{
+			"text": "aaa{bbb",
+			"width": 5,
+			"lines": ["aaa{", "bbb"]
+		},
+		{
+			"text": "aaa|bbb",
+			"width": 5,
+			"lines": ["aaa|b", "bb"]
+		},
+		{
+			"text": "aaa}bbb",
+			"width": 5,
+			"lines": ["aaa}", "bbb"]
+		},
+		{
+			"text": "aaa~bbb",
+			"width": 5,
+			"lines": ["aaa~b", "bb"]
+		},
+		{
+			"text": "aaa bbb",
+			"width": 5,
+			"lines": ["aaa ", "bbb"]
+		},
+		{
+			"text": "aaa​bbb",
+			"width": 5,
+			"lines": ["aaa", "bbb"]
+		},
+		{
+			"text": "aaa­bbb",
+			"width": 5,
+			"lines": ["aaa­", "bbb"]
+		},
+		{
+			"text": "aaa–bbb",
+			"width": 5,
+			"lines": ["aaa–b", "bb"]
+		},
+		{
+			"text": "aaa—bbb",
+			"width": 5,
+			"lines": ["aaa—b", "bb"]
+		},
+		{
+			"text": "aaa　bbb",
+			"width": 5,
+			"lines": ["aaa　", "bbb"]
+		},
+		{
+			"text": "aaa bbb",
+			"width": 5,
+			"lines": ["aaa ", "bbb"]
+		},
+		{
+			"text": "aaa‐bbb",
+			"width": 5,
+			"lines": ["aaa‐", "bbb"]
+		},
+		{
+			"text": "aaa…bbb",
+			"width": 5,
+			"lines": ["aaa…b", "bb"]
+		},
+		{
+			"text": "aa bb       cc",
+			"width": 2,
+			"lines": ["aa", "bb", "cc"]
+		},
+		{
+			"text": " aa    bb",
+			"width": 4,
+			"lines": [" aa ", "bb"]
+		},
+		{
+			"text": "aa\n      bb",
+			"width": 3,
+			"lines": ["aa", "   ", "   ", "bb"]
+		},
+		{
+			"text": "a  b",
+			"width": 1,
+			"lines": ["a", "b"]
+		},
+		{
+			"text": "aaaa bb",
+			"width": 4,
+			"lines": ["aaaa", "bb"]
+		},
+		{
+			"text": "aaaa  bb",
+			"width": 4,
+			"lines": ["aaaa", "bb"]
+		},
+		{
+			"text": "aaaaa bb",
+			"width": 4,
+			"lines": ["aaaa", "a bb"]
+		},
+		{
+			"text": "ab 日本語",
+			"width": 5,
+			"lines": ["ab 日", "本語"]
+		},
+		{
+			"text": "aa-bb cc",
+			"width": 4,
+			"lines": ["aa-", "bb ", "cc"]
+		},
+		{
+			"text": "aa\n  bb cc",
+			"width": 4,
+			"lines": ["aa", "  bb", "cc"]
+		},
+		{
+			"text": "aa\n     bb",
+			"width": 3,
+			"lines": ["aa", "   ", "  ", "bb"]
+		},
+		{
+			"text": "  abcdefgh",
+			"width": 4,
+			"lines": ["  ", "abcd", "efgh"]
+		},
+		{
+			"text": "aa bb  \ncc",
+			"width": 6,
+			"lines": ["aa bb ", "cc"]
+		},
+		{
+			"text": "a\tb",
+			"width": 10,
+			"lines": ["a  b"]
+		},
+		{
+			"text": "\tb",
+			"width": 10,
+			"lines": ["  b"]
+		},
+		{
+			"text": "ab\tc",
+			"width": 10,
+			"lines": ["ab  c"]
+		},
+		{
+			"text": "abc\td",
+			"width": 10,
+			"lines": ["abc  d"]
+		},
+		{
+			"text": "a\t\tb",
+			"width": 10,
+			"lines": ["a    b"]
+		},
+		{
+			"text": "aa\tbb cc",
+			"width": 5,
+			"lines": ["aa  ", "bb cc"]
+		},
+		{
+			"text": ["aa b", "b cc"],
+			"width": 5,
+			"lines": ["aa bb", "cc"]
+		},
+		{
+			"text": ["aa ", "bb", " cc"],
+			"width": 5,
+			"lines": ["aa bb", "cc"]
+		},
+		{
+			"text": ["aaa", "bbb"],
+			"width": 4,
+			"lines": ["aaab", "bb"]
+		},
+		{
+			"text": "aa bb",
+			"width": 1,
+			"lines": ["a", "a", "b", "b"]
+		},
+		{
+			"text": "x",
+			"width": 3,
+			"lines": ["x"]
+		},
+		{
+			"text": "ab cd ef gh",
+			"width": 5,
+			"lines": ["ab cd", "ef gh"]
+		},
+		{
+			"text": "ab cd ef gh",
+			"width": 4,
+			"lines": ["ab ", "cd ", "ef ", "gh"]
+		},
+		{
+			"text": "ab  cd  ef",
+			"width": 4,
+			"lines": ["ab  ", "cd  ", "ef"]
+		},
+		{
+			"text": "ab  cd  ef",
+			"width": 5,
+			"lines": ["ab  ", "cd  ", "ef"]
+		},
+		{
+			"text": "ab   cd   ef",
+			"width": 4,
+			"lines": ["ab  ", "cd  ", "ef"]
+		},
+		{
+			"text": "a b",
+			"width": 2,
+			"lines": ["a ", "b"]
+		},
+		{
+			"text": "a b ",
+			"width": 2,
+			"lines": ["a ", "b "]
+		},
+		{
+			"text": " a",
+			"width": 1,
+			"lines": [" ", "a"]
+		},
+		{
+			"text": " ab",
+			"width": 2,
+			"lines": [" ", "ab"]
+		},
+		{
+			"text": "  ab",
+			"width": 2,
+			"lines": ["  ", "ab"]
+		},
+		{
+			"text": "ab  ",
+			"width": 2,
+			"lines": ["ab"]
+		},
+		{
+			"text": "ab \n cd",
+			"width": 2,
+			"lines": ["ab", " ", "cd"]
+		},
+		{
+			"text": "ab-cd-ef",
+			"width": 3,
+			"lines": ["ab-", "cd-", "ef"]
+		},
+		{
+			"text": "ab- cd",
+			"width": 3,
+			"lines": ["ab-", "cd"]
+		},
+		{
+			"text": "ab -cd",
+			"width": 3,
+			"lines": ["ab ", "-cd"]
+		},
+		{
+			"text": "--ab",
+			"width": 2,
+			"lines": ["--", "ab"]
+		},
+		{
+			"text": "a--b",
+			"width": 2,
+			"lines": ["a-", "-b"]
+		},
+		{
+			"text": "aaa±bbb",
+			"width": 5,
+			"lines": ["aaa±b", "bb"]
+		},
+		{
+			"text": "aaa·bbb",
+			"width": 5,
+			"lines": ["aaa·b", "bb"]
+		},
+		{
+			"text": "aaa×bbb",
+			"width": 5,
+			"lines": ["aaa×b", "bb"]
+		},
+		{
+			"text": "aaaébbb",
+			"width": 5,
+			"lines": ["aaaéb", "bb"]
+		},
+		{
+			"text": "aaaΣbbb",
+			"width": 5,
+			"lines": ["aaaΣb", "bb"]
+		},
+		{
+			"text": "aaaπbbb",
+			"width": 5,
+			"lines": ["aaaπb", "bb"]
+		},
+		{
+			"text": "aaa“bbb",
+			"width": 5,
+			"lines": ["aaa“b", "bb"]
+		},
+		{
+			"text": "aaa”bbb",
+			"width": 5,
+			"lines": ["aaa”b", "bb"]
+		},
+		{
+			"text": "aaa•bbb",
+			"width": 5,
+			"lines": ["aaa•b", "bb"]
+		},
+		{
+			"text": "aaa‹bbb",
+			"width": 5,
+			"lines": ["aaa‹b", "bb"]
+		},
+		{
+			"text": "aaa›bbb",
+			"width": 5,
+			"lines": ["aaa›b", "bb"]
+		},
+		{
+			"text": "aaa←bbb",
+			"width": 5,
+			"lines": ["aaa←b", "bb"]
+		},
+		{
+			"text": "aaa↑bbb",
+			"width": 5,
+			"lines": ["aaa↑b", "bb"]
+		},
+		{
+			"text": "aaa→bbb",
+			"width": 5,
+			"lines": ["aaa→b", "bb"]
+		},
+		{
+			"text": "aaa↓bbb",
+			"width": 5,
+			"lines": ["aaa↓b", "bb"]
+		},
+		{
+			"text": "aaa↳bbb",
+			"width": 5,
+			"lines": ["aaa↳b", "bb"]
+		},
+		{
+			"text": "aaa↻bbb",
+			"width": 5,
+			"lines": ["aaa↻b", "bb"]
+		},
+		{
+			"text": "aaa⇧bbb",
+			"width": 5,
+			"lines": ["aaa⇧b", "bb"]
+		},
+		{
+			"text": "aaa−bbb",
+			"width": 5,
+			"lines": ["aaa−b", "bb"]
+		},
+		{
+			"text": "aaa≡bbb",
+			"width": 5,
+			"lines": ["aaa≡b", "bb"]
+		},
+		{
+			"text": "aaa≤bbb",
+			"width": 5,
+			"lines": ["aaa≤b", "bb"]
+		},
+		{
+			"text": "aaa≥bbb",
+			"width": 5,
+			"lines": ["aaa≥b", "bb"]
+		},
+		{
+			"text": "aaa⌫bbb",
+			"width": 5,
+			"lines": ["aaa⌫b", "bb"]
+		},
+		{
+			"text": "aaa─bbb",
+			"width": 5,
+			"lines": ["aaa─b", "bb"]
+		},
+		{
+			"text": "aaa│bbb",
+			"width": 5,
+			"lines": ["aaa│b", "bb"]
+		},
+		{
+			"text": "aaa█bbb",
+			"width": 5,
+			"lines": ["aaa█b", "bb"]
+		},
+		{
+			"text": "aaa▌bbb",
+			"width": 5,
+			"lines": ["aaa▌b", "bb"]
+		},
+		{
+			"text": "aaa░bbb",
+			"width": 5,
+			"lines": ["aaa░b", "bb"]
+		},
+		{
+			"text": "aaa■bbb",
+			"width": 5,
+			"lines": ["aaa■b", "bb"]
+		},
+		{
+			"text": "aaa□bbb",
+			"width": 5,
+			"lines": ["aaa□b", "bb"]
+		},
+		{
+			"text": "aaa▰bbb",
+			"width": 5,
+			"lines": ["aaa▰b", "bb"]
+		},
+		{
+			"text": "aaa▶bbb",
+			"width": 5,
+			"lines": ["aaa▶b", "bb"]
+		},
+		{
+			"text": "aaa▸bbb",
+			"width": 5,
+			"lines": ["aaa▸b", "bb"]
+		},
+		{
+			"text": "aaa▾bbb",
+			"width": 5,
+			"lines": ["aaa▾b", "bb"]
+		},
+		{
+			"text": "aaa◆bbb",
+			"width": 5,
+			"lines": ["aaa◆b", "bb"]
+		},
+		{
+			"text": "aaa◉bbb",
+			"width": 5,
+			"lines": ["aaa◉b", "bb"]
+		},
+		{
+			"text": "aaa○bbb",
+			"width": 5,
+			"lines": ["aaa○b", "bb"]
+		},
+		{
+			"text": "aaa●bbb",
+			"width": 5,
+			"lines": ["aaa●b", "bb"]
+		},
+		{
+			"text": "aaa◐bbb",
+			"width": 5,
+			"lines": ["aaa◐b", "bb"]
+		},
+		{
+			"text": "aaa⚑bbb",
+			"width": 5,
+			"lines": ["aaa⚑b", "bb"]
+		},
+		{
+			"text": "aaa⚙bbb",
+			"width": 5,
+			"lines": ["aaa⚙b", "bb"]
+		},
+		{
+			"text": "aaa⚠bbb",
+			"width": 5,
+			"lines": ["aaa⚠b", "bb"]
+		},
+		{
+			"text": "aaa✓bbb",
+			"width": 5,
+			"lines": ["aaa✓b", "bb"]
+		},
+		{
+			"text": "aaa✕bbb",
+			"width": 5,
+			"lines": ["aaa✕b", "bb"]
+		},
+		{
+			"text": "aaa✗bbb",
+			"width": 5,
+			"lines": ["aaa✗b", "bb"]
+		},
+		{
+			"text": "aaa✚bbb",
+			"width": 5,
+			"lines": ["aaa✚b", "bb"]
+		},
+		{
+			"text": "aaa✦bbb",
+			"width": 5,
+			"lines": ["aaa✦b", "bb"]
+		},
+		{
+			"text": "aaa❖bbb",
+			"width": 5,
+			"lines": ["aaa❖b", "bb"]
+		},
+		{
+			"text": "aaa❯bbb",
+			"width": 5,
+			"lines": ["aaa❯b", "bb"]
+		},
+		{
+			"text": "aaa⠇bbb",
+			"width": 5,
+			"lines": ["aaa⠇b", "bb"]
+		},
+		{
+			"text": "aaa⣿bbb",
+			"width": 5,
+			"lines": ["aaa⣿b", "bb"]
+		},
+		{
+			"text": "aaabbb",
+			"width": 5,
+			"lines": ["aaab", "bb"]
+		},
+		{
+			"text": "aaabbb",
+			"width": 5,
+			"lines": ["aaab", "bb"]
+		},
+		{
+			"text": "aa bc日本",
+			"width": 6,
+			"lines": ["aa bc", "日本"]
+		},
+		{
+			"text": "日本語abc",
+			"width": 4,
+			"lines": ["日本", "語", "abc"]
+		},
+		{
+			"text": "aa 日本語",
+			"width": 5,
+			"lines": ["aa 日", "本語"]
+		},
+		{
+			"text": "ab テキスト",
+			"width": 5,
+			"lines": ["ab テ", "キス", "ト"]
+		},
+		{
+			"text": "ab 한국어",
+			"width": 5,
+			"lines": ["ab 한", "국어"]
+		},
+		{
+			"text": "aa 😀😀😀",
+			"width": 5,
+			"lines": ["aa ", "😀😀", "😀"]
+		},
+		{
+			"text": "ab😀cd",
+			"width": 3,
+			"lines": ["ab", "😀c", "d"]
+		},
+		{
+			"text": "aaｱｱｱbbb",
+			"width": 4,
+			"lines": ["aaｱｱ", "ｱbbb"]
+		},
+		{
+			"text": "a-bcdefgh",
+			"width": 4,
+			"lines": ["a-", "bcde", "fgh"]
+		},
+		{
+			"text": "aaa　b",
+			"width": 4,
+			"lines": ["aaa", "b"]
+		},
+		{
+			"text": "aaa   bbb",
+			"width": 4,
+			"lines": ["aaa ", "bbb"]
+		},
+		{
+			"text": "aaa bbb",
+			"width": 3,
+			"lines": ["aaa", "bbb"]
+		},
+		{
+			"text": "aaa bbb",
+			"width": 3,
+			"lines": ["aaa", "bbb"]
+		},
+		{
+			"text": "aaa​bbb",
+			"width": 6,
+			"lines": ["aaabbb"]
+		},
+		{
+			"text": "aaa­bbb",
+			"width": 4,
+			"lines": ["aaa­", "bbb"]
+		},
+		{
+			"text": "aaa­bbb",
+			"width": 7,
+			"lines": ["aaa­bbb"]
+		},
+		{
+			"text": "aa. bb",
+			"width": 3,
+			"lines": ["aa.", "bb"]
+		},
+		{
+			"text": "aa.bb",
+			"width": 3,
+			"lines": ["aa.", "bb"]
+		},
+		{
+			"text": "a.b.c.d",
+			"width": 3,
+			"lines": ["a.", "b.", "c.d"]
+		},
+		{
+			"text": "v1.2.3-beta",
+			"width": 4,
+			"lines": ["v1.", "2.3-", "beta"]
+		},
+		{
+			"text": "~/.pi/agent/settings.json",
+			"width": 10,
+			"lines": ["~/.pi/", "agent/", "settings.", "json"]
+		},
+		{
+			"text": "foo_bar_baz",
+			"width": 5,
+			"lines": ["foo_b", "ar_ba", "z"]
+		},
+		{
+			"text": "http://a.b/c?d=e",
+			"width": 6,
+			"lines": ["http:/", "/a.b/", "c?d=e"]
+		},
+		{
+			"text": "  ",
+			"width": 1,
+			"lines": [" ", " "]
+		},
+		{
+			"text": "   x",
+			"width": 1,
+			"lines": [" ", " ", " ", "x"]
+		},
+		{
+			"text": "x   ",
+			"width": 1,
+			"lines": ["x"]
+		},
+		{
+			"text": "a\n\nb",
+			"width": 1,
+			"lines": ["a", "", "b"]
+		},
+		{
+			"text": "\n",
+			"width": 3,
+			"lines": ["", ""]
+		},
+		{
+			"text": "\n\n",
+			"width": 3,
+			"lines": ["", "", ""]
+		},
+		{
+			"text": "a\n",
+			"width": 3,
+			"lines": ["a", ""]
+		},
+		{
+			"text": "\na",
+			"width": 3,
+			"lines": ["", "a"]
+		},
+		{
+			"text": " \n ",
+			"width": 3,
+			"lines": [" ", " "]
+		},
+		{
+			"text": "aaa bbb",
+			"width": 5,
+			"lines": ["aaa ", "bbb"]
+		},
+		{
+			"text": "aaa   bbb",
+			"width": 4,
+			"lines": ["aaa ", "bbb"]
+		},
+		{
+			"text": "aaa bbb",
+			"width": 5,
+			"lines": ["aaa ", "bbb"]
+		},
+		{
+			"text": "aaa   bbb",
+			"width": 4,
+			"lines": ["aaa ", "bbb"]
+		},
+		{
+			"text": "aaa bbb",
+			"width": 5,
+			"lines": ["aaa ", "bbb"]
+		},
+		{
+			"text": "aaa   bbb",
+			"width": 4,
+			"lines": ["aaa ", "bbb"]
+		},
+		{
+			"text": "aaa bbb",
+			"width": 5,
+			"lines": ["aaa ", "bbb"]
+		},
+		{
+			"text": "aaa   bbb",
+			"width": 4,
+			"lines": ["aaa ", "bbb"]
+		},
+		{
+			"text": "aaa bbb",
+			"width": 5,
+			"lines": ["aaa ", "bbb"]
+		},
+		{
+			"text": "aaa   bbb",
+			"width": 4,
+			"lines": ["aaa ", "bbb"]
+		},
+		{
+			"text": "aaa bbb",
+			"width": 5,
+			"lines": ["aaa ", "bbb"]
+		},
+		{
+			"text": "aaa   bbb",
+			"width": 4,
+			"lines": ["aaa ", "bbb"]
+		},
+		{
+			"text": "aaa bbb",
+			"width": 5,
+			"lines": ["aaa b", "bb"]
+		},
+		{
+			"text": "aaa   bbb",
+			"width": 4,
+			"lines": ["aaa ", "  bb", "b"]
+		},
+		{
+			"text": "aaa﻿bbb",
+			"width": 5,
+			"lines": ["aaabb", "b"]
+		},
+		{
+			"text": "aaa﻿﻿﻿bbb",
+			"width": 4,
+			"lines": ["aaab", "bb"]
+		},
+		{
+			"text": "aaa⁠bbb",
+			"width": 5,
+			"lines": ["aaabb", "b"]
+		},
+		{
+			"text": "aaa⁠⁠⁠bbb",
+			"width": 4,
+			"lines": ["aaab", "bb"]
+		},
+		{
+			"text": "aaa‑bbb",
+			"width": 5,
+			"lines": ["aaa‑b", "bb"]
+		},
+		{
+			"text": "aaa‑‑‑bbb",
+			"width": 4,
+			"lines": ["aaa‑", "‑‑bb", "b"]
+		},
+		{
+			"text": "aaa‒bbb",
+			"width": 5,
+			"lines": ["aaa‒b", "bb"]
+		},
+		{
+			"text": "aaa‒‒‒bbb",
+			"width": 4,
+			"lines": ["aaa‒", "‒‒bb", "b"]
+		},
+		{
+			"text": "aaa···bbb",
+			"width": 4,
+			"lines": ["aaa·", "··bb", "b"]
+		},
+		{
+			"text": "aaa・bbb",
+			"width": 5,
+			"lines": ["aaa・", "bbb"]
+		},
+		{
+			"text": "aaa・・・bbb",
+			"width": 4,
+			"lines": ["aaa", "・・", "・", "bbb"]
+		},
+		{
+			"text": "ab あいう",
+			"width": 5,
+			"lines": ["ab あ", "いう"]
+		},
+		{
+			"text": "ab ＡＢＣ",
+			"width": 5,
+			"lines": ["ab ", "ＡＢ", "Ｃ"]
+		},
+		{
+			"text": "ab 、。、",
+			"width": 5,
+			"lines": ["ab 、", "。、"]
+		},
+		{
+			"text": "ab （日）",
+			"width": 5,
+			"lines": ["ab ", "（日", "）"]
+		},
+		{
+			"text": "日本、語",
+			"width": 4,
+			"lines": ["日", "本、", "語"]
+		},
+		{
+			"text": "ab 日本",
+			"width": 4,
+			"lines": ["ab ", "日本"]
+		},
+		{
+			"text": "a日b本c",
+			"width": 3,
+			"lines": ["a日", "b本", "c"]
+		},
+		{
+			"text": "日 本 語",
+			"width": 2,
+			"lines": ["日", "本", "語"]
+		},
+		{
+			"text": "日本語",
+			"width": 2,
+			"lines": ["日", "本", "語"]
+		},
+		{
+			"text": "日本語",
+			"width": 3,
+			"lines": ["日", "本", "語"]
+		},
+		{
+			"text": "ab 中文字 cd",
+			"width": 6,
+			"lines": ["ab 中", "文字 ", "cd"]
+		},
+		{
+			"text": "ab 😀",
+			"width": 4,
+			"lines": ["ab ", "😀"]
+		},
+		{
+			"text": "😀 😀 😀",
+			"width": 2,
+			"lines": ["😀", "😀", "😀"]
+		},
+		{
+			"text": "a😀",
+			"width": 2,
+			"lines": ["a", "😀"]
+		},
+		{
+			"text": "a😀b",
+			"width": 2,
+			"lines": ["a", "😀", "b"]
+		},
+		{
+			"text": "👍🏽👍🏽 ok",
+			"width": 4,
+			"lines": ["👍🏽👍🏽", "ok"]
+		},
+		{
+			"text": "one two  three   four",
+			"width": 7,
+			"lines": ["one two", "three  ", "four"]
+		},
+		{
+			"text": "The quick brown fox jumps",
+			"width": 10,
+			"lines": ["The quick ", "brown fox ", "jumps"]
+		},
+		{
+			"text": "  indented text here",
+			"width": 8,
+			"lines": ["  ", "indented", "text ", "here"]
+		},
+		{
+			"text": "trailing   \nnext",
+			"width": 8,
+			"lines": ["trailing", "next"]
+		},
+		{
+			"text": "a b c",
+			"width": 3,
+			"lines": ["a b", "c"]
+		},
+		{
+			"text": "a b c",
+			"width": 4,
+			"lines": ["a b ", "c"]
+		},
+		{
+			"text": "ab cd",
+			"width": 3,
+			"lines": ["ab ", "cd"]
+		},
+		{
+			"text": "ab cd",
+			"width": 4,
+			"lines": ["ab ", "cd"]
+		},
+		{
+			"text": "ab！cd",
+			"width": 4,
+			"lines": ["ab！", "cd"]
+		},
+		{
+			"text": "ab，cd",
+			"width": 4,
+			"lines": ["ab，", "cd"]
+		},
+		{
+			"text": "ab：cd",
+			"width": 4,
+			"lines": ["ab：", "cd"]
+		},
+		{
+			"text": "ab？cd",
+			"width": 4,
+			"lines": ["ab？", "cd"]
+		},
+		{
+			"text": "ab_日本",
+			"width": 4,
+			"lines": ["ab_", "日本"]
+		},
+		{
+			"text": "ab1日本",
+			"width": 4,
+			"lines": ["ab1", "日本"]
+		},
+		{
+			"text": "abé日本",
+			"width": 5,
+			"lines": ["abé日", "本"]
+		},
+		{
+			"text": "ab$日本",
+			"width": 5,
+			"lines": ["ab$日", "本"]
+		},
+		{
+			"text": "日本_ab",
+			"width": 4,
+			"lines": ["日本", "_ab"]
+		},
+		{
+			"text": "日本éab",
+			"width": 5,
+			"lines": ["日", "本éab"]
+		},
+		{
+			"text": "a ́b cd",
+			"width": 3,
+			"lines": ["a ́b", "cd"]
+		},
+		{
+			"text": "がぎ゙ぐ",
+			"width": 4,
+			"lines": ["がぎ゙", "ぐ"]
+		},
+		{
+			"text": "ガキ",
+			"width": 2,
+			"lines": ["ガ", "キ"]
+		},
+		{
+			"text": "ア・イ・ウ",
+			"width": 4,
+			"lines": ["ア・", "イ・", "ウ"]
+		},
+		{
+			"text": "ab゠cd",
+			"width": 3,
+			"lines": ["ab", "゠", "cd"]
+		},
+		{
+			"text": "    ab cd",
+			"width": 3,
+			"lines": ["   ", " ab", "cd"]
+		},
+		{
+			"text": "    ab cd",
+			"width": 6,
+			"lines": ["    ab", "cd"]
+		},
+		{
+			"text": "  ab  cd  ef  ",
+			"width": 4,
+			"lines": ["  ab", "cd  ", "ef  "]
+		},
+		{
+			"text": "ab cd\n  ef gh\n",
+			"width": 4,
+			"lines": ["ab ", "cd", "  ef", "gh", ""]
+		},
+		{
+			"text": "The settings file could not be read; using defaults.",
+			"width": 20,
+			"lines": ["The settings file ", "could not be read; ", "using defaults."]
+		},
+		{
+			"text": "~/.pi/agent/extensions/pi-topping/index.ts",
+			"width": 16,
+			"lines": ["~/.pi/agent/", "extensions/pi-", "topping/index.ts"]
+		},
+		{
+			"text": "claude-fable-5-2 (anthropic)",
+			"width": 12,
+			"lines": ["claude-", "fable-5-2 (", "anthropic)"]
+		},
+		{
+			"text": "key=value&other=thing",
+			"width": 8,
+			"lines": ["key=valu", "e&other=", "thing"]
+		},
+		{
+			"text": "a,b;c:d!e?f",
+			"width": 2,
+			"lines": ["a,", "b;", "c:", "d!", "e?", "f"]
+		},
+		{
+			"text": "a",
+			"width": 4,
+			"lines": ["a"]
+		},
+		{
+			"text": "1b.//,a,\n",
+			"width": 1,
+			"lines": ["1", "b", ".", "/", "/", ",", "a", ",", ""]
+		},
+		{
+			"text": "- \n-\n\n(-. ",
+			"width": 3,
+			"lines": ["- ", "-", "", "(-."]
+		},
+		{
+			"text": "cb_ a- /\na",
+			"width": 6,
+			"lines": ["cb_ a-", "/", "a"]
+		},
+		{
+			"text": " \n/)(",
+			"width": 5,
+			"lines": [" ", "/)("]
+		},
+		{
+			"text": "1,-",
+			"width": 6,
+			"lines": ["1,-"]
+		},
+		{
+			"text": ")/,-d",
+			"width": 4,
+			"lines": [")/,-", "d"]
+		},
+		{
+			"text": ".1 1,c)  ,",
+			"width": 6,
+			"lines": [".1 1,", "c)  ,"]
+		},
+		{
+			"text": "b-1",
+			"width": 6,
+			"lines": ["b-1"]
+		},
+		{
+			"text": "d 1_ _).",
+			"width": 7,
+			"lines": ["d 1_ _)", "."]
+		},
+		{
+			"text": "1 ,_b((b/",
+			"width": 7,
+			"lines": ["1 ,_b((", "b/"]
+		},
+		{
+			"text": " ,",
+			"width": 6,
+			"lines": [" ,"]
+		},
+		{
+			"text": "c 1 ,)",
+			"width": 1,
+			"lines": ["c", "1", ",", ")"]
+		},
+		{
+			"text": "_/d1 d)_\na(",
+			"width": 1,
+			"lines": ["_", "/", "d", "1", "d", ")", "_", "a", "("]
+		},
+		{
+			"text": "b.1\n ",
+			"width": 3,
+			"lines": ["b.1", " "]
+		},
+		{
+			"text": "1c)(- \n,(-..  ",
+			"width": 7,
+			"lines": ["1c)(- ", ",(-..  "]
+		},
+		{
+			"text": "b()-_c",
+			"width": 1,
+			"lines": ["b", "(", ")", "-", "_", "c"]
+		},
+		{
+			"text": "/(--/ (b ",
+			"width": 2,
+			"lines": ["/(", "--", "/ ", "(b"]
+		},
+		{
+			"text": "ab1d1b /a",
+			"width": 2,
+			"lines": ["ab", "1d", "1b", "/a"]
+		},
+		{
+			"text": ",da",
+			"width": 3,
+			"lines": [",da"]
+		},
+		{
+			"text": " ))bb(b b",
+			"width": 2,
+			"lines": [" )", ")", "bb", "(b", "b"]
+		},
+		{
+			"text": " . -,,b(\nbd",
+			"width": 3,
+			"lines": [" . ", "-,,", "b(", "bd"]
+		},
+		{
+			"text": "1-/-dd),_ - \n",
+			"width": 2,
+			"lines": ["1-", "/-", "dd", "),", "_ ", "- ", ""]
+		},
+		{
+			"text": "\n)  ) _.",
+			"width": 6,
+			"lines": ["", ")  ) ", "_."]
+		},
+		{
+			"text": ",)\n-_a)a_",
+			"width": 1,
+			"lines": [",", ")", "-", "_", "a", ")", "a", "_"]
+		},
+		{
+			"text": "/1c/,1cc",
+			"width": 4,
+			"lines": ["/1c/", ",1cc"]
+		},
+		{
+			"text": " /.)/  ",
+			"width": 6,
+			"lines": [" /.)/ "]
+		},
+		{
+			"text": ")c.",
+			"width": 3,
+			"lines": [")c."]
+		},
+		{
+			"text": "bcd\n ",
+			"width": 2,
+			"lines": ["bc", "d", " "]
+		},
+		{
+			"text": "__ c1(1bcc-. ",
+			"width": 5,
+			"lines": ["__ ", "c1(", "1bcc-", ". "]
+		},
+		{
+			"text": "_-- a",
+			"width": 4,
+			"lines": ["_-- ", "a"]
+		},
+		{
+			"text": " d,_c",
+			"width": 4,
+			"lines": [" d,", "_c"]
+		},
+		{
+			"text": ")c1,a",
+			"width": 6,
+			"lines": [")c1,a"]
+		},
+		{
+			"text": "./",
+			"width": 2,
+			"lines": ["./"]
+		},
+		{
+			"text": "-_-/_(\nd-a/",
+			"width": 7,
+			"lines": ["-_-/_(", "d-a/"]
+		},
+		{
+			"text": "\n-a-(",
+			"width": 2,
+			"lines": ["", "-", "a-", "("]
+		},
+		{
+			"text": "d.\n_1/1-.-_,",
+			"width": 5,
+			"lines": ["d.", "_1/1-", ".-_,"]
+		},
+		{
+			"text": "./(_a/.a)",
+			"width": 3,
+			"lines": ["./(", "_a/", ".a)"]
+		},
+		{
+			"text": "- a,c/,(a,",
+			"width": 2,
+			"lines": ["- ", "a,", "c/", ",(", "a,"]
+		},
+		{
+			"text": "a\n(d) d,.ca\n",
+			"width": 1,
+			"lines": ["a", "(", "d", ")", "d", ",", ".", "c", "a", ""]
+		},
+		{
+			"text": "-1/\nb )a-1a/--",
+			"width": 6,
+			"lines": ["-1/", "b )a-", "1a/--"]
+		},
+		{
+			"text": "c1)(cd .  ",
+			"width": 2,
+			"lines": ["c1", ")(", "cd", ". "]
+		},
+		{
+			"text": "\n(a1 ,d,a\n-",
+			"width": 4,
+			"lines": ["", "(a1 ", ",d,a", "-"]
+		},
+		{
+			"text": "d",
+			"width": 5,
+			"lines": ["d"]
+		},
+		{
+			"text": " \n-/1.b/(",
+			"width": 2,
+			"lines": [" ", "-/", "1.", "b/", "("]
+		},
+		{
+			"text": "-/ -",
+			"width": 6,
+			"lines": ["-/ -"]
+		},
+		{
+			"text": "d)\n  a(_,\n/()(",
+			"width": 3,
+			"lines": ["d)", "  ", "a(", "_,", "/()", "("]
+		},
+		{
+			"text": "/)ab\nc",
+			"width": 4,
+			"lines": ["/)ab", "c"]
+		},
+		{
+			"text": "a(/,\n_,",
+			"width": 1,
+			"lines": ["a", "(", "/", ",", "_", ","]
+		},
+		{
+			"text": "c_",
+			"width": 2,
+			"lines": ["c_"]
+		},
+		{
+			"text": " \n \nd_-",
+			"width": 5,
+			"lines": [" ", " ", "d_-"]
+		},
+		{
+			"text": " ",
+			"width": 4,
+			"lines": [" "]
+		},
+		{
+			"text": "-(d(b c_/)\n ,-",
+			"width": 1,
+			"lines": ["-", "(", "d", "(", "b", "c", "_", "/", ")", " ", ",", "-"]
+		},
+		{
+			"text": ") ",
+			"width": 7,
+			"lines": [") "]
+		},
+		{
+			"text": "1.cb,",
+			"width": 5,
+			"lines": ["1.cb,"]
+		},
+		{
+			"text": "ac .1_),,,, ",
+			"width": 1,
+			"lines": ["a", "c", ".", "1", "_", ")", ",", ",", ",", ","]
+		},
+		{
+			"text": "1./,-_a(_,",
+			"width": 6,
+			"lines": ["1./,-", "_a(_,"]
+		},
+		{
+			"text": ",d,,./\na_c.1 ",
+			"width": 5,
+			"lines": [",d,,.", "/", "a_c.1"]
+		},
+		{
+			"text": "c1/a (\n.",
+			"width": 7,
+			"lines": ["c1/a (", "."]
+		},
+		{
+			"text": "bd.,\n\n_(-_",
+			"width": 2,
+			"lines": ["bd", ".,", "", "_(", "-_"]
+		},
+		{
+			"text": "( (",
+			"width": 1,
+			"lines": ["(", "("]
+		},
+		{
+			"text": "1c)_b_,-/",
+			"width": 3,
+			"lines": ["1c)", "_b_", ",-/"]
+		},
+		{
+			"text": "b /_a,\n .(",
+			"width": 5,
+			"lines": ["b /", "_a,", " .("]
+		},
+		{
+			"text": "/.-\ndb,/-(\n-1",
+			"width": 5,
+			"lines": ["/.-", "db,/-", "(", "-1"]
+		},
+		{
+			"text": "/-) cc((cd",
+			"width": 4,
+			"lines": ["/-) ", "cc((", "cd"]
+		},
+		{
+			"text": " a/). 1)d_b",
+			"width": 1,
+			"lines": [" ", "a", "/", ")", ".", "1", ")", "d", "_", "b"]
+		},
+		{
+			"text": "_ 1 bb_  -.",
+			"width": 3,
+			"lines": ["_ 1", "bb_", "-."]
+		},
+		{
+			"text": "(a \n1_)",
+			"width": 2,
+			"lines": ["(a", "1_", ")"]
+		},
+		{
+			"text": ")-1(,\nc -d",
+			"width": 4,
+			"lines": [")-1(", ",", "c -d"]
+		},
+		{
+			"text": "_),/b./b,c(1",
+			"width": 5,
+			"lines": ["_),/", "b./b,", "c(1"]
+		},
+		{
+			"text": "eb a  cdd eb ",
+			"width": 3,
+			"lines": ["eb ", "a  ", "cdd", "eb "]
+		},
+		{
+			"text": " cb",
+			"width": 5,
+			"lines": [" cb"]
+		},
+		{
+			"text": "c",
+			"width": 1,
+			"lines": ["c"]
+		},
+		{
+			"text": " e   c a",
+			"width": 5,
+			"lines": [" e   ", "c a"]
+		},
+		{
+			"text": "b e",
+			"width": 2,
+			"lines": ["b ", "e"]
+		},
+		{
+			"text": " c",
+			"width": 2,
+			"lines": [" c"]
+		},
+		{
+			"text": "  c ddecb    ",
+			"width": 3,
+			"lines": ["  c", "dde", "cb "]
+		},
+		{
+			"text": "ee",
+			"width": 1,
+			"lines": ["e", "e"]
+		},
+		{
+			"text": " ab    dd",
+			"width": 3,
+			"lines": [" ab", "dd"]
+		},
+		{
+			"text": "e a ",
+			"width": 5,
+			"lines": ["e a "]
+		},
+		{
+			"text": "  cce ",
+			"width": 6,
+			"lines": ["  cce "]
+		},
+		{
+			"text": "daccdb",
+			"width": 7,
+			"lines": ["daccdb"]
+		},
+		{
+			"text": "e  ccec",
+			"width": 3,
+			"lines": ["e  ", "cce", "c"]
+		},
+		{
+			"text": "ee dcac  cee  ",
+			"width": 1,
+			"lines": ["e", "e", "d", "c", "a", "c", "c", "e", "e"]
+		},
+		{
+			"text": "a d b    b ",
+			"width": 1,
+			"lines": ["a", "d", "b", "b"]
+		},
+		{
+			"text": "b ab",
+			"width": 2,
+			"lines": ["b ", "ab"]
+		},
+		{
+			"text": "e a e a ceabe",
+			"width": 7,
+			"lines": ["e a e a", "ceabe"]
+		},
+		{
+			"text": " a aa b d b",
+			"width": 3,
+			"lines": [" a ", "aa ", "b d", "b"]
+		},
+		{
+			"text": " ",
+			"width": 3,
+			"lines": [" "]
+		},
+		{
+			"text": "eebeccb ",
+			"width": 7,
+			"lines": ["eebeccb"]
+		},
+		{
+			"text": "bc   cd  eaa e",
+			"width": 7,
+			"lines": ["bc   cd", "eaa e"]
+		},
+		{
+			"text": " bbeea a",
+			"width": 4,
+			"lines": [" ", "bbee", "a a"]
+		},
+		{
+			"text": " c ce  ",
+			"width": 2,
+			"lines": [" c", "ce"]
+		},
+		{
+			"text": "  ae c",
+			"width": 5,
+			"lines": ["  ae ", "c"]
+		},
+		{
+			"text": "cede bbaa c ",
+			"width": 3,
+			"lines": ["ced", "e ", "bba", "a c"]
+		},
+		{
+			"text": "  c aedad",
+			"width": 6,
+			"lines": ["  c ", "aedad"]
+		},
+		{
+			"text": "a b bacb ad ",
+			"width": 7,
+			"lines": ["a b ", "bacb ad"]
+		},
+		{
+			"text": "aba b  ee ba",
+			"width": 3,
+			"lines": ["aba", "b  ", "ee ", "ba"]
+		},
+		{
+			"text": "c  d",
+			"width": 1,
+			"lines": ["c", "d"]
+		},
+		{
+			"text": " aca  ",
+			"width": 2,
+			"lines": [" ", "ac", "a "]
+		},
+		{
+			"text": "a db da  ae ",
+			"width": 4,
+			"lines": ["a db", "da  ", "ae "]
+		},
+		{
+			"text": "  ",
+			"width": 4,
+			"lines": ["  "]
+		},
+		{
+			"text": "be a a  badda",
+			"width": 1,
+			"lines": ["b", "e", "a", "a", "b", "a", "d", "d", "a"]
+		},
+		{
+			"text": "c bca d  cc  ",
+			"width": 3,
+			"lines": ["c ", "bca", "d  ", "cc "]
+		},
+		{
+			"text": "aabe   a  b c ",
+			"width": 2,
+			"lines": ["aa", "be", "a ", "b ", "c "]
+		},
+		{
+			"text": "bbec",
+			"width": 6,
+			"lines": ["bbec"]
+		},
+		{
+			"text": "  de",
+			"width": 4,
+			"lines": ["  de"]
+		},
+		{
+			"text": "dcda bac",
+			"width": 3,
+			"lines": ["dcd", "a ", "bac"]
+		},
+		{
+			"text": "   c",
+			"width": 3,
+			"lines": ["   ", "c"]
+		},
+		{
+			"text": "e ba",
+			"width": 5,
+			"lines": ["e ba"]
+		},
+		{
+			"text": "bc",
+			"width": 2,
+			"lines": ["bc"]
+		},
+		{
+			"text": "eae ",
+			"width": 3,
+			"lines": ["eae"]
+		},
+		{
+			"text": "a eb      eb",
+			"width": 6,
+			"lines": ["a eb  ", "eb"]
+		},
+		{
+			"text": " ",
+			"width": 7,
+			"lines": [" "]
+		},
+		{
+			"text": "  ",
+			"width": 2,
+			"lines": ["  "]
+		},
+		{
+			"text": " e",
+			"width": 4,
+			"lines": [" e"]
+		},
+		{
+			"text": "   d  c ",
+			"width": 6,
+			"lines": ["   d  ", "c "]
+		},
+		{
+			"text": " a  bb d  aee ",
+			"width": 7,
+			"lines": [" a  bb ", "d  aee "]
+		},
+		{
+			"text": "d bc a ",
+			"width": 5,
+			"lines": ["d bc ", "a "]
+		},
+		{
+			"text": "daac",
+			"width": 5,
+			"lines": ["daac"]
+		},
+		{
+			"text": " d  ccea",
+			"width": 6,
+			"lines": [" d  ", "ccea"]
+		},
+		{
+			"text": "  c cbcd cba",
+			"width": 7,
+			"lines": ["  c ", "cbcd ", "cba"]
+		},
+		{
+			"text": "beaaeddaacc",
+			"width": 6,
+			"lines": ["beaaed", "daacc"]
+		},
+		{
+			"text": "ad",
+			"width": 6,
+			"lines": ["ad"]
+		},
+		{
+			"text": "cb b ee dc",
+			"width": 1,
+			"lines": ["c", "b", "b", "e", "e", "d", "c"]
+		},
+		{
+			"text": "   a ",
+			"width": 3,
+			"lines": ["   ", "a "]
+		},
+		{
+			"text": "bb  cdec dbbd",
+			"width": 1,
+			"lines": ["b", "b", "c", "d", "e", "c", "d", "b", "b", "d"]
+		},
+		{
+			"text": "a cc    b  c",
+			"width": 7,
+			"lines": ["a cc   ", "b  c"]
+		},
+		{
+			"text": " c  ",
+			"width": 1,
+			"lines": [" ", "c"]
+		},
+		{
+			"text": "cc ea  c ",
+			"width": 6,
+			"lines": ["cc ea ", "c "]
+		},
+		{
+			"text": "b c c cc  ",
+			"width": 3,
+			"lines": ["b c", "c ", "cc "]
+		},
+		{
+			"text": " b ce eed a",
+			"width": 2,
+			"lines": [" b", "ce", "ee", "d ", "a"]
+		},
+		{
+			"text": "c bbbe ",
+			"width": 5,
+			"lines": ["c ", "bbbe "]
+		},
+		{
+			"text": "bebde a",
+			"width": 2,
+			"lines": ["be", "bd", "e ", "a"]
+		},
+		{
+			"text": "edba",
+			"width": 2,
+			"lines": ["ed", "ba"]
+		},
+		{
+			"text": " a baeb  b",
+			"width": 4,
+			"lines": [" a ", "baeb", "b"]
+		},
+		{
+			"text": " d",
+			"width": 5,
+			"lines": [" d"]
+		},
+		{
+			"text": "cbc",
+			"width": 3,
+			"lines": ["cbc"]
+		},
+		{
+			"text": " aéあ、日b",
+			"width": 5,
+			"lines": [" ", "aéあ", "、日b"]
+		},
+		{
+			"text": "。・本_-本a",
+			"width": 3,
+			"lines": ["。", "・", "本", "_-", "本a"]
+		},
+		{
+			"text": "é한한。a한",
+			"width": 6,
+			"lines": ["é한", "한。a", "한"]
+		},
+		{
+			"text": " __é日・bあ한  。bあ",
+			"width": 7,
+			"lines": [" ", "__é日・", "bあ한  ", "。bあ"]
+		},
+		{
+			"text": "、a、・bb -・- 。a",
+			"width": 2,
+			"lines": ["、", "a", "、", "・", "bb", "-", "・", "- ", "。", "a"]
+		},
+		{
+			"text": "-_한。・1本本é日",
+			"width": 8,
+			"lines": ["-_한。・", "1本本é日"]
+		},
+		{
+			"text": "、 -、ああa",
+			"width": 6,
+			"lines": ["、 -、", "ああa"]
+		},
+		{
+			"text": "éb、한_、ア",
+			"width": 8,
+			"lines": ["éb、한", "_、ア"]
+		},
+		{
+			"text": "。 é・",
+			"width": 2,
+			"lines": ["。", "é", "・"]
+		},
+		{
+			"text": "日・ア。한アé한bb本・-é",
+			"width": 5,
+			"lines": ["日・", "ア。", "한", "アé한", "bb", "本・-", "é"]
+		},
+		{
+			"text": "ア日。 、。 1éあbア1",
+			"width": 8,
+			"lines": ["ア日。 ", "、。 ", "1éあbア1"]
+		},
+		{
+			"text": "a 本한、本 日あ日1_。。",
+			"width": 4,
+			"lines": ["a 本", "한、", "本 ", "日あ", "日", "1_。", "。"]
+		},
+		{
+			"text": "日é日한b1 a한アあéあ-",
+			"width": 6,
+			"lines": ["日é日", "한b1 a", "한ア", "あéあ-"]
+		},
+		{
+			"text": "。- 、・。。ああ日_a日é",
+			"width": 7,
+			"lines": ["。- 、", "・。。", "ああ日", "_a日é"]
+		},
+		{
+			"text": "é日1・-。éb",
+			"width": 6,
+			"lines": ["é日1", "・-。", "éb"]
+		},
+		{
+			"text": "。",
+			"width": 6,
+			"lines": ["。"]
+		},
+		{
+			"text": "本b aアあ",
+			"width": 8,
+			"lines": ["本b aア", "あ"]
+		},
+		{
+			"text": "_・ア・本・b1",
+			"width": 7,
+			"lines": ["_・ア・", "本・b1"]
+		},
+		{
+			"text": "_a-éb",
+			"width": 5,
+			"lines": ["_a-éb"]
+		},
+		{
+			"text": "日、、한アa 。日 。ア1",
+			"width": 2,
+			"lines": ["日", "、", "、", "한", "ア", "a ", "。", "日", "。", "ア", "1"]
+		},
+		{
+			"text": "。・1本bあ 本한日",
+			"width": 7,
+			"lines": ["。・1本", "bあ 本", "한日"]
+		},
+		{
+			"text": "éb_한本、",
+			"width": 3,
+			"lines": ["éb_", "한", "本", "、"]
+		},
+		{
+			"text": "あ-日 ・・",
+			"width": 2,
+			"lines": ["あ", "-", "日", "・", "・"]
+		},
+		{
+			"text": "é、・",
+			"width": 5,
+			"lines": ["é、・"]
+		},
+		{
+			"text": "_é_-あ。_b-日、한--",
+			"width": 8,
+			"lines": ["_é_-あ。", "_b-日、", "한--"]
+		},
+		{
+			"text": "アあアア、。é あ・あaa-",
+			"width": 4,
+			"lines": ["アあ", "ア", "ア、", "。é ", "あ・", "あ", "aa-"]
+		},
+		{
+			"text": "あé。éあ ",
+			"width": 8,
+			"lines": ["あé。éあ"]
+		},
+		{
+			"text": "_あアア1",
+			"width": 7,
+			"lines": ["_あアア", "1"]
+		},
+		{
+			"text": " 、abé、・・・日-",
+			"width": 5,
+			"lines": [" 、", "abé、", "・・", "・日-"]
+		},
+		{
+			"text": "1あ",
+			"width": 5,
+			"lines": ["1あ"]
+		},
+		{
+			"text": "é日。・本é-。あ한",
+			"width": 3,
+			"lines": ["é日", "。", "・", "本é", "-。", "あ", "한"]
+		},
+		{
+			"text": "_a-・",
+			"width": 4,
+			"lines": ["_a-", "・"]
+		},
+		{
+			"text": "a。aあé、",
+			"width": 5,
+			"lines": ["a。a", "あé、"]
+		},
+		{
+			"text": "、・日éあb1日_本",
+			"width": 5,
+			"lines": ["、・", "日éあ", "b1日_", "本"]
+		},
+		{
+			"text": "あb",
+			"width": 2,
+			"lines": ["あ", "b"]
+		},
+		{
+			"text": "、本1アé。aア",
+			"width": 2,
+			"lines": ["、", "本", "1", "ア", "é", "。", "a", "ア"]
+		},
+		{
+			"text": " 1éb--bbア日 ",
+			"width": 3,
+			"lines": [" ", "1éb", "--", "bb", "ア", "日 "]
+		},
+		{
+			"text": "あ日é・ あ__、アa",
+			"width": 7,
+			"lines": ["あ日é・", "あ__、", "アa"]
+		},
+		{
+			"text": " 。日あ日",
+			"width": 4,
+			"lines": [" 。", "日あ", "日"]
+		},
+		{
+			"text": "アa。 ・_日あa",
+			"width": 2,
+			"lines": ["ア", "a", "。", "・", "_", "日", "あ", "a"]
+		},
+		{
+			"text": "日",
+			"width": 8,
+			"lines": ["日"]
+		},
+		{
+			"text": "a한-日。aé ",
+			"width": 2,
+			"lines": ["a", "한", "-", "日", "。", "aé"]
+		},
+		{
+			"text": "-b、",
+			"width": 8,
+			"lines": ["-b、"]
+		},
+		{
+			"text": "1日日-本b",
+			"width": 2,
+			"lines": ["1", "日", "日", "-", "本", "b"]
+		},
+		{
+			"text": "、é_ア日- アb1a・b",
+			"width": 4,
+			"lines": ["、é_", "ア", "日- ", "ア", "b1a", "・b"]
+		},
+		{
+			"text": "あ日é・日b_b한日ア本",
+			"width": 3,
+			"lines": ["あ", "日é", "・", "日", "b_b", "한", "日", "ア", "本"]
+		},
+		{
+			"text": "한日あ",
+			"width": 3,
+			"lines": ["한", "日", "あ"]
+		},
+		{
+			"text": "あ한",
+			"width": 7,
+			"lines": ["あ한"]
+		},
+		{
+			"text": " 日1 日本本・1日日",
+			"width": 5,
+			"lines": [" 日1 ", "日本", "本・1", "日日"]
+		},
+		{
+			"text": "é、b1あ",
+			"width": 2,
+			"lines": ["é", "、", "b1", "あ"]
+		},
+		{
+			"text": "日、、 -ア本-。。한、本1",
+			"width": 6,
+			"lines": ["日、、", "-ア本-", "。。", "한、本", "1"]
+		},
+		{
+			"text": "本_한 日  ",
+			"width": 6,
+			"lines": ["本_한 ", "日  "]
+		},
+		{
+			"text": "本。、あ한本あ",
+			"width": 2,
+			"lines": ["本", "。", "、", "あ", "한", "本", "あ"]
+		},
+		{
+			"text": "・本é1b",
+			"width": 7,
+			"lines": ["・本é1b"]
+		},
+		{
+			"text": "・béア・é-。_。",
+			"width": 4,
+			"lines": ["・", "béア", "・é-", "。", "_。"]
+		},
+		{
+			"text": "、é・é_・。é1-1a本",
+			"width": 4,
+			"lines": ["、", "é・é", "_", "・。", "é1-", "1a本"]
+		},
+		{
+			"text": "ア1、-_日11。 1あ",
+			"width": 6,
+			"lines": ["ア1、-", "_日", "11。 1", "あ"]
+		},
+		{
+			"text": "한、bb-。ア",
+			"width": 4,
+			"lines": ["한、", "bb-", "。ア"]
+		},
+		{
+			"text": " 1b日日、ア1 ア",
+			"width": 3,
+			"lines": [" 1b", "日", "日", "、", "ア1", "ア"]
+		},
+		{
+			"text": "a1",
+			"width": 5,
+			"lines": ["a1"]
+		},
+		{
+			"text": "한éé bあ あ-é 。-_",
+			"width": 6,
+			"lines": ["한éé b", "あ あ-", "é 。-_"]
+		},
+		{
+			"text": "・",
+			"width": 5,
+			"lines": ["・"]
+		},
+		{
+			"text": "한a、 1-アア本_",
+			"width": 5,
+			"lines": ["한a、", "1-ア", "ア本_"]
+		},
+		{
+			"text": " b・あ한 日・",
+			"width": 3,
+			"lines": [" b", "・", "あ", "한 ", "日", "・"]
+		},
+		{
+			"text": "_。・  あ_。アéé本",
+			"width": 3,
+			"lines": ["_。", "・ ", "あ", "_。", "アé", "é本"]
+		},
+		{
+			"text": "、あ、b-é。_ア本-b",
+			"width": 5,
+			"lines": ["、", "あ、", "b-é。", "_ア", "本-b"]
+		},
+		{
+			"text": "한_日b",
+			"width": 7,
+			"lines": ["한_日b"]
+		},
+		{
+			"text": "_-a_1b -1",
+			"width": 6,
+			"lines": ["_-a_1b", "-1"]
+		},
+		{
+			"text": "あア",
+			"width": 7,
+			"lines": ["あア"]
+		},
+		{
+			"text": "_a、あ",
+			"width": 7,
+			"lines": ["_a、あ"]
+		},
+		{
+			"text": "）日（（）b）",
+			"width": 2,
+			"lines": ["）", "日", "（", "（", "）", "b", "）"]
+		},
+		{
+			"text": "）😀日a日b日（😀😀日",
+			"width": 8,
+			"lines": ["）😀日a", "日b", "日（😀😀", "日"]
+		},
+		{
+			"text": "）",
+			"width": 6,
+			"lines": ["）"]
+		},
+		{
+			"text": ". ",
+			"width": 6,
+			"lines": [". "]
+		},
+		{
+			"text": "a（a😀 日（（）",
+			"width": 8,
+			"lines": ["a（a😀 ", "日（（）"]
+		},
+		{
+			"text": "（））日Ａa日 a）aab",
+			"width": 3,
+			"lines": ["（", "）", "）", "日", "Ａa", "日 ", "a）", "aab"]
+		},
+		{
+			"text": "）（日）Ａ（",
+			"width": 7,
+			"lines": ["）（日", "）Ａ（"]
+		},
+		{
+			"text": "）日. ",
+			"width": 2,
+			"lines": ["）", "日", ". "]
+		},
+		{
+			"text": " aa日）a",
+			"width": 7,
+			"lines": [" aa", "日）a"]
+		},
+		{
+			"text": ".a😀（a",
+			"width": 6,
+			"lines": [".", "a😀（a"]
+		},
+		{
+			"text": "a b（",
+			"width": 8,
+			"lines": ["a b（"]
+		},
+		{
+			"text": "日b）（（😀Ａ Ａ.日a Ａ",
+			"width": 5,
+			"lines": ["日", "b）（", "（😀", "Ａ ", "Ａ.日", "a Ａ"]
+		},
+		{
+			"text": "（）",
+			"width": 7,
+			"lines": ["（）"]
+		},
+		{
+			"text": "😀Ａb😀日Ａ.）.",
+			"width": 6,
+			"lines": ["😀Ａb", "😀日Ａ", ".）."]
+		},
+		{
+			"text": "（",
+			"width": 5,
+			"lines": ["（"]
+		},
+		{
+			"text": "）a. b（b",
+			"width": 2,
+			"lines": ["）", "a.", "b", "（", "b"]
+		},
+		{
+			"text": "Ａ（））.😀",
+			"width": 5,
+			"lines": ["Ａ（", "））.", "😀"]
+		},
+		{
+			"text": "😀 ",
+			"width": 6,
+			"lines": ["😀 "]
+		},
+		{
+			"text": "😀）.Ａ .）Ａb.（a）",
+			"width": 6,
+			"lines": ["😀）.", "Ａ .", "）Ａb.", "（a）"]
+		},
+		{
+			"text": ".a",
+			"width": 7,
+			"lines": [".a"]
+		},
+		{
+			"text": "a （日 ）日b.日ＡＡ",
+			"width": 3,
+			"lines": ["a ", "（", "日 ", "）", "日", "b.", "日", "Ａ", "Ａ"]
+		},
+		{
+			"text": ".Ａ",
+			"width": 4,
+			"lines": [".Ａ"]
+		},
+		{
+			"text": "aaa）😀😀）a）日Ａ",
+			"width": 3,
+			"lines": ["aaa", "）", "😀", "😀", "）a", "）", "日", "Ａ"]
+		},
+		{
+			"text": "（（.😀b😀",
+			"width": 6,
+			"lines": ["（（.", "😀b😀"]
+		},
+		{
+			"text": "Ａbb",
+			"width": 8,
+			"lines": ["Ａbb"]
+		},
+		{
+			"text": "日.ＡＡ（日a）.aＡ",
+			"width": 2,
+			"lines": ["日", ".", "Ａ", "Ａ", "（", "日", "a", "）", ".", "a", "Ａ"]
+		},
+		{
+			"text": " .（baba（ ",
+			"width": 4,
+			"lines": [" .", "（ba", "ba（"]
+		},
+		{
+			"text": " 日b（（（aa）.b日😀",
+			"width": 4,
+			"lines": [" 日", "b（", "（（", "aa）", ".b", "日😀"]
+		},
+		{
+			"text": "（） b日）😀ba（（aa",
+			"width": 7,
+			"lines": ["（） b", "日）😀b", "a（（aa"]
+		},
+		{
+			"text": "日）b😀Ａ",
+			"width": 3,
+			"lines": ["日", "）b", "😀", "Ａ"]
+		},
+		{
+			"text": "日b .",
+			"width": 4,
+			"lines": ["日b ", "."]
+		},
+		{
+			"text": "aba）",
+			"width": 6,
+			"lines": ["aba）"]
+		},
+		{
+			"text": "）（ Ａ b😀b",
+			"width": 7,
+			"lines": ["）（ Ａ", "b😀b"]
+		},
+		{
+			"text": "Ａa😀b. 😀Ａ",
+			"width": 7,
+			"lines": ["Ａa😀b.", "😀Ａ"]
+		},
+		{
+			"text": "）日Ａ）Ａ😀 Ａ😀.）",
+			"width": 5,
+			"lines": ["）日", "Ａ）", "Ａ😀 ", "Ａ😀.", "）"]
+		},
+		{
+			"text": "a日😀（.",
+			"width": 4,
+			"lines": ["a", "日😀", "（."]
+		},
+		{
+			"text": "bab 日Ａ） ）a.日b日",
+			"width": 7,
+			"lines": ["bab ", "日Ａ） ", "）a.日b", "日"]
+		},
+		{
+			"text": "b😀.. 😀（（b😀😀",
+			"width": 5,
+			"lines": ["b😀..", "😀（", "（b😀", "😀"]
+		},
+		{
+			"text": ".",
+			"width": 5,
+			"lines": ["."]
+		},
+		{
+			"text": ".日Ａ（a（（Ａb（（",
+			"width": 4,
+			"lines": [".", "日Ａ", "（a", "（（", "Ａb", "（（"]
+		},
+		{
+			"text": "日😀（",
+			"width": 7,
+			"lines": ["日😀（"]
+		},
+		{
+			"text": "）b b😀..b .bＡ",
+			"width": 4,
+			"lines": ["）b ", "b😀.", ".b .", "bＡ"]
+		},
+		{
+			"text": "日😀a😀 日",
+			"width": 6,
+			"lines": ["日😀a", "😀 日"]
+		},
+		{
+			"text": " 😀（😀（ＡＡ日 日",
+			"width": 8,
+			"lines": [" ", "😀（😀（", "ＡＡ日 ", "日"]
+		},
+		{
+			"text": "ab😀 bb.😀  （ＡＡ日",
+			"width": 5,
+			"lines": ["ab😀 ", "bb.😀", "（Ａ", "Ａ日"]
+		},
+		{
+			"text": "a（ 😀bＡ😀ba）.）",
+			"width": 4,
+			"lines": ["a（ ", "😀b", "Ａ😀", "ba）", ".）"]
+		},
+		{
+			"text": "😀😀a）Ａ.",
+			"width": 2,
+			"lines": ["😀", "😀", "a", "）", "Ａ", "."]
+		},
+		{
+			"text": "aＡ b（ab日）（ ",
+			"width": 2,
+			"lines": ["a", "Ａ", "b", "（", "ab", "日", "）", "（"]
+		},
+		{
+			"text": "（（日",
+			"width": 2,
+			"lines": ["（", "（", "日"]
+		},
+		{
+			"text": "aabＡ😀日ba（",
+			"width": 4,
+			"lines": ["aab", "Ａ😀", "日", "ba（"]
+		},
+		{
+			"text": ". ）.b",
+			"width": 5,
+			"lines": [". ）.", "b"]
+		},
+		{
+			"text": "日日b😀a（日a",
+			"width": 2,
+			"lines": ["日", "日", "b", "😀", "a", "（", "日", "a"]
+		},
+		{
+			"text": "aＡ",
+			"width": 5,
+			"lines": ["aＡ"]
+		},
+		{
+			"text": "😀b（ （aＡ😀日",
+			"width": 6,
+			"lines": ["😀b（ ", "（aＡ", "😀日"]
+		},
+		{
+			"text": "）.😀日😀a..😀",
+			"width": 3,
+			"lines": ["）.", "😀", "日", "😀a", "..", "😀"]
+		},
+		{
+			"text": "a😀bb（b.aＡ.a",
+			"width": 5,
+			"lines": ["a😀bb", "（b.", "aＡ.a"]
+		},
+		{
+			"text": " 日）））",
+			"width": 5,
+			"lines": [" ", "日）", "））"]
+		},
+		{
+			"text": "（日",
+			"width": 8,
+			"lines": ["（日"]
+		},
+		{
+			"text": "😀日aＡ😀a日（日.",
+			"width": 3,
+			"lines": ["😀", "日", "aＡ", "😀a", "日", "（", "日."]
+		},
+		{
+			"text": " .）（",
+			"width": 3,
+			"lines": [" .", "）", "（"]
+		},
+		{
+			"text": "日.日b日a （（ ",
+			"width": 3,
+			"lines": ["日.", "日b", "日a", "（", "（ "]
+		},
+		{
+			"text": "a日.（ Ａ😀",
+			"width": 8,
+			"lines": ["a日.（ ", "Ａ😀"]
+		},
+		{
+			"text": "（bＡ  Ａ😀",
+			"width": 6,
+			"lines": ["（bＡ ", "Ａ😀"]
+		},
+		{
+			"text": "（😀Ａ😀",
+			"width": 7,
+			"lines": ["（😀Ａ", "😀"]
+		},
+		{
+			"text": ".）😀） bＡa",
+			"width": 2,
+			"lines": [".", "）", "😀", "）", "b", "Ａ", "a"]
+		},
+		{
+			"text": "日（😀）. a（Ａ😀",
+			"width": 8,
+			"lines": ["日（😀）", ". ", "a（Ａ😀"]
+		},
+		{
+			"text": "（）日）Ａaa.）😀.  b",
+			"width": 4,
+			"lines": ["（）", "日）", "Ａaa", ".", "）😀", ".  b"]
+		},
+		{
+			"text": "😀",
+			"width": 2,
+			"lines": ["😀"]
+		},
+		{
+			"text": "Ａaa",
+			"width": 7,
+			"lines": ["Ａaa"]
+		},
+		{
+			"text": "![",
+			"width": 4,
+			"lines": ["!["]
+		},
+		{
+			"text": "\\　",
+			"width": 2,
+			"lines": ["\\"]
+		},
+		{
+			"text": " ",
+			"width": 1,
+			"lines": [" "]
+		},
+		{
+			"text": "[​ b[a}b] ;",
+			"width": 4,
+			"lines": ["[ b[", "a}b]", ";"]
+		},
+		{
+			"text": "\\] !a　{[ }}:a",
+			"width": 5,
+			"lines": ["\\] !a", "{[ }}", ":a"]
+		},
+		{
+			"text": ";　?b\\?　}:\\}​",
+			"width": 8,
+			"lines": [";　?b\\?", "}:\\}"]
+		},
+		{
+			"text": "{ ",
+			"width": 7,
+			"lines": ["{ "]
+		},
+		{
+			"text": "​{ {! ]?{ab ",
+			"width": 1,
+			"lines": ["{", "{", "!", "]", "?", "{", "a", "b"]
+		},
+		{
+			"text": "  {\\ [\\?",
+			"width": 4,
+			"lines": ["  {\\", "[\\?"]
+		},
+		{
+			"text": "?aa! { \\  ",
+			"width": 6,
+			"lines": ["?aa! {", "\\  "]
+		},
+		{
+			"text": ";​?;​{!??",
+			"width": 6,
+			"lines": [";?;{!?", "?"]
+		},
+		{
+			"text": "]　:",
+			"width": 4,
+			"lines": ["]　:"]
+		},
+		{
+			"text": " ];[",
+			"width": 6,
+			"lines": [" ];["]
+		},
+		{
+			"text": ";[ bb ",
+			"width": 7,
+			"lines": [";[ bb "]
+		},
+		{
+			"text": "]a[　​{?a[a",
+			"width": 7,
+			"lines": ["]a[　{?", "a[a"]
+		},
+		{
+			"text": "}a !?[[a]",
+			"width": 6,
+			"lines": ["}a !?[", "[a]"]
+		},
+		{
+			"text": "b\\a[​]!]",
+			"width": 6,
+			"lines": ["b\\a[]!", "]"]
+		},
+		{
+			"text": "[}",
+			"width": 2,
+			"lines": ["[}"]
+		},
+		{
+			"text": "?}a? ;",
+			"width": 3,
+			"lines": ["?}", "a? ", ";"]
+		},
+		{
+			"text": "}:{[ :]",
+			"width": 7,
+			"lines": ["}:{[ :]"]
+		},
+		{
+			"text": "]!; bb{}{ ",
+			"width": 6,
+			"lines": ["]!; ", "bb{}{ "]
+		},
+		{
+			"text": ";",
+			"width": 7,
+			"lines": [";"]
+		},
+		{
+			"text": "[",
+			"width": 5,
+			"lines": ["["]
+		},
+		{
+			"text": "{ b ]??!b{ ",
+			"width": 5,
+			"lines": ["{ b ]", "??!b{"]
+		},
+		{
+			"text": "\\a}!　 !?!{?",
+			"width": 6,
+			"lines": ["\\a}!　", "!?!{?"]
+		},
+		{
+			"text": "b",
+			"width": 3,
+			"lines": ["b"]
+		},
+		{
+			"text": "b!}a​​{}}b​",
+			"width": 4,
+			"lines": ["b!}a", "{}}b"]
+		},
+		{
+			"text": "!:}",
+			"width": 3,
+			"lines": ["!:}"]
+		},
+		{
+			"text": "]}: }a　 a​[ ",
+			"width": 8,
+			"lines": ["]}: }a　", "a[ "]
+		},
+		{
+			"text": "][",
+			"width": 5,
+			"lines": ["]["]
+		},
+		{
+			"text": "　!　}a{a",
+			"width": 8,
+			"lines": ["　!　}a{", "a"]
+		},
+		{
+			"text": ":] ]{!: b 　​}",
+			"width": 5,
+			"lines": [":] ]{", "!: b ", "}"]
+		},
+		{
+			"text": ";a!",
+			"width": 6,
+			"lines": [";a!"]
+		},
+		{
+			"text": "\\{!a:　b\\?:!",
+			"width": 3,
+			"lines": ["\\{!", "a:", "b\\?", ":!"]
+		},
+		{
+			"text": "　?]b ",
+			"width": 6,
+			"lines": ["　?]b "]
+		},
+		{
+			"text": "}​!!\\",
+			"width": 1,
+			"lines": ["}", "!", "!", "\\"]
+		},
+		{
+			"text": "\\ ;​\\{ b",
+			"width": 4,
+			"lines": ["\\ ;\\", "{ b"]
+		},
+		{
+			"text": "!?",
+			"width": 6,
+			"lines": ["!?"]
+		},
+		{
+			"text": "?:b}   ] b{  ",
+			"width": 3,
+			"lines": ["?:", "b} ", "] ", "b{ "]
+		},
+		{
+			"text": "] : {",
+			"width": 3,
+			"lines": ["] :", "{"]
+		},
+		{
+			"text": ";]] ​　;a!]",
+			"width": 6,
+			"lines": [";]] 　", ";a!]"]
+		},
+		{
+			"text": "​? ",
+			"width": 6,
+			"lines": ["? "]
+		},
+		{
+			"text": " a}a　!]:[:{b​",
+			"width": 2,
+			"lines": [" ", "a}", "a", "!]", ":[", ":{", "b"]
+		},
+		{
+			"text": ":;; b\\!;",
+			"width": 5,
+			"lines": [":;; ", "b\\!;"]
+		},
+		{
+			"text": "}",
+			"width": 4,
+			"lines": ["}"]
+		},
+		{
+			"text": "aa];a;;!!",
+			"width": 7,
+			"lines": ["aa];a;;", "!!"]
+		},
+		{
+			"text": " !　::} \\",
+			"width": 7,
+			"lines": [" !　::}", "\\"]
+		},
+		{
+			"text": "]a][ {[ ][b?  ",
+			"width": 7,
+			"lines": ["]a][ {[", "][b?  "]
+		},
+		{
+			"text": "b: a\\a?a!}?[　}",
+			"width": 5,
+			"lines": ["b: a\\", "a?a!}", "?[　}"]
+		},
+		{
+			"text": "[[;:",
+			"width": 3,
+			"lines": ["[[;", ":"]
+		},
+		{
+			"text": " [{ba",
+			"width": 6,
+			"lines": [" [{ba"]
+		},
+		{
+			"text": ";baa]}",
+			"width": 2,
+			"lines": [";", "ba", "a]", "}"]
+		},
+		{
+			"text": "ba; !\\}]:}[a[",
+			"width": 7,
+			"lines": ["ba; !\\}", "]:}[a["]
+		},
+		{
+			"text": "​} 　}[ {]\\",
+			"width": 6,
+			"lines": ["} 　}[", "{]\\"]
+		},
+		{
+			"text": "b} b  ",
+			"width": 3,
+			"lines": ["b} ", "b  "]
+		},
+		{
+			"text": "b[​;b]\\} [!　bb",
+			"width": 8,
+			"lines": ["b[;b]\\} ", "[!　bb"]
+		},
+		{
+			"text": "]: b]b[:{:",
+			"width": 6,
+			"lines": ["]: b]", "b[:{:"]
+		},
+		{
+			"text": "{​b !​!?　 ]; ",
+			"width": 7,
+			"lines": ["{b !!?", "]; "]
+		},
+		{
+			"text": "!:\\; ​b;}",
+			"width": 3,
+			"lines": ["!:\\", "; ", "b;}"]
+		},
+		{
+			"text": "}[　​:;",
+			"width": 2,
+			"lines": ["}[", ":;"]
+		},
+		{
+			"text": "a[}",
+			"width": 4,
+			"lines": ["a[}"]
+		},
+		{
+			"text": " ?{",
+			"width": 4,
+			"lines": [" ?{"]
+		},
+		{
+			"text": "];　​   \\",
+			"width": 2,
+			"lines": ["];", "\\"]
+		},
+		{
+			"text": " ​}",
+			"width": 4,
+			"lines": [" }"]
+		},
+		{
+			"text": "b a　",
+			"width": 3,
+			"lines": ["b a"]
+		},
+		{
+			"text": "}];![: \\　​",
+			"width": 2,
+			"lines": ["}]", ";!", "[:", "\\"]
+		},
+		{
+			"text": ": ",
+			"width": 7,
+			"lines": [": "]
+		},
+		{
+			"text": "\\ [{a ]aa!;}b{",
+			"width": 5,
+			"lines": ["\\ [{a", "]aa!;", "}b{"]
+		},
+		{
+			"text": "　 ! !​?　\\;",
+			"width": 5,
+			"lines": ["　 ! ", "!?　\\", ";"]
+		},
+		{
+			"text": "[a}　",
+			"width": 2,
+			"lines": ["[", "a}"]
+		}
+	]
+}

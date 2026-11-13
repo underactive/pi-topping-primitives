@@ -1,0 +1,89 @@
+{
+	"name": "@underactive/pi-topping-opentui",
+	"version": "0.14.0",
+	"description": "Runs converted OpenTUI React mockups inside Pi: a React reconciler, Yoga layout and a cell painter that render to pi-tui lines. A library, not a Pi extension.",
+	"keywords": [
+		"pi-topping",
+		"opentui",
+		"library"
+	],
+	"author": "Eric Sison",
+	"license": "MIT",
+	"type": "module",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/underactive/pi-topping-primitives.git",
+		"directory": "packages/opentui"
+	},
+	"bugs": {
+		"url": "https://github.com/underactive/pi-topping-primitives/issues"
+	},
+	"homepage": "https://github.com/underactive/pi-topping-primitives/tree/main/packages/opentui#readme",
+	"files": [
+		"src/**/*.ts",
+		"!src/**/*.test.ts",
+		"dist/**",
+		"README.md",
+		"LICENSE",
+		"CHANGELOG.md",
+		"THIRD_PARTY_NOTICES.md"
+	],
+	"exports": {
+		"./react": {
+			"types": "./dist/react/index.d.ts",
+			"compiled": "./dist/react/index.js",
+			"default": "./src/react/index.ts"
+		},
+		"./core": {
+			"types": "./dist/core/index.d.ts",
+			"compiled": "./dist/core/index.js",
+			"default": "./src/core/index.ts"
+		},
+		"./host": {
+			"types": "./dist/host/index.d.ts",
+			"compiled": "./dist/host/index.js",
+			"default": "./src/host/index.ts"
+		},
+		"./theme": {
+			"types": "./dist/theme/index.d.ts",
+			"compiled": "./dist/theme/index.js",
+			"default": "./src/theme/index.ts"
+		}
+	},
+	"dependencies": {
+		"react": "19.3.1",
+		"react-reconciler": "0.33.0",
+		"yoga-layout": "3.2.1"
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-ai": "*",
+		"@earendil-works/pi-coding-agent": "*",
+		"@earendil-works/pi-tui": "*"
+	},
+	"devDependencies": {
+		"@earendil-works/pi-ai": "1.5.2",
+		"@earendil-works/pi-coding-agent": "1.5.2",
+		"@earendil-works/pi-tui": "1.5.2",
+		"@types/node": "^24.0.0",
+		"@types/react": "^19.0.0",
+		"@types/react-reconciler": "~0.33.0",
+		"typescript": "^5.9.3"
+	},
+	"engines": {
+		"node": ">=22.19.0"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "node --input-type=module -e \"import { rmSync } from 'node:fs'; rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
+		"build:watch": "tsc -p tsconfig.build.json --watch",
+		"typecheck": "tsc -p tsconfig.json",
+		"typecheck:exports": "tsc -p tests/exports/tsconfig.json",
+		"test:src": "node --import ../../tools/ts-resolve.ts --test tests/*.test.ts",
+		"test:exports": "node -C compiled --test tests/exports/*.test.ts",
+		"test": "npm run test:src && npm run build && npm run typecheck:exports && npm run test:exports",
+		"prepack": "npm run build",
+		"prepublishOnly": "npm test && npm --prefix ../.. run test:repo && node ../../scripts/check-release.ts ."
+	}
+}

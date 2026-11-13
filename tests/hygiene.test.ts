@@ -542,10 +542,22 @@ test("findings report a 1-based line and the trimmed source line", () => {
 });
 
 test("scanTree reports nothing in the shipped source trees", () => {
-	const findings = [
-		...scanTree(join(REPO_ROOT, "packages/primitives/src")),
-		...scanTree(join(REPO_ROOT, "packages/test-utils/src")),
-	];
+	// Read from the root manifest and not listed here, so a package added to the workspace is
+	// scanned without anyone remembering to add it. `tests/package-shape.test.ts` pins the
+	// list itself, and a workspace without a `src` directory throws here instead of passing.
+	const root = JSON.parse(
+		readFileSync(join(REPO_ROOT, "package.json"), "utf8"),
+	) as { workspaces?: readonly string[] };
+	const workspaces = root.workspaces ?? [];
+	assert.notEqual(
+		workspaces.length,
+		0,
+		'package.json: "workspaces" is empty or missing, so no source tree would be scanned',
+	);
+
+	const findings = workspaces.flatMap((workspace) =>
+		scanTree(join(REPO_ROOT, workspace, "src")),
+	);
 	assert.deepEqual(findings, [], describe(findings));
 });
 

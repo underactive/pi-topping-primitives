@@ -6,6 +6,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-11-12
+
+### Changed
+
+- Version moves to 0.14.0 in lockstep with the workspace, which gains `@underactive/pi-topping-opentui` and `@underactive/pi-topping-opentui-tools`; no API change.
+
 ## [0.13.0] - 2026-11-12
 
 ### Changed

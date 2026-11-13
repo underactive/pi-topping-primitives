@@ -1,6 +1,6 @@
 # Consumer dev story
 
-How a topping consumes the two libraries. The decision this document records: **commit only published registry ranges; link locally without saving.**
+How a topping consumes the libraries in this workspace. The decision this document records: **commit only published registry ranges; link locally without saving.**
 
 The checkouts are symlinked into `~/.pi/agent/extensions`, so each one resolves its own `node_modules` at runtime. That is why every mode below ends with an install inside the consumer checkout.
 
@@ -55,6 +55,38 @@ npm install --no-save <tgz>
 ```
 
 Pack from the repository root so the workspace layout and `prepack` behave as they do for a real publish; install the tarball in every consumer migrated in that phase. Then run typecheck, tests, and the live smoke test (`pi -ne -e ./index.ts --model <id>`, the command handoff section 5 specifies). Publish only after all of them pass. This is the only mode that installs a packed artifact into a consumer. It is not the only one that exercises `prepack` and the `files` list: `npm run check:pack` runs `npm pack --dry-run --json --workspaces`, which runs every `prepack` and asserts the file list without installing anything, and it is part of `npm run check` and of CI.
+
+## The OpenTUI packages
+
+`@underactive/pi-topping-opentui` is a runtime dependency and `@underactive/pi-topping-opentui-tools` a devDependency. They are committed as registry ranges like the other two (mode 1), and neither is published yet. They do not depend on `primitives`, so taking them does not move a consumer's `primitives` range. Four things differ from `primitives`.
+
+### One copy of `react`
+
+The generated files import `react` themselves, and the runtime renders them with `react`. Both must resolve to the same copy: a component that calls a hook from one React while another React renders it fails on its first render. The runtime pins `react` to an exact version and brings it along, so a consumer gets one copy by not declaring `react` itself. A consumer that has to declare it uses the same exact version.
+
+### Link mode is not enough; install tarballs
+
+A `--no-save` folder install (mode 2) creates a symlink and does not install the linked package's own dependencies in the consumer. `primitives` has none, so nothing goes missing there. The runtime has three (`react`, `react-reconciler`, `yoga-layout`): through a link, the generated files in the consumer find no `react` at all, or a different copy than the runtime's. So for these two packages, iterate on unpublished changes with packed tarballs (mode 3), both in one install:
+
+```sh
+mkdir -p "$TMPDIR/pt-prim"
+npm pack -w @underactive/pi-topping-opentui -w @underactive/pi-topping-opentui-tools --pack-destination "$TMPDIR/pt-prim"
+npm install --no-save "$TMPDIR/pt-prim/underactive-pi-topping-opentui-0.N.0.tgz" "$TMPDIR/pt-prim/underactive-pi-topping-opentui-tools-0.N.0.tgz"
+```
+
+One install, because the tools depend on the runtime at one exact version. Given both tarballs, npm satisfies that dependency from the runtime's tarball. Given the tools' tarball alone, it asks the registry for the runtime and fails with `E404` until that version is published. As in mode 2, the next `npm install` or `npm ci` removes both. A tarball is a copy and not a link, so pack and install again after every change in the primitives checkout.
+
+### Typechecking generated code
+
+The generated files and the runtime's declarations both use React's types, and the runtime brings no type packages along. A consumer that typechecks the generated files needs `@types/react` (19, to match the runtime's `react`) in its own `devDependencies`. The generated files import each other with `.ts` specifiers, so the consumer's tsconfig also needs `allowImportingTsExtensions`, with `noEmit` and `module: "NodeNext"`.
+
+### The command runs compiled JavaScript
+
+`pi-topping-opentui` is a small committed JavaScript launcher that imports the tools' `dist/`, because Node does not strip types from a file under `node_modules`. A tarball or a registry install always carries `dist/`. A link has it only after `npm run build -w @underactive/pi-topping-opentui-tools` in the primitives checkout; without it the command says so and exits 2.
+
+`pi-topping-opentui parity` runs each case in a child Node process that it starts with `--conditions=compiled`, so the runtime that process imports from the consumer's `node_modules` resolves to JavaScript. The generated `.ts` files are in the consumer's own tree, where Node strips types itself. A consumer adds no flag for this. A consumer test that imports generated files directly does need `-C compiled`, like any other test that imports these packages.
+
+CI usually has no checkout of the mockup repository; there the check is `pi-topping-opentui port --check --offline`, which needs only the manifest and the generated files. The [tools README](../packages/opentui-tools/README.md) has the manifest, the commands and what each check can and cannot see.
 
 ## Runner notes
 

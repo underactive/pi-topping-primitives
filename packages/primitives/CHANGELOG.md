@@ -6,6 +6,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-11-12
+
+### Changed
+
+- Version moves to 0.14.0 in lockstep with the workspace, which gains `@underactive/pi-topping-opentui` and `@underactive/pi-topping-opentui-tools`; no source or API change.
+- The repo-level guards cover four packages. `tests/package-shape.test.ts` holds one contract per package (exports, dependencies, peers, files, scripts, bin, the README's first line) in place of rules shared by all; for this package the contract is what it was, zero runtime dependencies included. `scripts/check-pack.ts` also requires each `bin` target, the compiled twin of every shipped source module, and that no shipped module imports a package its manifest does not declare. `tests/hygiene.test.ts` scans every workspace's `src`.
+
 ## [0.13.0] - 2026-11-12
 
 ### Added
