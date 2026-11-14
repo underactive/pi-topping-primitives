@@ -12,7 +12,11 @@ import {
 } from "@earendil-works/pi-tui";
 import { createElement as h } from "react";
 import { THEME_MAP } from "../src/theme/map.js";
-import { PALETTE_KEYS, theme as palette } from "../src/theme/palette.js";
+import {
+	MOCKUP_PALETTE,
+	PALETTE_KEYS,
+	theme as palette,
+} from "../src/theme/palette.js";
 import {
 	resolveTheme,
 	TERMINAL_DEFAULT,
@@ -51,6 +55,48 @@ function piTheme(
 	});
 }
 
+/** How many keys the mockup has of its own; the rest are named after pi's tokens. */
+const MOCKUP_KEY_COUNT = 18;
+
+test("every pi theme token is a palette key, the ones the mockup lacks in pi's order", async () => {
+	// pi's token table, read by file URL: the package does not export it by name.
+	const { THEME_TOKENS } = (await import(
+		new URL(
+			"./modes/interactive/theme/theme-tokens.js",
+			import.meta.resolve("@earendil-works/pi-coding-agent"),
+		).href
+	)) as { THEME_TOKENS: Record<string, unknown> };
+	const tokens = Object.keys(THEME_TOKENS);
+	assert.deepEqual([...tokens].sort(), Object.keys(dark.colors).sort());
+	const mockupKeys: readonly string[] = PALETTE_KEYS.slice(0, MOCKUP_KEY_COUNT);
+	for (const token of tokens) {
+		assert.ok((PALETTE_KEYS as readonly string[]).includes(token), token);
+	}
+	assert.deepEqual(
+		PALETTE_KEYS.slice(MOCKUP_KEY_COUNT),
+		tokens.filter((token) => !mockupKeys.includes(token)),
+	);
+	// The four names both have: they keep the mockup's meaning.
+	assert.deepEqual(
+		tokens.filter((token) => mockupKeys.includes(token)),
+		["accent", "border", "muted", "text"],
+	);
+});
+
+test("MOCKUP_PALETTE holds pi's dark theme for every pi-named key", () => {
+	const source = piTheme();
+	for (const key of PALETTE_KEYS.slice(MOCKUP_KEY_COUNT)) {
+		assert.equal(
+			MOCKUP_PALETTE[key],
+			colorToHex(source.colors[key as ThemeToken]),
+			key,
+		);
+	}
+	// The mockup reads these three from pi too (src/piTheme.ts), so they agree as well.
+	assert.equal(MOCKUP_PALETTE.border, MOCKUP_PALETTE.borderMuted);
+	assert.equal(MOCKUP_PALETTE.borderFocus, MOCKUP_PALETTE.mdHeading);
+});
+
 test("pi's Theme is accepted as it is and every key resolves", () => {
 	const resolved = resolveTheme(piTheme());
 	assert.equal(resolved.colorMode, "truecolor");
@@ -85,8 +131,10 @@ test("what pi leaves to the terminal is left to the terminal", () => {
 			muted: "",
 			dim: "",
 			border: "",
+			borderMuted: "",
 			accent: 5,
 			borderAccent: 5,
+			mdHeading: 5,
 			success: 2,
 			warning: 3,
 			error: 1,
@@ -96,12 +144,19 @@ test("what pi leaves to the terminal is left to the terminal", () => {
 			toolPendingBg: "",
 		},
 		"truecolor",
-		["muted", "dim", "border"],
+		["muted", "dim", "border", "borderMuted"],
 	);
 	const resolved = resolveTheme(source);
+	const mockupOwn = Object.fromEntries(
+		PALETTE_KEYS.slice(0, MOCKUP_KEY_COUNT).map((key) => [key, resolved[key]]),
+	);
 
 	assert.deepEqual(
-		{ ...resolved },
+		{
+			...mockupOwn,
+			colorMode: resolved.colorMode,
+			defaultForeground: resolved.defaultForeground,
+		},
 		{
 			backdrop: TERMINAL_DEFAULT,
 			panel: TERMINAL_DEFAULT,
@@ -125,6 +180,13 @@ test("what pi leaves to the terminal is left to the terminal", () => {
 			defaultForeground: TERMINAL_DEFAULT,
 		},
 	);
+	// The pi-named keys follow the same tokens.
+	assert.equal(resolved.borderMuted, `${TERMINAL_DEFAULT}+faint`);
+	assert.equal(resolved.dim, `${TERMINAL_DEFAULT}+faint`);
+	assert.equal(resolved.mdHeading, "ansi:5");
+	assert.equal(resolved.borderAccent, "ansi:5");
+	assert.equal(resolved.selectedBg, TERMINAL_DEFAULT);
+	assert.equal(resolved.toolPendingBg, TERMINAL_DEFAULT);
 	// `theme.colors` has a guess where the terminal decides. Painting it would be wrong
 	// wherever the guess is: this is the black bar the resolver must not produce.
 	assert.equal(colorToHex(source.colors.selectedBg), "#000000");

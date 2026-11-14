@@ -428,14 +428,14 @@ test("the dialog is drawn in the pi theme, and invalidate picks up a theme chang
 	const { pi, settled } = await open(2, 40, {}, live);
 	const component = pi.shown()?.component;
 
-	// borderAccent #a00003 around a panel with no background colour.
+	// borderFocus is mdHeading, #a0000d, around a panel with no background colour.
 	assert.ok(
-		(component?.render(30)[0] ?? "").startsWith("\x1b[0m\x1b[38;2;160;0;3m┌"),
+		(component?.render(30)[0] ?? "").startsWith("\x1b[0m\x1b[38;2;160;0;13m┌"),
 	);
 
-	colors.borderAccent = "#00ff00";
+	colors.mdHeading = "#00ff00";
 	assert.ok(
-		(component?.render(30)[0] ?? "").includes("38;2;160;0;3"),
+		(component?.render(30)[0] ?? "").includes("38;2;160;0;13"),
 		"still the old frame",
 	);
 	component?.invalidate();

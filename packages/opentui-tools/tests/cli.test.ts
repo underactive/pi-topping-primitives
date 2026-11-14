@@ -338,7 +338,7 @@ test("parity exits 1 on any differing cell and shows where", async (t) => {
 	);
 	assert.match(
 		out,
-		/frame 1 \(down\) row 2 column 5 style fg\/bg\/attrs: golden #000000\/#ffffff\/3, rendered #565f89\/#1a1b26\/0\n/,
+		/frame 1 \(down\) row 2 column 5 style fg\/bg\/attrs: golden #000000\/#ffffff\/3, rendered #565f89\/#1a1c1d\/0\n/,
 	);
 	assert.match(out, /parity: 1 case, 1 failed\n$/);
 });

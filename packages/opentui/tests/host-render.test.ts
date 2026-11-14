@@ -322,7 +322,7 @@ test("sentinels with the mockup palette paint the same cells as the mockup's lit
 	// And the colours really are the palette's: this is not two blank frames agreeing.
 	assert.equal(
 		styleOf(withHex.mounted.cells()[0]?.[0] ?? { ch: "", attrs: 0 }),
-		"#7aa2f7/#1a1b26/0",
+		"#cd9a22/#1a1c1d/0",
 	);
 	assert.equal(
 		styleOf(withHex.mounted.cells()[6]?.[0] ?? { ch: "", attrs: 0 }),
@@ -364,8 +364,8 @@ test("under a pi theme the palette resolves to the theme's tokens", () => {
 	const at = (x: number, y: number) =>
 		styleOf(cells[y]?.[x] ?? { ch: "", attrs: 0 });
 
-	// Border: borderAccent, on a panel that has no colour of its own.
-	assert.equal(at(0, 0), `${FAKE_COLORS.borderAccent}/-/0`);
+	// Border: borderFocus is mdHeading, on a panel that has no colour of its own.
+	assert.equal(at(0, 0), `${FAKE_COLORS.mdHeading}/-/0`);
 	// Backdrop and untouched panel cells: no colour at all, the terminal's own.
 	assert.equal(at(21, 6), "-/-/0");
 	assert.equal(at(10, 1), "-/-/0");
@@ -380,7 +380,8 @@ test("under a pi theme the palette resolves to the theme's tokens", () => {
 	assert.equal(at(12, 4), `${FAKE_COLORS.mdLink}/-/0`);
 	assert.equal(at(13, 4), `${FAKE_COLORS.mdCode}/-/0`);
 	assert.equal(at(14, 4), `${FAKE_COLORS.text}/${FAKE_COLORS.dim}/0`);
-	assert.equal(at(15, 4), `${FAKE_COLORS.border}/-/0`);
+	// The mockup's `border` is pi's `borderMuted`.
+	assert.equal(at(15, 4), `${FAKE_COLORS.borderMuted}/-/0`);
 	mounted.unmount();
 });
 

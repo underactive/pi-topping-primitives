@@ -123,6 +123,8 @@ export const FAKE_COLORS = Object.freeze({
 	mdCode: "#a0000b",
 	selectedBg: "#200040",
 	toolPendingBg: "#303030",
+	borderMuted: "#a0000c",
+	mdHeading: "#a0000d",
 });
 
 /** A pi theme double: `colors` and `getColorMode()`, which is all the package reads. */

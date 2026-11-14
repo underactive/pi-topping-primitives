@@ -104,9 +104,9 @@ Differences from OpenTUI's parser, all by design: `"\n"` is `return`; Alt always
 
 ## Theme
 
-Converted components import `theme` from `./theme`. Its eighteen values are not colours but sentinels (`"pi:accent"`), resolved when a frame is painted, through the theme the tree was mounted with:
+Converted components import `theme` from `./theme`. It has seventy keys: the mockup's own eighteen, then every theme token of pi 1.5.2 that is not already one of them (`mdHeading`, `borderMuted`, `toolPendingBg`, `syntaxKeyword`, `thinkingHigh`, `bashMode` and the rest), named as pi names them. Its values are not colours but sentinels (`"pi:accent"`), resolved when a frame is painted, through the theme the tree was mounted with:
 
-- `MOCKUP_PALETTE` is the mockup's own Tokyo Night hex. Parity runs mount with it, so the goldens stay exact.
+- `MOCKUP_PALETTE` is the mockup's hex as its goldens are recorded: Tokyo Night for the mockup's own colours, and pi's built-in dark theme for the colours the mockup reads from pi and for every pi-named key. Parity runs mount with it, so the goldens stay exact. The mockup repository records its goldens with pi's dark theme selected, whatever this machine's pi settings say.
 - `resolveTheme(piTheme)` maps every key onto the running pi theme. `showOpenTuiDialog` does this for you.
 
 A literal hex string a mockup passes directly paints as that hex under every theme.
@@ -114,7 +114,7 @@ A literal hex string a mockup passes directly paints as that hex under every the
 | Mockup key | pi theme |
 | --- | --- |
 | `accent` | `accent` |
-| `borderFocus`, `border` | `borderAccent`, `border` |
+| `borderFocus`, `border` | `mdHeading`, `borderMuted` |
 | `text`, `textDim`, `muted` | `text`, `muted`, `dim` |
 | `green`, `yellow`, `red` | `success`, `warning`, `error` |
 | `cyan`, `magenta` | `mdLink`, `mdCode` |
@@ -123,6 +123,9 @@ A literal hex string a mockup passes directly paints as that hex under every the
 | `offChip` | `dim` |
 | `panel`, `backdrop` | the terminal's default: no colour, but still covers what is under it |
 | `ink` | reverse video: on a chip of colour X the cell is painted with SGR 7 and foreground X |
+| any pi token name not above, such as `mdHeading` or `toolSuccessBg` | that token |
+
+Four pi token names are also mockup keys and keep the mockup's meaning: `accent`, `text` and `border` (pi's `borderMuted`), and `muted`, which is pi's `dim`. pi's own `muted` is the mockup's `textDim`, and pi's `border` token is not reachable by name. On a pi older than the token (the scrollbar and search-match tokens are recent), a key resolves to the terminal's default colour.
 
 The table lives in `src/theme/map.ts`, with the reasons, and that file is the one place to change it.
 

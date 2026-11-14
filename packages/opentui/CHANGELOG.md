@@ -6,6 +6,15 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- `./theme`: every pi theme token is a palette key. `theme`, `PALETTE_KEYS`, `THEME_MAP` and `MOCKUP_PALETTE` grow from the mockup's eighteen keys to seventy: the eighteen, then the 52 tokens of pi 1.5.2 that are not among them (`borderAccent`, `borderMuted`, `mdHeading`, `toolPendingBg`, `toolSuccessBg`, `toolErrorBg`, the `md*`, `syntax*`, `thinking*` and `toolDiff*` tokens, `bashMode` and the rest), each drawn with the pi token of its name. A mockup can now name any pi colour, and a converted mockup that does (`theme.mdHeading`) typechecks. `accent`, `border`, `muted` and `text` keep the mockup's meaning; see the README's table. On a pi older than a token, its key paints in the terminal's default colour.
+
+### Changed
+
+- `border` is drawn with pi's `borderMuted` (was `border`), and `borderFocus` with `mdHeading` (was `borderAccent`), the tokens the mockup repository's `src/theme.ts` now reads for them. Every dialog's unfocused borders and focused frames change colour in pi.
+- `MOCKUP_PALETTE` follows the mockup's `src/theme.ts` as its goldens are now recorded, with pi's dark theme selected: `panel` is `#1a1c1d` (pi's `toolPendingBg` at half brightness; was `#1a1b26`), `border` `#768186` (was `#3b4261`) and `borderFocus` `#cd9a22` (was `#7aa2f7`). The pi-named keys hold pi's dark theme. Goldens recorded before this change no longer match and have to be recorded again. In pi, `panel` stays the terminal's default.
+
 ## [0.14.0] - 2026-11-12
 
 ### Added

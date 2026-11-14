@@ -16,30 +16,35 @@ import {
 } from "../src/theme/resolve.js";
 import { FAKE_COLORS, fakeTheme } from "./host-harness.js";
 
-test("the palette has the mockup's eighteen keys, in its order", () => {
-	assert.deepEqual(
-		[...PALETTE_KEYS],
-		[
-			"backdrop",
-			"panel",
-			"button",
-			"selection",
-			"selectionDim",
-			"border",
-			"borderFocus",
-			"text",
-			"textDim",
-			"muted",
-			"offChip",
-			"accent",
-			"cyan",
-			"green",
-			"yellow",
-			"red",
-			"magenta",
-			"ink",
-		],
-	);
+/** The mockup's own keys, in its order; every other key is a pi theme token of that name. */
+const MOCKUP_KEYS = [
+	"backdrop",
+	"panel",
+	"button",
+	"selection",
+	"selectionDim",
+	"border",
+	"borderFocus",
+	"text",
+	"textDim",
+	"muted",
+	"offChip",
+	"accent",
+	"cyan",
+	"green",
+	"yellow",
+	"red",
+	"magenta",
+	"ink",
+] as const;
+
+/** The keys named after a pi token, which `theme-pi.test.ts` holds against pi's own list. */
+const PI_TOKEN_KEYS = PALETTE_KEYS.slice(MOCKUP_KEYS.length);
+
+test("the palette has the mockup's eighteen keys, in its order, then pi's tokens", () => {
+	assert.deepEqual(PALETTE_KEYS.slice(0, MOCKUP_KEYS.length), [...MOCKUP_KEYS]);
+	assert.equal(PALETTE_KEYS.length, 70);
+	assert.equal(new Set(PALETTE_KEYS).size, PALETTE_KEYS.length);
 	assert.deepEqual(Object.keys(theme), [...PALETTE_KEYS]);
 	assert.deepEqual(Object.keys(MOCKUP_PALETTE), [...PALETTE_KEYS]);
 	assert.deepEqual(Object.keys(THEME_MAP).sort(), [...PALETTE_KEYS].sort());
@@ -51,76 +56,91 @@ test("theme holds one distinct sentinel per key and no colours", () => {
 	assert.ok(Object.isFrozen(theme));
 });
 
-test("MOCKUP_PALETTE is the mockup's Tokyo Night hex", () => {
-	// Copied from the mockup repo's src/theme.ts. A change there has to be made here too,
-	// or parity runs paint the wrong colours.
-	assert.deepEqual(
-		{ ...MOCKUP_PALETTE },
-		{
-			backdrop: "#0f0f14",
-			panel: "#1a1b26",
-			button: "#24283b",
-			selection: "#2e3c64",
-			selectionDim: "#232433",
-			border: "#3b4261",
-			borderFocus: "#7aa2f7",
-			text: "#c0caf5",
-			textDim: "#a9b1d6",
-			muted: "#565f89",
-			offChip: "#414868",
-			accent: "#7aa2f7",
-			cyan: "#7dcfff",
-			green: "#9ece6a",
-			yellow: "#e0af68",
-			red: "#f7768e",
-			magenta: "#bb9af7",
-			ink: "#16161e",
-		},
+test("MOCKUP_PALETTE is the mockup's hex as its goldens are recorded", () => {
+	// Copied from the mockup repo's src/theme.ts, evaluated with pi's dark theme selected (its
+	// parity/pi-agent fixture). A change there has to be made here too, or parity runs paint
+	// the wrong colours. The pi-named keys are held against pi's dark theme in theme-pi.test.ts.
+	const mockupOwn = Object.fromEntries(
+		MOCKUP_KEYS.map((key) => [key, MOCKUP_PALETTE[key]]),
 	);
+	assert.deepEqual(mockupOwn, {
+		backdrop: "#0f0f14",
+		panel: "#1a1c1d",
+		button: "#24283b",
+		selection: "#2e3c64",
+		selectionDim: "#232433",
+		border: "#768186",
+		borderFocus: "#cd9a22",
+		text: "#c0caf5",
+		textDim: "#a9b1d6",
+		muted: "#565f89",
+		offChip: "#414868",
+		accent: "#7aa2f7",
+		cyan: "#7dcfff",
+		green: "#9ece6a",
+		yellow: "#e0af68",
+		red: "#f7768e",
+		magenta: "#bb9af7",
+		ink: "#16161e",
+	});
+	for (const key of PI_TOKEN_KEYS) {
+		assert.match(MOCKUP_PALETTE[key], /^#[0-9a-f]{6}$/, key);
+	}
 	assert.ok(Object.isFrozen(MOCKUP_PALETTE));
 	// It is a valid resolved theme as it stands: this line is the type-level half of that.
 	const asResolved: ResolvedTheme = MOCKUP_PALETTE;
 	assert.equal(asResolved.colorMode, undefined);
 });
 
-test("THEME_MAP is the plan's table", () => {
-	assert.deepEqual(
-		{ ...THEME_MAP },
-		{
-			backdrop: { kind: "default" },
-			panel: { kind: "default" },
-			button: { kind: "token", token: "selectedBg" },
-			selection: { kind: "token", token: "selectedBg" },
-			selectionDim: { kind: "token", token: "toolPendingBg" },
-			border: { kind: "token", token: "border" },
-			borderFocus: { kind: "token", token: "borderAccent" },
-			text: { kind: "token", token: "text" },
-			textDim: { kind: "token", token: "muted" },
-			muted: { kind: "token", token: "dim" },
-			offChip: { kind: "token", token: "dim" },
-			accent: { kind: "token", token: "accent" },
-			cyan: { kind: "token", token: "mdLink" },
-			green: { kind: "token", token: "success" },
-			yellow: { kind: "token", token: "warning" },
-			red: { kind: "token", token: "error" },
-			magenta: { kind: "token", token: "mdCode" },
-			ink: { kind: "inverse" },
-		},
+test("THEME_MAP is the plan's table, and every pi-named key is its own token", () => {
+	const mockupOwn = Object.fromEntries(
+		MOCKUP_KEYS.map((key) => [key, THEME_MAP[key]]),
 	);
+	for (const key of PI_TOKEN_KEYS) {
+		assert.deepEqual(THEME_MAP[key], { kind: "token", token: key }, key);
+	}
+	assert.deepEqual(mockupOwn, {
+		backdrop: { kind: "default" },
+		panel: { kind: "default" },
+		button: { kind: "token", token: "selectedBg" },
+		selection: { kind: "token", token: "selectedBg" },
+		selectionDim: { kind: "token", token: "toolPendingBg" },
+		border: { kind: "token", token: "borderMuted" },
+		borderFocus: { kind: "token", token: "mdHeading" },
+		text: { kind: "token", token: "text" },
+		textDim: { kind: "token", token: "muted" },
+		muted: { kind: "token", token: "dim" },
+		offChip: { kind: "token", token: "dim" },
+		accent: { kind: "token", token: "accent" },
+		cyan: { kind: "token", token: "mdLink" },
+		green: { kind: "token", token: "success" },
+		yellow: { kind: "token", token: "warning" },
+		red: { kind: "token", token: "error" },
+		magenta: { kind: "token", token: "mdCode" },
+		ink: { kind: "inverse" },
+	});
 });
 
 test("resolveTheme reads every key from the pi theme's colors", () => {
 	const resolved = resolveTheme(fakeTheme());
+	// A pi-named key is its token's colour, or the terminal default where the double has none.
+	const fake: Readonly<Record<string, string>> = FAKE_COLORS;
+	const piNamed = Object.fromEntries(
+		PI_TOKEN_KEYS.map((key) => [key, fake[key] ?? TERMINAL_DEFAULT]),
+	);
+	assert.equal(resolved.mdHeading, FAKE_COLORS.mdHeading);
+	assert.equal(resolved.syntaxKeyword, TERMINAL_DEFAULT);
 	assert.deepEqual(
 		{ ...resolved },
 		{
+			...piNamed,
 			backdrop: TERMINAL_DEFAULT,
 			panel: TERMINAL_DEFAULT,
 			button: FAKE_COLORS.selectedBg,
 			selection: FAKE_COLORS.selectedBg,
 			selectionDim: FAKE_COLORS.toolPendingBg,
-			border: FAKE_COLORS.border,
-			borderFocus: FAKE_COLORS.borderAccent,
+			border: FAKE_COLORS.borderMuted,
+			borderFocus: FAKE_COLORS.mdHeading,
 			text: FAKE_COLORS.text,
 			textDim: FAKE_COLORS.muted,
 			muted: FAKE_COLORS.dim,
@@ -151,11 +171,12 @@ test("resolveTheme turns every pi colour form into lowercase hex", () => {
 		fakeTheme({
 			...FAKE_COLORS,
 			accent: "#ABCDEF",
-			border: "okhsl(231 57% 65%)",
+			borderMuted: "okhsl(231 57% 65%)",
 		}),
 	);
 	assert.equal(resolved.accent, "#abcdef");
 	assert.match(resolved.border, /^#[0-9a-f]{6}$/);
+	assert.equal(resolved.borderMuted, resolved.border);
 });
 
 test("a token the pi theme lacks resolves to the terminal default, not a throw", () => {
@@ -217,7 +238,9 @@ test("resolveColor looks sentinels up and passes literals through", () => {
 	assert.equal(resolveColor(theme.accent, pi), FAKE_COLORS.accent);
 	assert.equal(resolveColor(theme.ink, MOCKUP_PALETTE), "#16161e");
 	assert.equal(resolveColor(theme.ink, pi), TERMINAL_INVERSE);
-	assert.equal(resolveColor(theme.panel, MOCKUP_PALETTE), "#1a1b26");
+	assert.equal(resolveColor(theme.panel, MOCKUP_PALETTE), "#1a1c1d");
+	assert.equal(resolveColor(theme.mdHeading, MOCKUP_PALETTE), "#cd9a22");
+	assert.equal(resolveColor(theme.mdHeading, pi), FAKE_COLORS.mdHeading);
 	assert.equal(resolveColor(theme.panel, pi), TERMINAL_DEFAULT);
 
 	// A literal is the same colour under every theme, lowercased, short form expanded.

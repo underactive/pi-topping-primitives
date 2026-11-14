@@ -19,7 +19,15 @@
  * - `cyan` and `magenta` have no semantic token in pi. `mdLink` and `mdCode` are pi's two
  *   "highlighted inline value" roles, which is how the mockups use those colours.
  * - `panel` and `backdrop` are `default`. pi has no panel token, and the overlay is sized to
- *   the dialog, so there is no backdrop to draw around it.
+ *   the dialog, so there is no backdrop to draw around it. The mockup's `src/theme.ts`
+ *   paints its panel as `toolPendingBg` at half brightness; a rule kind for that does not
+ *   exist, and a coloured panel would also colour the padding columns pi now leaves blank.
+ * - `border` is `borderMuted` and `borderFocus` is `mdHeading`, the tokens the mockup's
+ *   `src/theme.ts` reads for them (it reads pi's theme through `src/piTheme.ts`). pi's
+ *   `border` and `borderAccent` tokens are keys of their own.
+ * - Every pi theme token that is not a mockup key is a key of the same name drawn with that
+ *   token, so a mockup can name any pi colour. pi's `muted` token is the mockup's `textDim`;
+ *   the mockup's `muted` is drawn with `dim`.
  * - `ink` is `inverse`. It is only ever text on a bright chip, and the terminal's background
  *   is the one dark colour that is right in every theme, light themes included.
  * - `selectionDim` (the selected row of a pane that does not have focus) is `toolPendingBg`.
@@ -74,8 +82,8 @@ export const THEME_MAP: ThemeMap = Object.freeze({
 	button: token("selectedBg"),
 	selection: token("selectedBg"),
 	selectionDim: token("toolPendingBg"),
-	border: token("border"),
-	borderFocus: token("borderAccent"),
+	border: token("borderMuted"),
+	borderFocus: token("mdHeading"),
 	text: token("text"),
 	textDim: token("muted"),
 	muted: token("dim"),
@@ -87,4 +95,57 @@ export const THEME_MAP: ThemeMap = Object.freeze({
 	red: token("error"),
 	magenta: token("mdCode"),
 	ink: INVERSE_RULE,
+	// pi's own tokens, each drawn as itself.
+	borderAccent: token("borderAccent"),
+	borderMuted: token("borderMuted"),
+	success: token("success"),
+	error: token("error"),
+	warning: token("warning"),
+	dim: token("dim"),
+	thinkingText: token("thinkingText"),
+	scrollbarTrack: token("scrollbarTrack"),
+	scrollbarThumb: token("scrollbarThumb"),
+	selectedBg: token("selectedBg"),
+	searchMatchBg: token("searchMatchBg"),
+	searchMatchText: token("searchMatchText"),
+	userMessageBg: token("userMessageBg"),
+	userMessageText: token("userMessageText"),
+	customMessageBg: token("customMessageBg"),
+	customMessageText: token("customMessageText"),
+	customMessageLabel: token("customMessageLabel"),
+	toolPendingBg: token("toolPendingBg"),
+	toolSuccessBg: token("toolSuccessBg"),
+	toolErrorBg: token("toolErrorBg"),
+	toolTitle: token("toolTitle"),
+	toolOutput: token("toolOutput"),
+	mdHeading: token("mdHeading"),
+	mdLink: token("mdLink"),
+	mdLinkUrl: token("mdLinkUrl"),
+	mdCode: token("mdCode"),
+	mdCodeBlock: token("mdCodeBlock"),
+	mdCodeBlockBorder: token("mdCodeBlockBorder"),
+	mdQuote: token("mdQuote"),
+	mdQuoteBorder: token("mdQuoteBorder"),
+	mdHr: token("mdHr"),
+	mdListBullet: token("mdListBullet"),
+	toolDiffAdded: token("toolDiffAdded"),
+	toolDiffRemoved: token("toolDiffRemoved"),
+	toolDiffContext: token("toolDiffContext"),
+	syntaxComment: token("syntaxComment"),
+	syntaxKeyword: token("syntaxKeyword"),
+	syntaxFunction: token("syntaxFunction"),
+	syntaxVariable: token("syntaxVariable"),
+	syntaxString: token("syntaxString"),
+	syntaxNumber: token("syntaxNumber"),
+	syntaxType: token("syntaxType"),
+	syntaxOperator: token("syntaxOperator"),
+	syntaxPunctuation: token("syntaxPunctuation"),
+	thinkingOff: token("thinkingOff"),
+	thinkingMinimal: token("thinkingMinimal"),
+	thinkingLow: token("thinkingLow"),
+	thinkingMedium: token("thinkingMedium"),
+	thinkingHigh: token("thinkingHigh"),
+	thinkingXhigh: token("thinkingXhigh"),
+	thinkingMax: token("thinkingMax"),
+	bashMode: token("bashMode"),
 });
