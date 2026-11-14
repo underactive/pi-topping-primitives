@@ -6,6 +6,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.14.1] - 2026-11-13
+
 ### Added
 
 - `./theme`: every pi theme token is a palette key. `theme`, `PALETTE_KEYS`, `THEME_MAP` and `MOCKUP_PALETTE` grow from the mockup's eighteen keys to seventy: the eighteen, then the 52 tokens of pi 1.5.2 that are not among them (`borderAccent`, `borderMuted`, `mdHeading`, `toolPendingBg`, `toolSuccessBg`, `toolErrorBg`, the `md*`, `syntax*`, `thinking*` and `toolDiff*` tokens, `bashMode` and the rest), each drawn with the pi token of its name. A mockup can now name any pi colour, and a converted mockup that does (`theme.mdHeading`) typechecks. `accent`, `border`, `muted` and `text` keep the mockup's meaning; see the README's table. On a pi older than a token, its key paints in the terminal's default colour.
