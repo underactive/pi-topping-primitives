@@ -93,6 +93,51 @@ test("a key typed straight after the mount reaches useKeyboard", async () => {
 	harness.mounted.unmount();
 });
 
+/** A filter built from the last render's value, as the mockups write it. */
+function Filter() {
+	const [filter, setFilter] = useState("");
+	useKeyboard((key) => {
+		if (key.name === "backspace") setFilter(filter.slice(0, -1));
+		else setFilter(filter + key.sequence);
+	});
+	return line(`[${filter}]`);
+}
+
+test("a key's update is committed before input() returns", () => {
+	const harness = mount(h(Counter, {}), { width: 10, height: 1 });
+	const before = harness.commits();
+	harness.mounted.input("a");
+	assert.equal(harness.commits(), before + 1);
+	assert.deepEqual(harness.rows(), ["count 1   "]);
+	harness.mounted.unmount();
+});
+
+test("a burst of keys in one task keeps every key", () => {
+	// pi-tui hands a paste or fast typing to input() back to back, with no turn between keys.
+	const harness = mount(h(Filter), { width: 10, height: 1 });
+	for (const key of ["f", "a", "k", "e", " ", "d", "\x7f", "x"])
+		harness.mounted.input(key);
+	assert.deepEqual(harness.rows(), ["[fake x]  "]);
+	harness.mounted.unmount();
+});
+
+test("effects of a key's commit have run when input() returns", () => {
+	const log: number[] = [];
+	const Logger = () => {
+		const [count, setCount] = useState(0);
+		useKeyboard(() => setCount(count + 1));
+		useEffect(() => {
+			log.push(count);
+		}, [count]);
+		return line(String(count));
+	};
+	const { mounted } = mount(h(Logger), { width: 2, height: 1 });
+	mounted.input("a");
+	mounted.input("b");
+	assert.deepEqual(log, [0, 1, 2]);
+	mounted.unmount();
+});
+
 test("useKeyboard always runs the handler from the latest render", async () => {
 	const harness = mount(h(Counter, {}), { width: 10, height: 1 });
 	// Each handler closes over its own render's count; a stale one would stay at 1.
@@ -394,6 +439,25 @@ test("a key handler that throws does so out of input()", () => {
 	const { mounted } = mount(h(Thrower), { width: 1, height: 1 });
 	assert.throws(() => mounted.input("a"), /handler threw/);
 	mounted.unmount();
+});
+
+test("what handlers set before one threw is committed", () => {
+	const Thrower = () => {
+		useKeyboard(() => {
+			throw new Error("handler threw");
+		});
+		return line("");
+	};
+	const harness = mount(h("box", {}, h(Counter, {}), h(Thrower)), {
+		width: 10,
+		height: 1,
+	});
+	assert.throws(() => harness.mounted.input("a"), /handler threw/);
+	assert.deepEqual(harness.rows(), ["count 1   "]);
+	// The next key still works.
+	assert.throws(() => harness.mounted.input("b"), /handler threw/);
+	assert.deepEqual(harness.rows(), ["count 2   "]);
+	harness.mounted.unmount();
 });
 
 // --- disposal ------------------------------------------------------------------------------

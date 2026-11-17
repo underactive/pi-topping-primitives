@@ -5,11 +5,16 @@
  * Contract:
  * - The first render is synchronous: when `mountOpenTui` returns, the tree is committed, its
  *   effects have run and its `useKeyboard` handlers are subscribed, so the first frame is
- *   complete and a key typed ahead is not lost. A resize renders synchronously too. Every
- *   later update (state set by a key handler, a timer, an effect) is scheduled by React as
- *   usual and lands a moment later. `onCommit` fires after every commit, the first one
- *   included, so it can run before `mountOpenTui` has returned: it must not use the
- *   returned object.
+ *   complete and a key typed ahead is not lost. A resize renders synchronously too.
+ * - A key is committed before `input()` returns: its handlers run at React's discrete
+ *   (keypress) priority and the update, with its effects, is flushed at once. pi-tui hands a
+ *   burst of keys (a paste, fast typing, a slow link) to `input()` back to back in one task;
+ *   each key's handlers then see the state the key before it left, so a filter built as
+ *   `filter + typed` keeps every character. OpenTUI itself drops all but the last there.
+ *   Called while React is rendering, the update is flushed when that render finishes.
+ * - Every other update (a timer, a promise, an effect) is scheduled by React as usual and
+ *   lands a moment later. `onCommit` fires after every commit, the first one included, so
+ *   it can run before `mountOpenTui` has returned: it must not use the returned object.
  * - A frame is computed once per commit, resize or theme change and reused until the next.
  *   `cells()` and `lines()` hand out copies, so a caller cannot disturb the cache.
  * - `unmount()` is synchronous and final: effect cleanups have run and every keyboard
@@ -224,10 +229,26 @@ export function mountOpenTui(
 		input(data) {
 			if (unmounted) return;
 			const event = toKeyEvent(data);
-			// A handler may close the dialog, which unmounts the tree: the handlers after it
-			// belong to components that are gone and must not run.
-			for (const handler of [...handlers]) {
-				if (handlers.has(handler)) handler(event);
+			try {
+				reconciler.discreteUpdates(
+					() => {
+						// A handler may close the dialog, which unmounts the tree: the handlers
+						// after it belong to components that are gone and must not run.
+						for (const handler of [...handlers]) {
+							if (handlers.has(handler)) handler(event);
+						}
+					},
+					undefined,
+					undefined,
+					undefined,
+					undefined,
+				);
+			} finally {
+				// Also after a handler threw: what the handlers before it set is committed.
+				if (!unmounted && !reconciler.isAlreadyRendering()) {
+					reconciler.flushSyncWork();
+					reconciler.flushPassiveEffects();
+				}
 			}
 		},
 		resize(width, height) {
