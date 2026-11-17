@@ -121,7 +121,8 @@ A literal hex string a mockup passes directly paints as that hex under every the
 | `selection`, `button` | `selectedBg` |
 | `selectionDim` | `toolPendingBg` |
 | `offChip` | `dim` |
-| `panel`, `backdrop` | the terminal's default: no colour, but still covers what is under it |
+| `panel` | `toolPendingBg` darkened by 20%; falls back to `#2b2d30` when pi supplies no RGB value |
+| `backdrop` | the terminal's default: no colour, but still covers what is under it |
 | `ink` | reverse video: on a chip of colour X the cell is painted with SGR 7 and foreground X |
 | any pi token name not above, such as `mdHeading` or `toolSuccessBg` | that token |
 

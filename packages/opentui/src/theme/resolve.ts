@@ -113,6 +113,17 @@ function tokenValue(source: ThemeSource, token: ThemeToken): string {
 		: colorToHex(color);
 }
 
+function darkenHex(value: string, amount: number): string {
+	const scale = 1 - amount;
+	const channels = [1, 3, 5].map((offset) => {
+		const channel = Number.parseInt(value.slice(offset, offset + 2), 16);
+		return Math.round(channel * scale)
+			.toString(16)
+			.padStart(2, "0");
+	});
+	return `#${channels.join("")}`;
+}
+
 function resolveRule(rule: ThemeRule, source: ThemeSource): string {
 	switch (rule.kind) {
 		case "default":
@@ -138,6 +149,19 @@ function resolveRule(rule: ThemeRule, source: ThemeSource): string {
 			}
 			const amount = Math.min(1, Math.max(0, rule.amount));
 			return colorToHex(mixColors(fromColor, towardColor, amount));
+		}
+		case "darken": {
+			const original = tokenValue(source, rule.token);
+			const { color, faint } = splitFaint(original);
+			if (!HEX_LONG.test(color)) {
+				return rule.fallback === undefined
+					? original
+					: normalizeLiteral(rule.fallback);
+			}
+			const amount = Number.isFinite(rule.amount)
+				? Math.min(1, Math.max(0, rule.amount))
+				: 0;
+			return `${darkenHex(color, amount)}${faint ? FAINT_SUFFIX : ""}`;
 		}
 	}
 }

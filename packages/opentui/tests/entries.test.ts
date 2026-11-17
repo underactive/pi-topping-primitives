@@ -35,6 +35,7 @@ const SUBPATHS = [
 			"TERMINAL_DEFAULT",
 			"TERMINAL_INVERSE",
 			"THEME_MAP",
+			"darken",
 			"mix",
 			"resolveTheme",
 			"theme",

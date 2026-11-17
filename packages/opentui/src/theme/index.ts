@@ -3,6 +3,7 @@
  * mockup repo's `theme` module, and what a host resolves it with.
  */
 export {
+	darken,
 	mix,
 	THEME_MAP,
 	type ThemeMap,

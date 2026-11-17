@@ -95,6 +95,9 @@ test("MOCKUP_PALETTE holds pi's dark theme for every pi-named key", () => {
 	// The mockup reads these three from pi too (src/piTheme.ts), so they agree as well.
 	assert.equal(MOCKUP_PALETTE.border, MOCKUP_PALETTE.borderMuted);
 	assert.equal(MOCKUP_PALETTE.borderFocus, MOCKUP_PALETTE.mdHeading);
+	// The mockup darkens toolPendingBg (#34383a) by half; pi darkens it by 20%.
+	assert.equal(colorToHex(source.colors.toolPendingBg), "#34383a");
+	assert.equal(resolveTheme(source).panel, "#2a2d2e");
 });
 
 test("pi's Theme is accepted as it is and every key resolves", () => {
@@ -116,15 +119,15 @@ test("a theme of concrete colours resolves to the hex pi computes for each token
 			`${key} -> ${rule.token}`,
 		);
 	}
-	assert.equal(resolved.panel, TERMINAL_DEFAULT);
+	assert.equal(resolved.panel, "#2a2d2e");
 	assert.equal(resolved.backdrop, TERMINAL_DEFAULT);
 	assert.equal(resolved.ink, TERMINAL_INVERSE);
 });
 
 test("what pi leaves to the terminal is left to the terminal", () => {
 	// The shape of pi's default theme on a terminal that reports no colours: neutral text in
-	// the terminal's own foreground, the quieter tones faint, no panel backgrounds, and
-	// palette indexes for the hues.
+	// the terminal's own foreground, quieter tones faint and palette indexes for hues. The
+	// panel uses its explicit fallback because toolPendingBg is the terminal default here.
 	const source = piTheme(
 		{
 			text: "",
@@ -159,7 +162,7 @@ test("what pi leaves to the terminal is left to the terminal", () => {
 		},
 		{
 			backdrop: TERMINAL_DEFAULT,
-			panel: TERMINAL_DEFAULT,
+			panel: "#2b2d30",
 			button: TERMINAL_DEFAULT,
 			selection: TERMINAL_DEFAULT,
 			selectionDim: TERMINAL_DEFAULT,
@@ -190,6 +193,11 @@ test("what pi leaves to the terminal is left to the terminal", () => {
 	// `theme.colors` has a guess where the terminal decides. Painting it would be wrong
 	// wherever the guess is: this is the black bar the resolver must not produce.
 	assert.equal(colorToHex(source.colors.selectedBg), "#000000");
+	assert.equal(
+		resolved.panel,
+		"#2b2d30",
+		"an uncolourable panel token uses its fallback",
+	);
 });
 
 test("a faint coloured token keeps its colour and is faint", () => {

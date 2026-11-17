@@ -4,12 +4,14 @@
  *
  * Contract:
  * - Type-only pi import, no module state, everything frozen.
- * - A rule is one of four kinds:
+ * - A rule is one of five kinds:
  *   - `token`: what pi paints for the theme token. Usually a colour; on a terminal that
  *     reports no colours it can be a palette index, the terminal's default, or either of
  *     those drawn faint. See `resolve.ts`.
  *   - `mix`: one token's colour moved `amount` (0 to 1) toward another's, mixed by pi-tui.
  *     An end that pi leaves to the terminal has no colour to mix and is left out.
+ *   - `darken`: reduce a token's RGB channels by `amount`; if pi leaves it to the terminal
+ *     or supplies only a palette index, use the optional fallback instead.
  *   - `default`: the terminal's own default colour. As a background it paints no colour but
  *     still covers what is underneath, so a popup panel hides the dialog behind it.
  *   - `inverse`: text drawn in the terminal's background colour. A cell with this as its
@@ -18,10 +20,11 @@
  * Decisions recorded here:
  * - `cyan` and `magenta` have no semantic token in pi. `mdLink` and `mdCode` are pi's two
  *   "highlighted inline value" roles, which is how the mockups use those colours.
- * - `panel` and `backdrop` are `default`. pi has no panel token, and the overlay is sized to
- *   the dialog, so there is no backdrop to draw around it. The mockup's `src/theme.ts`
- *   paints its panel as `toolPendingBg` at half brightness; a rule kind for that does not
- *   exist, and a coloured panel would also colour the padding columns pi now leaves blank.
+ * - `panel` is pi's `toolPendingBg` darkened by 20%, a shade below pi's own tool blocks.
+ *   When that token is not an RGB colour (for example, a terminal-default or indexed
+ *   colour), `#2b2d30` is painted instead. The mockup's `src/theme.ts` darkens it by half,
+ *   so `MOCKUP_PALETTE.panel` is darker. `backdrop` stays `default`: pi sizes the overlay
+ *   to the dialog, so there is no backdrop to draw around it.
  * - `border` is `borderMuted` and `borderFocus` is `mdHeading`, the tokens the mockup's
  *   `src/theme.ts` reads for them (it reads pi's theme through `src/piTheme.ts`). pi's
  *   `border` and `borderAccent` tokens are keys of their own.
@@ -52,6 +55,14 @@ export type ThemeRule =
 			readonly toward: ThemeToken;
 			readonly amount: number;
 	  }
+	| {
+			readonly kind: "darken";
+			readonly token: ThemeToken;
+			/** The fraction to remove from each RGB channel, from 0 (unchanged) to 1 (black). */
+			readonly amount: number;
+			/** Used if pi leaves the token to the terminal or represents it as an index. */
+			readonly fallback?: string;
+	  }
 	| { readonly kind: "default" }
 	| { readonly kind: "inverse" };
 
@@ -61,6 +72,20 @@ export type ThemeMap = Readonly<Record<PaletteKey, ThemeRule>>;
 /** The pi token's own colour. */
 export function token(name: ThemeToken): ThemeRule {
 	return Object.freeze({ kind: "token", token: name });
+}
+
+/** Darken a token by removing `amount` from each RGB channel; fallback handles non-RGB values. */
+export function darken(
+	name: ThemeToken,
+	amount: number,
+	fallback?: string,
+): ThemeRule {
+	return Object.freeze({
+		kind: "darken",
+		token: name,
+		amount,
+		...(fallback === undefined ? {} : { fallback }),
+	});
 }
 
 /** `from` moved `amount` of the way toward `toward`; 0 is `from`, 1 is `toward`. */
@@ -78,7 +103,7 @@ const INVERSE_RULE: ThemeRule = Object.freeze({ kind: "inverse" });
 /** Mockup palette key to pi theme. */
 export const THEME_MAP: ThemeMap = Object.freeze({
 	backdrop: TERMINAL_DEFAULT_RULE,
-	panel: TERMINAL_DEFAULT_RULE,
+	panel: darken("toolPendingBg", 0.2, "#2b2d30"),
 	button: token("selectedBg"),
 	selection: token("selectedBg"),
 	selectionDim: token("toolPendingBg"),

@@ -364,24 +364,24 @@ test("under a pi theme the palette resolves to the theme's tokens", () => {
 	const at = (x: number, y: number) =>
 		styleOf(cells[y]?.[x] ?? { ch: "", attrs: 0 });
 
-	// Border: borderFocus is mdHeading, on a panel that has no colour of its own.
-	assert.equal(at(0, 0), `${FAKE_COLORS.mdHeading}/-/0`);
-	// Backdrop and untouched panel cells: no colour at all, the terminal's own.
+	// The panel is toolPendingBg (#303030) darkened by 20%.
+	assert.equal(at(0, 0), `${FAKE_COLORS.mdHeading}/#262626/0`);
+	// The backdrop remains the terminal default; the panel and its text use the darkened RGB.
 	assert.equal(at(21, 6), "-/-/0");
-	assert.equal(at(10, 1), "-/-/0");
-	assert.equal(at(1, 1), `${FAKE_COLORS.text}/-/0`);
+	assert.equal(at(10, 1), `-/#262626/0`);
+	assert.equal(at(1, 1), `${FAKE_COLORS.text}/#262626/0`);
 	// Selected row: accent on selectedBg. Unfocused row: muted on toolPendingBg.
 	assert.equal(at(1, 2), `${FAKE_COLORS.accent}/${FAKE_COLORS.selectedBg}/0`);
 	assert.equal(at(1, 3), `${FAKE_COLORS.muted}/${FAKE_COLORS.toolPendingBg}/0`);
 	// The rest of the row: " On " is 1..4, " Off " is 5..9, then one letter per colour.
 	assert.equal(at(5, 4), `${FAKE_COLORS.dim}/${FAKE_COLORS.selectedBg}/0`);
-	assert.equal(at(10, 4), `${FAKE_COLORS.error}/-/0`);
-	assert.equal(at(11, 4), `${FAKE_COLORS.warning}/-/0`);
-	assert.equal(at(12, 4), `${FAKE_COLORS.mdLink}/-/0`);
-	assert.equal(at(13, 4), `${FAKE_COLORS.mdCode}/-/0`);
+	assert.equal(at(10, 4), `${FAKE_COLORS.error}/#262626/0`);
+	assert.equal(at(11, 4), `${FAKE_COLORS.warning}/#262626/0`);
+	assert.equal(at(12, 4), `${FAKE_COLORS.mdLink}/#262626/0`);
+	assert.equal(at(13, 4), `${FAKE_COLORS.mdCode}/#262626/0`);
 	assert.equal(at(14, 4), `${FAKE_COLORS.text}/${FAKE_COLORS.dim}/0`);
 	// The mockup's `border` is pi's `borderMuted`.
-	assert.equal(at(15, 4), `${FAKE_COLORS.borderMuted}/-/0`);
+	assert.equal(at(15, 4), `${FAKE_COLORS.borderMuted}/#262626/0`);
 	mounted.unmount();
 });
 
@@ -436,7 +436,7 @@ test("ink with nothing behind it is plain reverse video, and as a background it 
 	mounted.unmount();
 });
 
-test("a panel in the terminal's default colour still hides what is under it", () => {
+test("a theme panel paints over what is under it", () => {
 	const spec = (panel: string | undefined): TreeSpec => [
 		"box",
 		{ width: 8, height: 2 },
@@ -464,7 +464,11 @@ test("a panel in the terminal's default colour still hides what is under it", ()
 		"un   .. ",
 		"        ",
 	]);
-	assert.deepEqual(covered.mounted.cells()[0]?.[3], { ch: " ", attrs: 0 });
+	assert.deepEqual(covered.mounted.cells()[0]?.[3], {
+		ch: " ",
+		bg: "#262626",
+		attrs: 0,
+	});
 	covered.mounted.unmount();
 
 	// No background, or OpenTUI's "transparent", paints nothing and hides nothing.

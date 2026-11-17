@@ -6,6 +6,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- Dialog panels now use pi's `toolPendingBg` darkened by 20% instead of the terminal default, which let the transcript background show through. When pi provides no RGB value to darken, the panel uses the `#2b2d30` fallback.
+
 ## [0.14.2] - 2026-11-16
 
 ### Fixed

@@ -2,7 +2,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { indexedColor } from "@earendil-works/pi-tui";
-import { mix, THEME_MAP, type ThemeMap, token } from "../src/theme/map.js";
+import {
+	darken,
+	mix,
+	THEME_MAP,
+	type ThemeMap,
+	token,
+} from "../src/theme/map.js";
 import { MOCKUP_PALETTE, PALETTE_KEYS, theme } from "../src/theme/palette.js";
 import {
 	type ResolvedTheme,
@@ -101,7 +107,12 @@ test("THEME_MAP is the plan's table, and every pi-named key is its own token", (
 	}
 	assert.deepEqual(mockupOwn, {
 		backdrop: { kind: "default" },
-		panel: { kind: "default" },
+		panel: {
+			kind: "darken",
+			token: "toolPendingBg",
+			amount: 0.2,
+			fallback: "#2b2d30",
+		},
 		button: { kind: "token", token: "selectedBg" },
 		selection: { kind: "token", token: "selectedBg" },
 		selectionDim: { kind: "token", token: "toolPendingBg" },
@@ -135,7 +146,7 @@ test("resolveTheme reads every key from the pi theme's colors", () => {
 		{
 			...piNamed,
 			backdrop: TERMINAL_DEFAULT,
-			panel: TERMINAL_DEFAULT,
+			panel: "#262626",
 			button: FAKE_COLORS.selectedBg,
 			selection: FAKE_COLORS.selectedBg,
 			selectionDim: FAKE_COLORS.toolPendingBg,
@@ -184,6 +195,40 @@ test("a token the pi theme lacks resolves to the terminal default, not a throw",
 	assert.equal(resolveTheme(fakeTheme(withoutAccent)).accent, TERMINAL_DEFAULT);
 });
 
+test("a darken rule scales RGB channels and clamps its amount", () => {
+	const colors = { ...FAKE_COLORS, toolPendingBg: "#7fa10f" };
+	const map: ThemeMap = {
+		...THEME_MAP,
+		panel: darken("toolPendingBg", 0.5),
+		backdrop: darken("toolPendingBg", -1),
+		selection: darken("toolPendingBg", 2),
+	};
+	const resolved = resolveTheme(fakeTheme(colors), map);
+
+	assert.equal(resolved.panel, "#405108");
+	assert.equal(
+		resolved.backdrop,
+		"#7fa10f",
+		"a negative amount is clamped to zero",
+	);
+	assert.equal(resolved.selection, "#000000", "an amount above one is clamped");
+});
+
+test("a darken rule uses its fallback when pi has no RGB token value", () => {
+	const map: ThemeMap = {
+		...THEME_MAP,
+		panel: darken("toolPendingBg", 0.5, "#2B2D30"),
+	};
+	const { toolPendingBg: _toolPendingBg, ...withoutPending } = FAKE_COLORS;
+	assert.equal(resolveTheme(fakeTheme(withoutPending), map).panel, "#2b2d30");
+
+	const indexed: ThemeSource = {
+		colors: { toolPendingBg: indexedColor(236) },
+		getColorMode: () => "256color",
+	};
+	assert.equal(resolveTheme(indexed, map).panel, "#2b2d30");
+});
+
 test("a mix rule blends two tokens through pi-tui", () => {
 	const map: ThemeMap = {
 		...THEME_MAP,
@@ -225,6 +270,7 @@ test("a mix rule blends two tokens through pi-tui", () => {
 
 test("the rule helpers return frozen rules", () => {
 	assert.ok(Object.isFrozen(token("accent")));
+	assert.ok(Object.isFrozen(darken("toolPendingBg", 0.5)));
 	assert.ok(Object.isFrozen(mix("accent", "border", 0.25)));
 	assert.ok(Object.isFrozen(THEME_MAP));
 	for (const rule of Object.values(THEME_MAP)) assert.ok(Object.isFrozen(rule));
@@ -241,7 +287,7 @@ test("resolveColor looks sentinels up and passes literals through", () => {
 	assert.equal(resolveColor(theme.panel, MOCKUP_PALETTE), "#1a1c1d");
 	assert.equal(resolveColor(theme.mdHeading, MOCKUP_PALETTE), "#cd9a22");
 	assert.equal(resolveColor(theme.mdHeading, pi), FAKE_COLORS.mdHeading);
-	assert.equal(resolveColor(theme.panel, pi), TERMINAL_DEFAULT);
+	assert.equal(resolveColor(theme.panel, pi), "#262626");
 
 	// A literal is the same colour under every theme, lowercased, short form expanded.
 	for (const resolved of [MOCKUP_PALETTE, pi]) {
