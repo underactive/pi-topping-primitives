@@ -6,6 +6,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.14.2] - 2026-11-16
+
+### Changed
+
+- Version moves to 0.14.2 in lockstep with the workspace, and the exact dependency on `@underactive/pi-topping-opentui` follows it to 0.14.2, so the parity runner replays key scripts against the runtime that commits each key before the next; no API change.
+
 ## [0.14.1] - 2026-11-13
 
 ### Changed

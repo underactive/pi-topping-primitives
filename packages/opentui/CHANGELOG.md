@@ -6,6 +6,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.14.2] - 2026-11-16
+
+### Fixed
+
+- A burst of keys no longer loses all but the last. `Mounted.input()` (and so a `showOpenTuiDialog` overlay) runs a key's `useKeyboard` handlers at React's discrete priority and commits their update, effects included, before it returns. pi-tui delivers a paste, fast typing or input over a slow link to `input()` back to back in one task; until now every key's handler saw the render from before the burst, so a filter written as `setFilter(filter + typed)` kept only the last character. What handlers set before one throws is committed too. Timers, promises and effects are scheduled as before. OpenTUI itself still drops keys in a burst, so a mockup run under bun can differ from pi here; the parity goldens, which send one key per step, are unaffected.
+
 ## [0.14.1] - 2026-11-13
 
 ### Added

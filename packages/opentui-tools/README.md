@@ -14,14 +14,14 @@ All three are reachable from one command, `pi-topping-opentui`, and from two sub
 
 ## Install
 
-Not published yet. Once 0.14.0 is on the registry, a topping takes it as a development dependency, next to the runtime as a normal one:
+A topping takes it as a development dependency, next to the runtime as a normal one:
 
 ```sh
-npm install @underactive/pi-topping-opentui@^0.14.0
-npm install -D @underactive/pi-topping-opentui-tools@^0.14.0
+npm install @underactive/pi-topping-opentui@^0.14.2
+npm install -D @underactive/pi-topping-opentui-tools@^0.14.2
 ```
 
-`devDependencies` only. Nothing here runs inside Pi; it runs when a developer or an agent ports a mockup, and in CI. Until the packages are published, install both from packed tarballs as [`docs/consumers.md`](../../docs/consumers.md) describes (mode 3). A `--no-save` link of this package alone also works, as long as `npm run build` has been run in it.
+`devDependencies` only. Nothing here runs inside Pi; it runs when a developer or an agent ports a mockup, and in CI. To try a change before it is published, install both from packed tarballs as [`docs/consumers.md`](../../docs/consumers.md) describes (mode 3). A `--no-save` link of this package alone also works, as long as `npm run build` has been run in it.
 
 `typescript` is a dependency, pinned to exactly 5.9.3. Its printer writes every generated file, so its version is part of the converter: another version could move a line break and every `--check` would fail on the next machine. `convert` refuses to run on any other version.
 
