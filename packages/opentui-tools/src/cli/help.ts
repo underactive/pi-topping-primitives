@@ -66,13 +66,13 @@ Options
 The manifest (opentui-port.json, in the repository that receives the port;
 every path is relative to the manifest)
   {
-    "source": "../opentui-dialogs/src",
+    "source": "../pi-topping-mockups/src",
     "out": "src/ui/generated",
     "files": ["ui.tsx", "topping/data.ts", "topping/settings-dialog.tsx"],
     "theme": "./theme",
     "dataModules": ["topping/data"],
     "entries": [],
-    "parity": "../opentui-dialogs/parity",
+    "parity": "../pi-topping-mockups/parity",
     "cases": ["topping-settings"]
   }
   source       The mockup source directory.

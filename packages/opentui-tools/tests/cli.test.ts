@@ -82,7 +82,7 @@ test("--help explains how to port and how to check parity", async (t) => {
 		"pi-topping-opentui port   --check [--offline] [--manifest <file>]",
 		"pi-topping-opentui parity [--case <name>]... [--frames <dir>]",
 		"opentui-port.json",
-		'"source": "../opentui-dialogs/src"',
+		'"source": "../pi-topping-mockups/src"',
 		'"out": "src/ui/generated"',
 		"dataModules",
 		"Exit codes",

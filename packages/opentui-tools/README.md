@@ -31,13 +31,13 @@ In the repository that receives the port, next to its `package.json`, write `ope
 
 ```json
 {
-	"source": "../opentui-dialogs/src",
+	"source": "../pi-topping-mockups/src",
 	"out": "src/ui/generated",
 	"files": ["ui.tsx", "dialogs.tsx", "topping/pi.ts", "topping/data.ts", "topping/settings-dialog.tsx", "topping/setup-dialog.tsx"],
 	"theme": "./theme",
 	"dataModules": ["topping/data"],
 	"entries": [],
-	"parity": "../opentui-dialogs/parity",
+	"parity": "../pi-topping-mockups/parity",
 	"cases": ["topping-settings", "topping-setup"]
 }
 ```

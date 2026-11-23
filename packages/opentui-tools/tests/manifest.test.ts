@@ -17,7 +17,7 @@ const AT = resolve("/repo/consumer/opentui-port.json");
 
 /** The contract's example manifest, verbatim. */
 const EXAMPLE = {
-	source: "../opentui-dialogs/src",
+	source: "../pi-topping-mockups/src",
 	out: "src/ui/generated",
 	files: [
 		"ui.tsx",
@@ -30,7 +30,7 @@ const EXAMPLE = {
 	theme: "./theme",
 	dataModules: ["topping/data"],
 	entries: [],
-	parity: "../opentui-dialogs/parity",
+	parity: "../pi-topping-mockups/parity",
 	cases: ["topping-settings", "topping-setup"],
 };
 
@@ -48,9 +48,9 @@ test("the contract's example parses, with paths resolved against the manifest", 
 	const manifest = parseManifest(EXAMPLE, AT);
 	assert.equal(manifest.path, AT);
 	assert.equal(manifest.root, resolve("/repo/consumer"));
-	assert.equal(manifest.sourceDir, resolve("/repo/opentui-dialogs/src"));
+	assert.equal(manifest.sourceDir, resolve("/repo/pi-topping-mockups/src"));
 	assert.equal(manifest.outDir, resolve("/repo/consumer/src/ui/generated"));
-	assert.equal(manifest.parityDir, resolve("/repo/opentui-dialogs/parity"));
+	assert.equal(manifest.parityDir, resolve("/repo/pi-topping-mockups/parity"));
 	assert.equal(manifest.theme, "theme");
 	assert.deepEqual(manifest.dataModules, ["topping/data.ts"]);
 	assert.deepEqual(manifest.entries, []);

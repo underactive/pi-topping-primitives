@@ -6,6 +6,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- The example manifest in `--help` and in the README points at `../pi-topping-mockups`, the new name of the mockup repository (it was `opentui-dialogs`). The tool does not know the name: each consumer's `opentui-port.json` says where its mockups are, so a manifest that still names the old directory needs its `source` and `parity` paths changed by hand.
+
 ## [0.14.3] - 2026-11-17
 
 ### Changed

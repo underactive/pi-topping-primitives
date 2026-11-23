@@ -3,7 +3,7 @@
 // It needs bun and a directory whose node_modules holds @opentui/core, @opentui/react and
 // react, which is what the mockup repo is:
 //
-//   cd ../opentui-dialogs
+//   cd ../pi-topping-mockups
 //   bun ../pi-topping-primitives/packages/opentui/tests/fixtures/capture-opentui.mjs
 //   cd ../pi-topping-primitives && npx biome format --write packages/opentui/tests/fixtures
 //
