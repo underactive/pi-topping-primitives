@@ -6,6 +6,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.14.4] - 2026-11-25
+
+### Changed
+
+- Version moves to 0.14.4 in lockstep with the workspace; no source or API change.
+
 ## [0.14.3] - 2026-11-17
 
 ### Fixed

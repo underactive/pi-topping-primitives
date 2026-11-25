@@ -11,7 +11,7 @@ It exists for one workflow. The dialogs are designed as OpenTUI mockups, a conve
 A topping takes it as a runtime dependency:
 
 ```sh
-npm install @underactive/pi-topping-opentui@^0.14.3
+npm install @underactive/pi-topping-opentui@^0.14.4
 ```
 
 It brings `react`, `react-reconciler` and `yoga-layout` with it, pinned exactly: about 2.8 MB on disk, JavaScript and WebAssembly with no native code. The converted components import `react` themselves and must get the same copy this package uses, so the topping should not declare its own `react` in a different version. A topping that type-checks its converted components also needs `@types/react` among its `devDependencies`; this package does not bring type packages along.

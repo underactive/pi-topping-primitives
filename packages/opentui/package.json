@@ -1,6 +1,6 @@
 {
 	"name": "@underactive/pi-topping-opentui",
-	"version": "0.14.3",
+	"version": "0.14.4",
 	"description": "Runs converted OpenTUI React mockups inside Pi: a React reconciler, Yoga layout and a cell painter that render to pi-tui lines. A library, not a Pi extension.",
 	"keywords": [
 		"pi-topping",
