@@ -51,6 +51,8 @@ export const BOX_PROPS: readonly string[] = Object.freeze([
 	"bottom",
 	"zIndex",
 	"overflow",
+	"onMouseDown",
+	"onMouseScroll",
 ]);
 
 /** Props the runtime reads on `<text>`. */
@@ -59,6 +61,8 @@ export const TEXT_PROPS: readonly string[] = Object.freeze([
 	"fg",
 	"bg",
 	"attributes",
+	"onMouseDown",
+	"onMouseScroll",
 ]);
 
 /** One `@opentui/*` module the converter knows how to redirect. */
@@ -85,7 +89,7 @@ export const OPENTUI_MODULES: Readonly<Record<string, OpenTuiModuleRule>> =
 		}),
 		"@opentui/core": Object.freeze({
 			subpath: "core",
-			names: Object.freeze(["TextAttributes", "CliRenderer"]),
+			names: Object.freeze(["TextAttributes", "CliRenderer", "MouseEvent"]),
 			entryOnly: Object.freeze(["createCliRenderer"]),
 		}),
 	});

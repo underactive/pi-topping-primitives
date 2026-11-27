@@ -48,8 +48,8 @@ const CASES: readonly (readonly [
 	],
 	[
 		"a box prop outside the whitelist",
-		"export const A = () => (\n\t<box\n\t\twidth={1}\n\t\tonMouseDown={() => {}}\n\t/>\n);\n",
-		'panel.tsx:4 unsupported <box> prop "onMouseDown"',
+		"export const A = () => (\n\t<box\n\t\twidth={1}\n\t\tonMouseUp={() => {}}\n\t/>\n);\n",
+		'panel.tsx:4 unsupported <box> prop "onMouseUp"',
 	],
 	[
 		"a text prop outside the whitelist",
@@ -67,6 +67,11 @@ const CASES: readonly (readonly [
 		'panel.tsx:2 unsupported <box> prop "gap"',
 	],
 	[
+		"an unsupported mouse event inside a checked spread",
+		"export const A = () => (\n\t<text {...{ onClick: () => {} }} />\n);\n",
+		'panel.tsx:2 unsupported <text> prop "onClick"',
+	],
+	[
 		"a spread on an intrinsic that cannot be checked",
 		"export const A = (props: object) => <box {...props} />;\n",
 		"panel.tsx:1 a spread on <box> must be an object literal, or a conditional between object literals, so its props can be checked",
@@ -80,6 +85,16 @@ const CASES: readonly (readonly [
 		"a name @opentui/core does not offer here",
 		'import { TextAttributes } from "@opentui/core";\nimport { RGBA } from "@opentui/core";\nexport const a = [TextAttributes, RGBA];\n',
 		'panel.tsx:2 unsupported import "RGBA" from @opentui/core',
+	],
+	[
+		"MouseEvent used as a runtime value",
+		'import { MouseEvent as Event } from "@opentui/core";\nexport const make = () => new Event(null, {});\n',
+		'panel.tsx:1 "MouseEvent" is supported as a type only',
+	],
+	[
+		"a value re-export of MouseEvent",
+		'export { MouseEvent } from "@opentui/core";\n',
+		'panel.tsx:1 "MouseEvent" is supported as a type only',
 	],
 	[
 		"a namespace import of an OpenTUI module",

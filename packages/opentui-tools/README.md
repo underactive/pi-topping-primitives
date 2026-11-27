@@ -8,7 +8,7 @@ Three things are in the package:
 
 - a **converter** (`port`): `.tsx` in, `.ts` out, the same bytes on every machine;
 - a **check** (`port --check`): tells you when a generated file was edited by hand or has gone stale;
-- a **parity runner** (`parity`): replays a key script against the converted components and compares every cell with a golden frame.
+- a **parity runner** (`parity`): replays key and mouse scripts against the converted components and compares every cell with a golden frame.
 
 All three are reachable from one command, `pi-topping-opentui`, and from two subpaths, `./port` and `./parity`.
 
@@ -86,14 +86,29 @@ It parses each file with the TypeScript compiler, rewrites the nodes below, and 
 Anything outside the list below is reported as `file:line` in the mockup, every issue in every file, and nothing is written. The converter does not guess.
 
 - Intrinsics: `box`, `text`.
-- `<box>` props: `key width height minWidth minHeight maxWidth maxHeight flexDirection flexGrow flexShrink justifyContent alignItems alignSelf padding paddingLeft paddingRight paddingTop paddingBottom backgroundColor border borderStyle borderColor title position top left right bottom zIndex overflow`.
-- `<text>` props: `key fg bg attributes`.
+- `<box>` props: `key width height minWidth minHeight maxWidth maxHeight flexDirection flexGrow flexShrink justifyContent alignItems alignSelf padding paddingLeft paddingRight paddingTop paddingBottom backgroundColor border borderStyle borderColor title position top left right bottom zIndex overflow onMouseDown onMouseScroll`.
+- `<text>` props: `key fg bg attributes onMouseDown onMouseScroll`.
 - A spread on an intrinsic must be an object literal, or a conditional between object literals, so that its props can be checked too.
-- From `@opentui/react`: `useKeyboard useTerminalDimensions useRenderer`. From `@opentui/core`: `TextAttributes CliRenderer`. Named imports only.
+- From `@opentui/react`: `useKeyboard useTerminalDimensions useRenderer`. From `@opentui/core`: `TextAttributes CliRenderer` and the type-only `MouseEvent`. Named imports only.
 - Modules: `react`, the two above, and relative imports that reach a file listed in the manifest or the theme. No other package, no Node builtin, no dynamic `import()`.
 - No HTML entity in JSX text or in a JSX string attribute, no JSX string attribute that spans lines, no spread children, no type arguments on a JSX element, no namespaced tag or attribute.
 - No syntax that cannot be erased: `enum`, `namespace`, parameter properties, `import =`, `export =`, `<T>value` casts and decorators. Their `declare` forms are fine. This keeps generated files loadable by Node's type stripping, which is how the parity runner loads them, as well as by Pi's loader.
 - `__h` and `__Fragment` are reserved, and a `#!` line is refused because the header must be the first line.
+
+## Mouse cases
+
+Both intrinsics accept `onMouseDown` and `onMouseScroll`; no release, click, hover, drag or other event props are supported, including in literal spreads. Import `MouseEvent` as a type from `@opentui/core`. An action checks `button === 0` and activates on left **press**, before release. `type`, `x/y`, `currentTarget.x/y`, modifiers, `scroll?.direction/delta` and `stopPropagation()` are the common event API. Coordinates are zero-based and terminal-absolute; subtract the current handler's outer origin (border and padding included) for local position. Do not depend on other OpenTUI fields or `preventDefault()`.
+
+A case records one SGR sequence per step, with one-based terminal cells. Follow every press immediately with its release on the same cell and button:
+
+```json
+["press", "\u001b[<0;12;6M"],
+["release", "\u001b[<0;12;6m"],
+["wheel down", "\u001b[<65;12;6M"],
+["wheel up", "\u001b[<64;12;6M"]
+```
+
+The press frame contains the action; release and pi's synthesized click do not activate again. Each wheel is one step with delta `1`, even when pi's logical-line multiplier or acceleration is larger. Real OpenTUI also sends non-left down events; a handler must ignore them so its behavior matches pi. For selectable viewer text leave the body without a press handler. Wheel events inside the visible modal are consumed even when no handler runs. See the runtime README for propagation, clipping, host forwarding, stacking and error behavior.
 
 ## Generated files and the check
 
@@ -136,11 +151,11 @@ A case is a JSON file shared with the golden generator in the mockup repository:
 1. A new Node process per case. One generated module draws random numbers while it loads, and a module loads once per process, so only a fresh process starts every case from the same sequence the golden generator had.
 2. The clock is pinned to 2026-11-12T17:28:40Z, the zone to UTC and `Math.random` to a fixed seed, the same three the golden generator pins. The seed is restarted immediately before the first generated module is imported.
 3. The component is imported from `<out>/<module>.ts`, given the case's props and `onDone: () => {}`, wrapped in the same full-size centred box the mockup's entry files use, and mounted with `mountOpenTui` and the mockup's own palette (`MOCKUP_PALETTE`), so colours are comparable.
-4. Each step's bytes go through pi-tui's `StdinBuffer`, which splits them into key sequences exactly as Pi does before a component sees one.
+4. Each step's bytes go through pi-tui's `StdinBuffer`. SGR mouse sequences become pi-shaped events and follow pi's component press-target, release/click and selection-fallback routing; all other sequences go to the key handler. The initial frame is published before input.
 5. The step is settled when the input buffer is empty and the runtime has committed nothing across two turns of the event loop. No fixed sleep is involved. The buffer condition matters: pi-tui holds a lone escape for 10 ms, and a frame taken before it is released would miss the key. If a step has a `waitMs`, that long is then waited in real time and the step is settled again.
 6. One frame is captured per step and compared with the golden: `chars` row by row, and `colors` cell by cell as `fg/bg/attributes & 3`. A missing colour is the string `null`; the empty string an older capture script wrote there compares equal to it.
 
-A component that throws fails the run instead of producing a blank frame. A key handler's error, and the error the runtime rethrows from a frame read after a failed render, are reported with the case and the step they happened in.
+A component that throws fails the run instead of producing a blank frame. A key or mouse handler's error, and the error the runtime rethrows from a frame read after a failed render, are reported with the case and the step they happened in.
 
 The report has a line per frame with the number of differing character rows and differing style cells, the totals, and the first three differences of each kind with the row and column they sit at. Any difference, a missing frame or a changed step label exits 1. `--frames <dir>` saves what was rendered in the golden's file format, one frame per line, for a closer look.
 
@@ -223,7 +238,7 @@ The compiled leg needs the runtime's `dist/` as well as this package's. The root
 
 To accept a deliberate change of the converter's output, run `UPDATE_SNAPSHOTS=1 npm run test:src` and review the diff of the `.snap` files. They carry that extension so that no formatter or compiler takes them for source.
 
-The golden in `tests/fixtures/mockup/parity/golden/counter.json` was painted by `@opentui/core` 0.8.3 under bun, by the same procedure as the mockup repository's generator, and has to be captured again there if the fixture's source or case changes. Nothing in this workspace can produce it. The file is stored as this repository's formatter lays JSON out, one value per line, which is the same data as the generator's one frame per line. To capture it again, lay a scratch directory out like the mockup repository and run that repository's generator in it:
+The counter golden and the separate mouse golden in `tests/fixtures/mockup/parity/golden/` were painted by `@opentui/core` 0.8.3 under bun, by the same procedure as the mockup repository's generator, and has to be captured again there if the fixture's source or case changes. Nothing in this workspace can produce it. The file is stored as this repository's formatter lays JSON out, one value per line, which is the same data as the generator's one frame per line. To capture it again, lay a scratch directory out like the mockup repository and run that repository's generator in it:
 
 ```sh
 cp -R tests/fixtures/mockup/src "$SCRATCH/src"
@@ -233,4 +248,5 @@ cp "$MOCKUPS/parity/golden.ts" "$SCRATCH/parity/" && cp "$MOCKUPS/tsconfig.json"
 ln -s "$MOCKUPS/node_modules" "$SCRATCH/node_modules"
 (cd "$SCRATCH" && bun parity/golden.ts counter)
 cp "$SCRATCH/parity/golden/counter.json" tests/fixtures/mockup/parity/golden/ && npx biome check --write tests/fixtures
+# For the mouse fixture, copy parity/cases/mouse.json instead and run `bun parity/golden.ts mouse`.
 ```

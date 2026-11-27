@@ -25,6 +25,7 @@ import {
 } from "../src/port/index.js";
 import {
 	FIXTURE,
+	FIXTURE_FILES,
 	fixtureManifest,
 	linkWorkspaceRuntime,
 	OUT,
@@ -75,6 +76,33 @@ test("the converted fixture matches the OpenTUI golden cell for cell", async (t)
 
 	assert.equal(Date.now, realNow, "the clock is put back");
 	assert.equal(Math.random, realRandom, "the generator is put back");
+});
+
+test("the mouse fixture matches frames captured from real OpenTUI", async (t) => {
+	const directory = tempDir(t, "mouse-parity");
+	linkWorkspaceRuntime(directory);
+	const manifest = parseManifest(
+		fixtureManifest({
+			files: [...FIXTURE_FILES, "mouse.tsx"],
+			cases: ["mouse"],
+		}),
+		join(directory, "opentui-port.json"),
+	);
+	writeGenerated(manifest, convert(manifest));
+	const frames = await runCase(
+		manifest.outDir,
+		join(FIXTURE, "parity", "cases", "mouse.json"),
+	);
+	const golden = loadFrames(join(FIXTURE, "parity", "golden", "mouse.json"));
+	const diff = diffFrames(golden, frames);
+	assert.equal(diff.equal, true, formatDiff(diff));
+	assert.match(frames[0]?.chars ?? "", /count 0/);
+	assert.match(frames[1]?.chars ?? "", /count 1/);
+	assert.equal(frames[2]?.chars, frames[1]?.chars);
+	assert.match(frames[3]?.chars ?? "", /count 11/);
+	assert.match(frames[4]?.chars ?? "", /count 1/);
+	assert.equal(frames[5]?.chars, frames[4]?.chars);
+	assert.equal(frames[6]?.chars, frames[5]?.chars);
 });
 
 test("the source leg loads the runtime's TypeScript source, never its build output", (t) => {
@@ -139,7 +167,7 @@ function brokenConsumer(t: Cleanup): { outDir: string; steps: ParityCase } {
 			'\t\tif (key.name === "r") setBroken(true);',
 			"\t});",
 			'\tif (broken) throw new Error("the render exploded");',
-			'\treturn __h("text", null, "ok");',
+			'\treturn __h("text", { onMouseDown: () => { throw new Error("the mouse handler exploded"); } }, "ok");',
 			"}",
 			"",
 		].join("\n"),
@@ -178,6 +206,28 @@ test("a key handler that throws fails the run, naming the case and the step", as
 				error.cause instanceof Error,
 				"the original error is the cause",
 			);
+			return true;
+		},
+	);
+});
+
+test("a mouse handler error names the case and step and preserves its cause", async (t) => {
+	const { outDir, steps } = brokenConsumer(t);
+	await assert.rejects(
+		runCase(outDir, {
+			...steps,
+			steps: [
+				["initial", ""],
+				["mouse press", "\u001b[<0;5;2M"],
+			],
+		}),
+		(error: unknown) => {
+			assert.ok(error instanceof Error);
+			assert.equal(
+				error.message,
+				'case boom: step "mouse press" failed: the mouse handler exploded',
+			);
+			assert.ok(error.cause instanceof Error);
 			return true;
 		},
 	);

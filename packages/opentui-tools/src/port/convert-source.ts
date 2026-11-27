@@ -421,6 +421,17 @@ export function convertSource(input: ConvertSourceInput): ConvertSourceResult {
 						(element) => (element.propertyName ?? element.name).text,
 					),
 		);
+		if (original === "@opentui/core" && named !== undefined) {
+			for (const element of named.elements) {
+				if (
+					(element.propertyName ?? element.name).text === "MouseEvent" &&
+					clause?.phaseModifier !== ts.SyntaxKind.TypeKeyword &&
+					!element.isTypeOnly &&
+					used.has(element.name.text)
+				)
+					issue(element, '"MouseEvent" is supported as a type only');
+			}
+		}
 
 		// What a compiling loader elides, a type-stripping loader keeps and then
 		// fails to link. Mark it here so both loaders see the same module graph.
@@ -500,6 +511,21 @@ export function convertSource(input: ConvertSourceInput): ConvertSourceResult {
 					)
 				: undefined,
 		);
+		if (
+			specifier.text === "@opentui/core" &&
+			!node.isTypeOnly &&
+			clause !== undefined &&
+			ts.isNamedExports(clause)
+		) {
+			for (const element of clause.elements) {
+				if (
+					(element.propertyName ?? element.name).text === "MouseEvent" &&
+					!element.isTypeOnly
+				) {
+					issue(element, '"MouseEvent" is supported as a type only');
+				}
+			}
+		}
 		return f.updateExportDeclaration(
 			node,
 			node.modifiers,

@@ -1,6 +1,6 @@
 /**
  * The pi side of a parity run: mount one converted component in the runtime,
- * play the case's key script, and capture a frame per step.
+ * play the case's key and mouse script, and capture a frame per step.
  *
  * React, the runtime and the generated modules are all resolved from the
  * generated directory, never from this package. A converted component and the
@@ -11,11 +11,16 @@ import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { StdinBuffer } from "@earendil-works/pi-tui";
+import {
+	StdinBuffer,
+	type TuiMouseEvent,
+	type TuiMouseEventResult,
+} from "@earendil-works/pi-tui";
 import { RUNTIME_PACKAGE } from "../port/rules.js";
 import { loadCase, type ParityCase } from "./case.js";
 import { installDeterminism } from "./determinism.js";
 import { type Frame, type FrameCell, frameFromCells } from "./frames.js";
+import { createMouseRouter } from "./mouse.js";
 
 /** How long a step may keep committing before the run gives up. */
 const SETTLE_LIMIT_MS = 10_000;
@@ -24,6 +29,7 @@ const SETTLE_LIMIT_MS = 10_000;
 export interface ParityMounted {
 	cells(): readonly (readonly FrameCell[])[];
 	input(data: string): void;
+	handleMouse(event: TuiMouseEvent): TuiMouseEventResult | undefined;
 	unmount(): void;
 }
 
@@ -211,9 +217,10 @@ export async function runCase(
 		// buffer releases on its timer would turn that into an uncaught
 		// exception, so the error is kept and raised from the step instead.
 		let thrown: { readonly error: unknown } | undefined;
+		const mouse = createMouseRouter(surface, loaded.width, loaded.height);
 		const deliver = (sequence: string): void => {
 			try {
-				surface.input(sequence);
+				if (!mouse(sequence)) surface.input(sequence);
 			} catch (error) {
 				thrown ??= { error };
 			}
@@ -248,6 +255,13 @@ export async function runCase(
 			}
 		};
 
+		// Pi displays the initial frame before delivering input, even if the first
+		// recorded step is a mouse event rather than an empty initial step.
+		try {
+			surface.cells();
+		} catch (error) {
+			throw stepError(loaded.steps[0]?.[0] ?? "initial", error);
+		}
 		const frames: Frame[] = [];
 		for (const [label, data, waitMs] of loaded.steps) {
 			if (data !== "") stdin.process(data);

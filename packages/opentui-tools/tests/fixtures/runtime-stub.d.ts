@@ -42,6 +42,23 @@ declare module "@underactive/pi-topping-opentui/core" {
 		destroy(): void;
 		readonly closed: Promise<void>;
 	}
+	export interface MouseEvent {
+		readonly type: "down" | "scroll";
+		readonly button: number;
+		readonly x: number;
+		readonly y: number;
+		readonly currentTarget: { readonly x: number; readonly y: number } | null;
+		readonly modifiers: {
+			readonly shift: boolean;
+			readonly alt: boolean;
+			readonly ctrl: boolean;
+		};
+		readonly scroll?: {
+			readonly direction: "up" | "down";
+			readonly delta: number;
+		};
+		stopPropagation(): void;
+	}
 }
 
 declare module "@underactive/pi-topping-opentui/react" {

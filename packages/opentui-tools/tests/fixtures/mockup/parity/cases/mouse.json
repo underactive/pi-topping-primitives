@@ -1,0 +1,16 @@
+{
+	"module": "mouse",
+	"export": "MousePanel",
+	"width": 24,
+	"height": 9,
+	"props": {},
+	"steps": [
+		["initial", ""],
+		["press == increment", "\u001b[<0;6;5M"],
+		["release == press", "\u001b[<0;6;5m"],
+		["wheel down == plus ten", "\u001b[<65;6;5M"],
+		["wheel up == press", "\u001b[<64;6;5M"],
+		["border press == unchanged", "\u001b[<0;5;3M"],
+		["border release == unchanged", "\u001b[<0;5;3m"]
+	]
+}

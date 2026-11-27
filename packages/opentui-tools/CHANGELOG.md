@@ -6,6 +6,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Port `onMouseDown` and `onMouseScroll` on both intrinsics and the type-only `MouseEvent` import. Parity cases can replay SGR press, release and wheel input through pi-compatible gesture routing and compare against real OpenTUI mouse goldens.
+
 ## [0.14.4] - 2026-11-25
 
 ### Changed

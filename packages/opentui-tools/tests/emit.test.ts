@@ -381,10 +381,11 @@ test("implements and interface extends are type positions", () => {
 function typecheck(
 	consumer: string,
 	files: ReadonlyMap<string, string>,
+	realCore = false,
 ): string[] {
-	const roots: string[] = [
-		join(PACKAGE_ROOT, "tests", "fixtures", "runtime-stub.d.ts"),
-	];
+	const roots: string[] = realCore
+		? []
+		: [join(PACKAGE_ROOT, "tests", "fixtures", "runtime-stub.d.ts")];
 	for (const [path, text] of files) {
 		const target = join(consumer, OUT, ...path.split("/"));
 		mkdirSync(dirname(target), { recursive: true });
@@ -396,6 +397,15 @@ function typecheck(
 		module: ts.ModuleKind.NodeNext,
 		moduleResolution: ts.ModuleResolutionKind.NodeNext,
 		noEmit: true,
+		...(realCore
+			? {
+					paths: {
+						"@underactive/pi-topping-opentui/core": [
+							join(PACKAGE_ROOT, "../opentui/src/core/index.ts"),
+						],
+					},
+				}
+			: {}),
 		skipLibCheck: true,
 		strict: true,
 		target: ts.ScriptTarget.ES2022,
@@ -409,6 +419,39 @@ function typecheck(
 				`TS${diagnostic.code} ${ts.flattenDiagnosticMessageText(diagnostic.messageText, " ")}`,
 		);
 }
+
+test("mouse props and the type-only event import convert and typecheck against the real runtime", (t) => {
+	const text = emit(
+		[
+			'import type { MouseEvent } from "@opentui/core";',
+			"const press = (event: MouseEvent) => {",
+			"  if (event.button === 0) event.stopPropagation();",
+			"  return event.x - (event.currentTarget?.x ?? 0);",
+			"};",
+			"const scroll = (event: MouseEvent) => event.scroll?.direction;",
+			"export const A = () => <box onMouseDown={press} onMouseScroll={scroll}><text onMouseDown={press} onMouseScroll={scroll}>x</text></box>;",
+			"",
+		].join("\n"),
+	);
+	assert.match(
+		text,
+		/import type \{ MouseEvent \} from "@underactive\/pi-topping-opentui\/core"/,
+	);
+	assert.match(
+		text,
+		/__h\("box", \{ onMouseDown: press, onMouseScroll: scroll \}/,
+	);
+	assert.match(
+		text,
+		/__h\("text", \{ onMouseDown: press, onMouseScroll: scroll \}/,
+	);
+	const consumer = tempDir(t, "mouse-typecheck");
+	linkWorkspaceRuntime(consumer);
+	assert.deepEqual(
+		typecheck(consumer, new Map([["panel.ts", text]]), true),
+		[],
+	);
+});
 
 test("the generated fixture typechecks in a strict NodeNext consumer", (t) => {
 	const consumer = tempDir(t, "typecheck");
