@@ -17,8 +17,8 @@ All three are reachable from one command, `pi-topping-opentui`, and from two sub
 A topping takes it as a development dependency, next to the runtime as a normal one:
 
 ```sh
-npm install @underactive/pi-topping-opentui@^0.14.4
-npm install -D @underactive/pi-topping-opentui-tools@^0.14.4
+npm install @underactive/pi-topping-opentui@^0.15.0
+npm install -D @underactive/pi-topping-opentui-tools@^0.15.0
 ```
 
 `devDependencies` only. Nothing here runs inside Pi; it runs when a developer or an agent ports a mockup, and in CI. To try a change before it is published, install both from packed tarballs as [`docs/consumers.md`](../../docs/consumers.md) describes (mode 3). A `--no-save` link of this package alone also works, as long as `npm run build` has been run in it.

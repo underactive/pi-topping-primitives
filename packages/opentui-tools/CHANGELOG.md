@@ -6,9 +6,15 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-11-27
+
 ### Added
 
 - Port `onMouseDown` and `onMouseScroll` on both intrinsics and the type-only `MouseEvent` import. Parity cases can replay SGR press, release and wheel input through pi-compatible gesture routing and compare against real OpenTUI mouse goldens.
+
+### Changed
+
+- The exact dependency on `@underactive/pi-topping-opentui` follows the workspace to 0.15.0, the first runtime with `Mounted.handleMouse()`, which a mouse case's replay calls.
 
 ## [0.14.4] - 2026-11-25
 

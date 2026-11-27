@@ -1,6 +1,6 @@
 {
 	"name": "@underactive/pi-topping-opentui-tools",
-	"version": "0.14.4",
+	"version": "0.15.0",
 	"description": "Deterministic OpenTUI-mockup-to-Pi port and parity tooling for pi-topping extensions. A devDependency only; a library, not a Pi extension.",
 	"keywords": [
 		"pi-topping",
@@ -46,7 +46,7 @@
 		}
 	},
 	"dependencies": {
-		"@underactive/pi-topping-opentui": "0.14.4",
+		"@underactive/pi-topping-opentui": "0.15.0",
 		"typescript": "5.9.3"
 	},
 	"peerDependencies": {
