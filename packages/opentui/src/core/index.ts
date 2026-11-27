@@ -9,6 +9,7 @@
  * - `CliRenderer` is only the two members a mockup component can reach: `destroy()` and
  *   `closed`. Everything else on OpenTUI's renderer belongs to an entry file, and entry files
  *   are not converted.
+ * - `MouseEvent` exposes only the common, supported fields of OpenTUI's mouse event.
  */
 
 /** OpenTUI's text attribute bit flags. Combine with `|`. */
@@ -30,4 +31,25 @@ export interface CliRenderer {
 	destroy(): void;
 	/** Resolves once `destroy()` was called or the host unmounted the tree. */
 	readonly closed: Promise<void>;
+}
+
+/** The common subset of OpenTUI's event passed to supported mouse handlers. */
+export interface MouseEvent {
+	readonly type: "down" | "scroll";
+	readonly button: number;
+	/** Zero-based terminal-absolute cell coordinates. */
+	readonly x: number;
+	readonly y: number;
+	/** The current handler's outer, terminal-absolute element origin. */
+	readonly currentTarget: { readonly x: number; readonly y: number } | null;
+	readonly modifiers: {
+		readonly shift: boolean;
+		readonly alt: boolean;
+		readonly ctrl: boolean;
+	};
+	readonly scroll?: {
+		readonly direction: "up" | "down";
+		readonly delta: number;
+	};
+	stopPropagation(): void;
 }

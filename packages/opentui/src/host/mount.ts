@@ -27,8 +27,14 @@
  *   Without `onError` an uncaught error is thrown from the next frame read, so a broken
  *   component cannot pass for a blank frame. A throwing `onError` is ignored: React would
  *   rethrow it out of band, and under pi nothing could catch it.
- * - A key handler that throws does so out of `input()`, in the caller's stack.
+ * - A key or mouse handler that throws does so in the caller's stack after prior updates flush.
+ * - Mouse events use the last published frame's hit geometry and live handlers. An invalidated
+ *   cache does not replace that geometry until another frame is read.
  */
+import type {
+	TuiMouseEvent,
+	TuiMouseEventResult,
+} from "@earendil-works/pi-tui";
 import { createElement, type ReactNode } from "react";
 import { ConcurrentRoot } from "react-reconciler/constants.js";
 import type { CliRenderer } from "../core/index.js";
@@ -37,7 +43,8 @@ import { type KeyEvent, toKeyEvent } from "../react/keys.js";
 import type { ResolvedTheme } from "../theme/resolve.js";
 import { type AnsiWriter, createAnsiWriter } from "./ansi.js";
 import { withLayout, yoga } from "./layout.js";
-import { type Cell, paintFrame } from "./paint.js";
+import { dispatchMouse } from "./mouse.js";
+import { type Cell, type PaintedFrame, paintFrame } from "./paint.js";
 import { reconciler } from "./reconciler.js";
 import { createElementNode, type HostContainer } from "./tree.js";
 
@@ -81,6 +88,8 @@ export interface Mounted {
 	charFrame(): string;
 	/** Deliver one key sequence, already split the way pi-tui delivers input. */
 	input(data: string): void;
+	/** Deliver a structured pi mouse event against the last published frame. */
+	handleMouse(event: TuiMouseEvent): TuiMouseEventResult | undefined;
 	/** Change the frame size. The tree re-renders with the new `useTerminalDimensions()`. */
 	resize(width: number, height: number): void;
 	/** Paint with another theme from the next frame on, for a pi theme change. */
@@ -109,7 +118,8 @@ export function mountOpenTui(
 	let size = normalizeSize(options.width, options.height);
 	let theme = options.theme;
 	let writer: AnsiWriter = createAnsiWriter(theme.colorMode ?? "truecolor");
-	let frame: Cell[][] | undefined;
+	let frame: PaintedFrame | undefined;
+	let displayed: PaintedFrame | undefined;
 	let ansi: string[] | undefined;
 	let failure: { readonly error: unknown } | undefined;
 	let exited = false;
@@ -210,7 +220,8 @@ export function mountOpenTui(
 			{ ...size, fitContent: options.fitContent === true },
 			(box, node, rows) => paintFrame(box, node, size.width, rows, theme),
 		);
-		return frame;
+		displayed = frame;
+		return frame.cells;
 	};
 
 	render();
@@ -251,6 +262,24 @@ export function mountOpenTui(
 				}
 			}
 		},
+		handleMouse(event) {
+			if (unmounted) return undefined;
+			try {
+				return reconciler.discreteUpdates(
+					() =>
+						dispatchMouse(event, displayed, container.root, () => !unmounted),
+					undefined,
+					undefined,
+					undefined,
+					undefined,
+				);
+			} finally {
+				if (!unmounted && !reconciler.isAlreadyRendering()) {
+					reconciler.flushSyncWork();
+					reconciler.flushPassiveEffects();
+				}
+			}
+		},
 		resize(width, height) {
 			const next = normalizeSize(width, height);
 			if (next.width === size.width && next.height === size.height) return;
@@ -275,6 +304,7 @@ export function mountOpenTui(
 			}
 			handlers.clear();
 			invalidate();
+			displayed = undefined;
 			resolveClosed();
 		},
 	};

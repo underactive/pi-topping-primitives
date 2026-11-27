@@ -20,7 +20,7 @@
  * - While open, pi reports itself blocked on a question, with `title` as the message.
  * - The promise settles once. `done(result)` resolves with the result. A component calling
  *   `useRenderer().destroy()` resolves with `fallback`. An error React could not hand to an
- *   error boundary, or a key handler that throws, rejects with that error after the overlay
+ *   error boundary, or a key or mouse handler that throws, rejects with that error after the overlay
  *   has closed. Nothing is written to the console. `onError` additionally sees every error
  *   React reports, including the ones a boundary caught or React recovered from.
  * - pi disposes the component when the overlay closes; disposal unmounts the tree, which
@@ -122,6 +122,14 @@ function createDialogComponent<T>(
 				mounted.input(data);
 			} catch (error) {
 				settle({ ok: false, error });
+			}
+		},
+		handleMouse(event) {
+			try {
+				return mounted.handleMouse(event);
+			} catch (error) {
+				settle({ ok: false, error });
+				return undefined;
 			}
 		},
 		invalidate() {

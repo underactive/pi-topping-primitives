@@ -47,7 +47,7 @@ How the overlay behaves:
 - Outside TUI mode the promise resolves with `fallback` at once and `build` is never called.
 - `useTerminalDimensions()` reports the overlay, not the terminal: `{ width: overlay width, height: terminal rows x maxHeight }`. A dialog that windows its rows by that height always fits.
 - The dialog is as tall as its content, up to that height, and every line is exactly the overlay's width. Content taller than the budget keeps its natural layout and loses its bottom rows, as an overlay that is too tall does in pi; nothing is squeezed to fit.
-- `done(result)` resolves the promise. An error no error boundary took, or a key handler that throws, closes the overlay and rejects the promise with that error.
+- `done(result)` resolves the promise. An error no error boundary took, or a key or mouse handler that throws, closes the overlay and rejects the promise with that error.
 - Closing the overlay unmounts the tree, which runs effect cleanups: a component's timers stop with its dialog.
 - A pi theme change re-resolves the palette on the next frame.
 
@@ -78,6 +78,7 @@ mounted.unmount();
 | `cells()` | The frame as cells, colours resolved through the theme: lowercase hex, or `ansi:<index>` where a pi theme names a palette colour. A wide glyph is its cell followed by one with `ch: ""` |
 | `charFrame()` | The characters only, rows joined with a line break |
 | `input(data)` | Deliver one key sequence to every `useKeyboard` handler |
+| `handleMouse(event)` | Deliver a pi `TuiMouseEvent`; return its `TuiMouseEventResult` or `undefined` |
 | `resize(width, height)` | Change the frame; the tree re-renders with the new size at once |
 | `setTheme(theme)` | Paint with another theme from the next frame on |
 | `unmount()` | Tear the tree down synchronously; safe to call twice |
@@ -93,6 +94,26 @@ Under pi anything written to the console lands in the middle of the screen, so t
 - Without `onError`, an uncaught error is thrown from the next `lines()`, `cells()` or `charFrame()` call, so a broken component cannot pass for a blank frame.
 - A key handler that throws does so out of `input()`.
 - React's development build still prints its usual warnings (a missing `key`, for instance) with `console.error`. Those are bugs in the component, and the mockup shows the same warning under OpenTUI.
+
+## Mouse input
+
+Mouse works when pi supplies fullscreen component mouse events; keyboard operation must remain available in regular mode. Both `<box>` and `<text>` accept `onMouseDown` and `onMouseScroll` only. A mockup may `import type { MouseEvent } from "@opentui/core"`; conversion redirects that type to this package. Check `event.button === 0` before changing state or stopping propagation: actions run on the **left press**, not on release. The real OpenTUI renderer also sends other buttons to a down handler, but this runtime leaves them to pi. Release, click, hover, move and drag have no handlers; the converter rejects them.
+
+Handlers see `type` (`down` or `scroll`), `button`, terminal-absolute `x` and `y`, `modifiers.shift/alt/ctrl`, `scroll?.direction` and `scroll?.delta`, `currentTarget` and `stopPropagation()`. The target's `x/y` are the absolute outer corner, including border and padding. Subtract those from `event.x/y` for element-local coordinates. Do not rely on other OpenTUI event fields or call `preventDefault()`. Events bubble from the topmost hit through its ancestors, respecting `stopPropagation()`. Hits use the last published frame, zIndex then document order, absolute positions and overflow clipping inside the border.
+
+A handled left press returns `{ handled: true }` without capture or focus; an unhandled press returns `undefined` so pi can select text. Wheel events within the visible frame are consumed even when no handler exists, to prevent scrolling the transcript behind a modal. One pi wheel event becomes one `scroll` callback with delta `1` and the sign's direction, regardless of pi's acceleration or multiplier; missing, zero and non-finite deltas make no callback. Mouse updates and effects flush before `handleMouse()` returns; an exception flushes prior updates and is rethrown without logging. `showOpenTuiDialog` forwards the result and rejects on such an error.
+
+A hand-written host must forward the result too. When the mount is embedded at `(left, top)` in a larger component, first restrict to the mount's **last rendered** width and height, then preserve screen coordinates while translating the component-local ones:
+
+```ts
+handleMouse(event: TuiMouseEvent) {
+  const x = event.x - left, y = event.y - top;
+  if (x < 0 || y < 0 || x >= mountWidth || y >= mountHeight) return undefined;
+  return mounted.handleMouse({ ...event, x, y, width: mountWidth, height: mountHeight });
+}
+```
+
+For separately mounted stacked MoA overlays, the owning host maintains an activity signal independent of keyboard focus. Keep it per pi UI object, never shared between UIs; a module-level `WeakMap` keyed by the `tui` passed to the `ui.custom` factory is allowed. The signal covers dialogs managed by that loaded host module, not other extensions or another loaded copy of the module. A host that retains a handle to hide, show or refocus a dialog must keep the signal in step with visibility and visual order. It consumes press and wheel on a lower overlay without calling its mount; the top overlay remains active even after an editor click. When `ui.custom` resolves or rejects, remove the dialog from the signal and unmount its component: pi does not dispose a component it never showed. Do the same if pi disposes a shown component without settling `ui.custom`; cleanup must be safe to repeat and handle out-of-order closes. `showOpenTuiDialog` itself does not add a stacking guard. A clickable cell suppresses pi's selection and URL-click fallback; leave viewer bodies without a press handler when their text must remain selectable.
 
 ## Hooks and key events
 
@@ -142,6 +163,7 @@ Two intrinsics, `<box>` and `<text>`, and these props:
 
 - `<box>`: `width`, `height`, `minWidth`, `minHeight`, `maxWidth`, `maxHeight`, `flexDirection`, `flexGrow`, `flexShrink`, `justifyContent`, `alignItems`, `alignSelf`, `padding` and its four sides, `backgroundColor`, `border`, `borderStyle` (`single`, `rounded`, `double`, `heavy`), `borderColor`, `title`, `position`, `top`, `left`, `right`, `bottom`, `zIndex`, `overflow`.
 - `<text>`: `fg`, `bg`, `attributes` (the `TextAttributes` bits from `./core`).
+- Both: `onMouseDown`, `onMouseScroll` (see Mouse input).
 
 Colours are `#rgb` or `#rrggbb`, a palette sentinel, or `"transparent"`. Anything else, a CSS colour name for instance, is not written to the terminal.
 
@@ -168,5 +190,6 @@ These are checked against OpenTUI 0.8.3; `tests/fixtures/opentui-golden.json` ho
 
 - `tests/*.test.ts` run under `test:src` with the resolve hook. The glob is single-level: new source tests go directly in `tests/`, helpers next to them as `*-harness.ts`.
 - `tests/host-golden.test.ts` compares the renderer with real OpenTUI for a set of tiny trees. `tests/fixtures/capture-opentui.mjs` regenerates the fixture; it needs bun and the mockup repo's `node_modules`, and is not run by the tests.
+- `tests/host-mouse-oracle.test.ts` compares hit paths and positions with the real OpenTUI capture in `tests/fixtures/opentui-mouse.json`; `capture-opentui-mouse.mjs` beside it regenerates the fixture in a scratch directory with the mockup repository's dependencies.
 - `tests/host-wrap.test.ts` compares word wrap with real OpenTUI for the texts in `tests/fixtures/opentui-wrap.json`: hand-picked cases and a few hundred random strings, each with the rows OpenTUI made of it. `tests/fixtures/capture-opentui-wrap.mjs` regenerates that fixture the same way.
 - `tests/exports/entries.test.ts` runs under `test:exports` with `-C compiled`, reads `dist/` and does not build it. The package `test` script builds first.

@@ -6,6 +6,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Mouse press and wheel dispatch for converted `<box>` and `<text>` components through `Mounted.handleMouse()` and `showOpenTuiDialog`, with last-published hit geometry, bubbling, terminal-absolute positions, synchronous updates and modal wheel consumption. `./core` supplies the common type-only `MouseEvent` surface.
+
 ## [0.14.4] - 2026-11-25
 
 ### Changed

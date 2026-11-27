@@ -73,6 +73,22 @@ interface Rect {
 	readonly h: number;
 }
 
+/** An element's painted outer rectangle, clipping and ancestor at publication time. */
+export interface HitNode {
+	readonly element: HostElement;
+	readonly rect: Rect;
+	readonly clip: Rect;
+	readonly parent: HitNode | undefined;
+}
+
+/** The cells and hit geometry produced together before the Yoga tree is freed. */
+export interface PaintedFrame {
+	readonly cells: Cell[][];
+	readonly hits: readonly HitNode[];
+	readonly width: number;
+	readonly height: number;
+}
+
 interface Surface {
 	readonly grid: Slot[][];
 	readonly theme: ResolvedTheme;
@@ -313,6 +329,8 @@ function paintElement(
 	originX: number,
 	originY: number,
 	clip: Rect,
+	hits: HitNode[],
+	parent: HitNode | undefined,
 ): void {
 	const layout = node.getComputedLayout();
 	const rect: Rect = {
@@ -321,6 +339,8 @@ function paintElement(
 		w: layout.width,
 		h: layout.height,
 	};
+	const hit: HitNode = { element, rect, clip, parent };
+	hits.push(hit);
 	if (element.kind === "text") {
 		paintText(surface, element, rect, clip);
 		return;
@@ -350,7 +370,16 @@ function paintElement(
 	}));
 	children.sort((a, b) => a.z - b.z || a.index - b.index);
 	for (const { child, index } of children) {
-		paintElement(surface, child, node.getChild(index), rect.x, rect.y, inner);
+		paintElement(
+			surface,
+			child,
+			node.getChild(index),
+			rect.x,
+			rect.y,
+			inner,
+			hits,
+			hit,
+		);
 	}
 }
 
@@ -364,7 +393,7 @@ export function paintFrame(
 	width: number,
 	rows: number,
 	theme: ResolvedTheme,
-): Cell[][] {
+): PaintedFrame {
 	const defaultInk = foreground(
 		theme.defaultForeground ?? OPENTUI_FOREGROUND,
 		theme,
@@ -384,8 +413,23 @@ export function paintFrame(
 		theme,
 		defaultInk,
 	};
-	paintElement(surface, frame, node, 0, 0, { x: 0, y: 0, w: width, h: rows });
-	return surface.grid.map((row) => row.map(settle));
+	const hits: HitNode[] = [];
+	paintElement(
+		surface,
+		frame,
+		node,
+		0,
+		0,
+		{ x: 0, y: 0, w: width, h: rows },
+		hits,
+		undefined,
+	);
+	return {
+		cells: surface.grid.map((row) => row.map(settle)),
+		hits,
+		width,
+		height: rows,
+	};
 }
 
 /** Turn a painted slot into a finished cell, settling reverse video. */

@@ -7,10 +7,17 @@ import type {
 	ExtensionContext,
 	Theme,
 } from "@earendil-works/pi-coding-agent";
-import { visibleWidth } from "@earendil-works/pi-tui";
+import {
+	type Component,
+	type Terminal,
+	TuiAltScreen,
+	type TuiMouseEvent,
+	visibleWidth,
+} from "@earendil-works/pi-tui";
 import { createElement as h, type ReactNode, useEffect } from "react";
+import type { MouseEvent } from "../src/core/index.js";
 import { showOpenTuiDialog } from "../src/host/dialog.js";
-import type { OpenTuiErrorInfo } from "../src/host/mount.js";
+import { mountOpenTui, type OpenTuiErrorInfo } from "../src/host/mount.js";
 import {
 	useKeyboard,
 	useRenderer,
@@ -413,6 +420,196 @@ test("a build function that throws rejects", async () => {
 		/cannot build/,
 	);
 	assert.equal(pi.shown(), undefined);
+});
+
+test("dialog forwards mouse results and catches handler errors", async () => {
+	for (const fails of [false, true]) {
+		const tui = fakeTui(40);
+		const pi = fakeHost(tui.tui, fakeTheme());
+		const result = showOpenTuiDialog<string>(
+			pi.host,
+			(done) =>
+				h("box", {
+					width: 10,
+					height: 2,
+					onMouseDown: () => {
+						if (fails) throw new Error("mouse exploded");
+						done("clicked");
+					},
+				}),
+			OPTIONS,
+		);
+		const settled = result.then(
+			(value) => ({ value }),
+			(error: unknown) => ({ error }),
+		);
+		await flushPromises();
+		const component = pi.shown()?.component;
+		component?.render(30);
+		const event: TuiMouseEvent = {
+			type: "press",
+			button: "left",
+			x: 1,
+			y: 0,
+			screenX: 6,
+			screenY: 3,
+			width: 30,
+			height: 2,
+			shift: false,
+			alt: false,
+			ctrl: false,
+		};
+		assert.deepEqual(
+			component?.handleMouse?.(event),
+			fails ? undefined : { handled: true },
+		);
+		const outcome = await settled;
+		if (fails)
+			assert.match(
+				String("error" in outcome ? outcome.error : ""),
+				/mouse exploded/,
+			);
+		else assert.deepEqual(outcome, { value: "clicked" });
+		assert.equal(pi.disposed(), 1);
+	}
+});
+
+/** Terminal driven by actual pi fullscreen mouse routing, without terminal I/O. */
+class MouseTerminal implements Terminal {
+	columns = 40;
+	rows = 10;
+	kittyProtocolActive = false;
+	onInput: (data: string) => void = () => {};
+	start(onInput: (data: string) => void) {
+		this.onInput = onInput;
+	}
+	stop() {}
+	async drainInput() {}
+	write() {}
+	moveBy() {}
+	hideCursor() {}
+	showCursor() {}
+	clearLine() {}
+	clearFromCursor() {}
+	clearScreen() {}
+	setTitle() {}
+	setProgress() {}
+	setProgramStatus() {}
+}
+
+test("stacked OpenTUI mounts suppress the lower host until the upper closes", () => {
+	for (const [lowerName, upperName] of [
+		["observe", "cancel"],
+		["cancel", "observe"],
+	] as const) {
+		const terminal = new MouseTerminal();
+		const tui = new TuiAltScreen(terminal, false, undefined, {
+			mouse: true,
+			copyOnSelect: false,
+		});
+		const seen: string[] = [];
+		const suppressed: string[] = [];
+		const editor: Component = {
+			render: (width) => "editor".padEnd(width).split("\n"),
+			invalidate() {},
+			handleMouse(event) {
+				if (event.type === "click") {
+					seen.push("editor:click");
+					return { handled: true, focus: true };
+				}
+			},
+		};
+		tui.addChild(editor);
+		tui.setFocus(editor);
+		tui.start();
+		const activity = [lowerName, upperName];
+		const makeHost = (
+			name: string,
+			width: number,
+		): { component: Component; close(): void } => {
+			const onEvent = (event: MouseEvent) => seen.push(`${name}:${event.type}`);
+			const mounted = mountOpenTui(
+				h("box", {
+					width,
+					height: 1,
+					onMouseDown: onEvent,
+					onMouseScroll: onEvent,
+				}),
+				{ width, height: 1, theme: MOCKUP_PALETTE },
+			);
+			return {
+				component: {
+					render: () => mounted.lines(),
+					invalidate() {},
+					handleMouse(event) {
+						if (activity.at(-1) !== name) {
+							suppressed.push(`${name}:${event.type}`);
+							return event.type === "press" || event.type === "wheel"
+								? { handled: true }
+								: undefined;
+						}
+						return mounted.handleMouse(event);
+					},
+				},
+				close: () => mounted.unmount(),
+			};
+		};
+		const lower = makeHost(lowerName, 20);
+		const upper = makeHost(upperName, 8);
+		const lowerHandle = tui.showOverlay(lower.component, {
+			row: 2,
+			col: 2,
+			width: 20,
+		});
+		const upperHandle = tui.showOverlay(upper.component, {
+			row: 2,
+			col: 12,
+			width: 8,
+		});
+		const send = (x: number, y: number, button: number, suffix = "M") => {
+			terminal.onInput(`\u001b[<${button};${x + 1};${y + 1}${suffix}`);
+			tui.renderNow();
+		};
+		const click = (x: number, y: number) => {
+			send(x, y, 0);
+			send(x, y, 0, "m");
+		};
+		try {
+			tui.renderNow();
+			click(4, 2);
+			send(4, 2, 65);
+			assert.ok(suppressed.includes(`${lowerName}:press`));
+			assert.ok(suppressed.includes(`${lowerName}:wheel`));
+			assert.ok(!seen.some((entry) => entry.startsWith(`${lowerName}:`)));
+			click(14, 2);
+			assert.ok(seen.includes(`${upperName}:down`));
+			click(1, 0);
+			assert.ok(seen.includes("editor:click"));
+			assert.equal(upperHandle.isFocused(), false);
+			const before = seen.filter(
+				(entry) => entry === `${upperName}:down`,
+			).length;
+			click(15, 2);
+			assert.equal(
+				seen.filter((entry) => entry === `${upperName}:down`).length,
+				before + 1,
+			);
+			activity.pop();
+			upperHandle.hide();
+			upper.close();
+			tui.renderNow();
+			click(4, 2);
+			send(4, 2, 65);
+			assert.ok(seen.includes(`${lowerName}:down`));
+			assert.ok(seen.includes(`${lowerName}:scroll`));
+		} finally {
+			upperHandle.hide();
+			lowerHandle.hide();
+			upper.close();
+			lower.close();
+			tui.stop();
+		}
+	}
 });
 
 test("the dialog is drawn in the pi theme, and invalidate picks up a theme change", async () => {

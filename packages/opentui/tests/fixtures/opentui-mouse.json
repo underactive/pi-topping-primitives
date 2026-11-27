@@ -1,0 +1,491 @@
+{
+	"opentui": "0.8.3",
+	"width": 64,
+	"height": 16,
+	"tree": [
+		"box",
+		{
+			"width": "100%",
+			"height": "100%",
+			"name": "root"
+		},
+		[
+			"box",
+			{
+				"position": "absolute",
+				"left": 2,
+				"top": 1,
+				"width": 8,
+				"height": 3,
+				"zIndex": 5,
+				"name": "high"
+			},
+			["text", {}, "HIGH"]
+		],
+		[
+			"box",
+			{
+				"position": "absolute",
+				"left": 5,
+				"top": 2,
+				"width": 8,
+				"height": 3,
+				"zIndex": 1,
+				"name": "low"
+			},
+			["text", {}, "LOW"]
+		],
+		[
+			"box",
+			{
+				"position": "absolute",
+				"left": 16,
+				"top": 1,
+				"width": 8,
+				"height": 3,
+				"zIndex": 2,
+				"name": "first"
+			},
+			["text", {}, "FIRST"]
+		],
+		[
+			"box",
+			{
+				"position": "absolute",
+				"left": 19,
+				"top": 2,
+				"width": 8,
+				"height": 3,
+				"zIndex": 2,
+				"name": "second"
+			},
+			["text", {}, "SECOND"]
+		],
+		[
+			"box",
+			{
+				"position": "absolute",
+				"left": 30,
+				"top": 1,
+				"width": 10,
+				"height": 4,
+				"zIndex": 0,
+				"name": "parentA"
+			},
+			[
+				"box",
+				{
+					"position": "absolute",
+					"left": 2,
+					"top": 1,
+					"width": 6,
+					"height": 2,
+					"zIndex": 10,
+					"name": "childA"
+				},
+				["text", {}, "CHILD"]
+			]
+		],
+		[
+			"box",
+			{
+				"position": "absolute",
+				"left": 34,
+				"top": 2,
+				"width": 8,
+				"height": 3,
+				"zIndex": 5,
+				"name": "uncleB"
+			},
+			["text", {}, "UNCLE"]
+		],
+		[
+			"box",
+			{
+				"position": "absolute",
+				"left": 46,
+				"top": 1,
+				"width": 12,
+				"height": 6,
+				"border": true,
+				"paddingLeft": 1,
+				"paddingTop": 1,
+				"name": "outerAbs"
+			},
+			[
+				"box",
+				{
+					"position": "absolute",
+					"left": 2,
+					"top": 1,
+					"width": 3,
+					"height": 1,
+					"name": "innerAbs"
+				},
+				[
+					"text",
+					{
+						"name": "absText"
+					},
+					"ABS"
+				]
+			]
+		],
+		[
+			"box",
+			{
+				"position": "absolute",
+				"left": 2,
+				"top": 8,
+				"width": 12,
+				"height": 5,
+				"border": true,
+				"paddingLeft": 2,
+				"paddingRight": 2,
+				"paddingTop": 1,
+				"overflow": "hidden",
+				"name": "clip"
+			},
+			[
+				"box",
+				{
+					"width": 30,
+					"height": 1,
+					"flexShrink": 0,
+					"name": "wide"
+				},
+				["text", {}, "0123456789ABCDEFGHIJKLMNOPQRST"]
+			]
+		],
+		[
+			"box",
+			{
+				"position": "absolute",
+				"left": 20,
+				"top": 8,
+				"width": 20,
+				"height": 6,
+				"name": "dialog"
+			},
+			[
+				"box",
+				{
+					"width": 18,
+					"height": 4,
+					"border": true,
+					"name": "pane",
+					"stop": true
+				},
+				[
+					"box",
+					{
+						"height": 1,
+						"flexDirection": "row",
+						"name": "row"
+					},
+					[
+						"text",
+						{
+							"name": "text"
+						},
+						"stop here"
+					]
+				]
+			]
+		]
+	],
+	"cases": [
+		{
+			"name": "zIndex over document order",
+			"x": 6,
+			"y": 2,
+			"press": [
+				{
+					"name": "high",
+					"type": "down",
+					"x": 6,
+					"y": 2,
+					"target": {
+						"x": 2,
+						"y": 1
+					}
+				},
+				{
+					"name": "root",
+					"type": "down",
+					"x": 6,
+					"y": 2,
+					"target": {
+						"x": 0,
+						"y": 0
+					}
+				}
+			],
+			"release": []
+		},
+		{
+			"name": "equal zIndex favors later sibling",
+			"x": 20,
+			"y": 2,
+			"press": [
+				{
+					"name": "second",
+					"type": "down",
+					"x": 20,
+					"y": 2,
+					"target": {
+						"x": 19,
+						"y": 2
+					}
+				},
+				{
+					"name": "root",
+					"type": "down",
+					"x": 20,
+					"y": 2,
+					"target": {
+						"x": 0,
+						"y": 0
+					}
+				}
+			],
+			"release": []
+		},
+		{
+			"name": "zIndex stays within parent",
+			"x": 35,
+			"y": 2,
+			"press": [
+				{
+					"name": "uncleB",
+					"type": "down",
+					"x": 35,
+					"y": 2,
+					"target": {
+						"x": 34,
+						"y": 2
+					}
+				},
+				{
+					"name": "root",
+					"type": "down",
+					"x": 35,
+					"y": 2,
+					"target": {
+						"x": 0,
+						"y": 0
+					}
+				}
+			],
+			"release": []
+		},
+		{
+			"name": "text inside absolute box",
+			"x": 49,
+			"y": 3,
+			"press": [
+				{
+					"name": "absText",
+					"type": "down",
+					"x": 49,
+					"y": 3,
+					"target": {
+						"x": 49,
+						"y": 3
+					}
+				},
+				{
+					"name": "innerAbs",
+					"type": "down",
+					"x": 49,
+					"y": 3,
+					"target": {
+						"x": 49,
+						"y": 3
+					}
+				},
+				{
+					"name": "outerAbs",
+					"type": "down",
+					"x": 49,
+					"y": 3,
+					"target": {
+						"x": 46,
+						"y": 1
+					}
+				},
+				{
+					"name": "root",
+					"type": "down",
+					"x": 49,
+					"y": 3,
+					"target": {
+						"x": 0,
+						"y": 0
+					}
+				}
+			],
+			"release": []
+		},
+		{
+			"name": "clipped child content",
+			"x": 6,
+			"y": 10,
+			"press": [
+				{
+					"name": "wide",
+					"type": "down",
+					"x": 6,
+					"y": 10,
+					"target": {
+						"x": 5,
+						"y": 10
+					}
+				},
+				{
+					"name": "clip",
+					"type": "down",
+					"x": 6,
+					"y": 10,
+					"target": {
+						"x": 2,
+						"y": 8
+					}
+				},
+				{
+					"name": "root",
+					"type": "down",
+					"x": 6,
+					"y": 10,
+					"target": {
+						"x": 0,
+						"y": 0
+					}
+				}
+			],
+			"release": []
+		},
+		{
+			"name": "clipped child in padding",
+			"x": 12,
+			"y": 10,
+			"press": [
+				{
+					"name": "wide",
+					"type": "down",
+					"x": 12,
+					"y": 10,
+					"target": {
+						"x": 5,
+						"y": 10
+					}
+				},
+				{
+					"name": "clip",
+					"type": "down",
+					"x": 12,
+					"y": 10,
+					"target": {
+						"x": 2,
+						"y": 8
+					}
+				},
+				{
+					"name": "root",
+					"type": "down",
+					"x": 12,
+					"y": 10,
+					"target": {
+						"x": 0,
+						"y": 0
+					}
+				}
+			],
+			"release": []
+		},
+		{
+			"name": "border clips child and hits box",
+			"x": 13,
+			"y": 10,
+			"press": [
+				{
+					"name": "clip",
+					"type": "down",
+					"x": 13,
+					"y": 10,
+					"target": {
+						"x": 2,
+						"y": 8
+					}
+				},
+				{
+					"name": "root",
+					"type": "down",
+					"x": 13,
+					"y": 10,
+					"target": {
+						"x": 0,
+						"y": 0
+					}
+				}
+			],
+			"release": []
+		},
+		{
+			"name": "clipped child beyond box",
+			"x": 16,
+			"y": 10,
+			"press": [
+				{
+					"name": "root",
+					"type": "down",
+					"x": 16,
+					"y": 10,
+					"target": {
+						"x": 0,
+						"y": 0
+					}
+				}
+			],
+			"release": []
+		},
+		{
+			"name": "stop on nested ancestor",
+			"x": 22,
+			"y": 9,
+			"press": [
+				{
+					"name": "text",
+					"type": "down",
+					"x": 22,
+					"y": 9,
+					"target": {
+						"x": 21,
+						"y": 9
+					}
+				},
+				{
+					"name": "row",
+					"type": "down",
+					"x": 22,
+					"y": 9,
+					"target": {
+						"x": 21,
+						"y": 9
+					}
+				},
+				{
+					"name": "pane",
+					"type": "down",
+					"x": 22,
+					"y": 9,
+					"target": {
+						"x": 20,
+						"y": 8
+					}
+				}
+			],
+			"release": []
+		}
+	]
+}
